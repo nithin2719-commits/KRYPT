@@ -10,3 +10,6 @@ def main():
         # one-shot: `python -m krypt5 -p "question"` -> prints the answer, no TUI
         from .router import Router
         from .session import Conversation
+        from .tui import SYSTEM_PROMPT
+        prompt = " ".join(args[1:]) or sys.stdin.read()
+        conv = Conversation(system=SYSTEM_PROMPT)
