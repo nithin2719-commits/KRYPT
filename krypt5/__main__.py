@@ -7,3 +7,6 @@ import sys
 def main():
     args = sys.argv[1:]
     if args and args[0] in ("-p", "--print"):
+        # one-shot: `python -m krypt5 -p "question"` -> prints the answer, no TUI
+        from .router import Router
+        from .session import Conversation
