@@ -7,3 +7,6 @@ A small core, the opposite of the old 19k-line sprawl:
   - tui.py       : Claude-Code-style terminal chat
 
 The agentic solve loop (tools + MCP) and platform adapters build on top of this.
+"""
+
+__version__ = "5.0.0"
