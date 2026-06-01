@@ -13,3 +13,6 @@ def main():
         from .tui import SYSTEM_PROMPT
         prompt = " ".join(args[1:]) or sys.stdin.read()
         conv = Conversation(system=SYSTEM_PROMPT)
+        conv.user(prompt)
+        router = Router()
+        text, brain = router.chat(conv.to_messages(), max_tokens=4096)
