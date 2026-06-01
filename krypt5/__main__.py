@@ -19,3 +19,6 @@ def main():
         sys.stdout.write(text + "\n")
         sys.stderr.write(f"[brain: {brain}]\n")
         return
+    if args and args[0] in ("--brains", "brains"):
+        from .router import Router
+        for p, status in Router().roster():
