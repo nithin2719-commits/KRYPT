@@ -25,3 +25,6 @@ def main():
             print(f"{p.name:16} {status:14} {p.model}")
         return
     if args and args[0] == "solve":
+        return _solve_cli(args[1:])
+    if args and args[0] == "plan":
+        return _plan_cli(args[1:])
