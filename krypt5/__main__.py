@@ -28,3 +28,6 @@ def main():
         return _solve_cli(args[1:])
     if args and args[0] == "plan":
         return _plan_cli(args[1:])
+    if args and args[0] == "eval":
+        return _eval_cli(args[1:])
+    if args and args[0] == "memory":
