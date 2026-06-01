@@ -16,3 +16,6 @@ def main():
         conv.user(prompt)
         router = Router()
         text, brain = router.chat(conv.to_messages(), max_tokens=4096)
+        sys.stdout.write(text + "\n")
+        sys.stderr.write(f"[brain: {brain}]\n")
+        return
