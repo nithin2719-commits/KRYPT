@@ -22,3 +22,6 @@ def main():
     if args and args[0] in ("--brains", "brains"):
         from .router import Router
         for p, status in Router().roster():
+            print(f"{p.name:16} {status:14} {p.model}")
+        return
+    if args and args[0] == "solve":
