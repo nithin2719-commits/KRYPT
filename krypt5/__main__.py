@@ -40,3 +40,6 @@ def main():
         return _campaign_cli(args[1:])
     if args and args[0] == "--simple":
         from .tui import run
+        return run()
+    # full-screen app in a real terminal; simple REPL when piped/no TTY
+    if sys.stdout.isatty() and sys.stdin.isatty():
