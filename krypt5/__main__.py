@@ -43,3 +43,6 @@ def main():
         return run()
     # full-screen app in a real terminal; simple REPL when piped/no TTY
     if sys.stdout.isatty() and sys.stdin.isatty():
+        try:
+            from .app import run
+            return run()
