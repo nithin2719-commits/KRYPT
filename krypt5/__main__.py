@@ -37,3 +37,6 @@ def main():
     if args and args[0] == "mcp":
         return _mcp_cli(args[1:])
     if args and args[0] == "campaign":
+        return _campaign_cli(args[1:])
+    if args and args[0] == "--simple":
+        from .tui import run
