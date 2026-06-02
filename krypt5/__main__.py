@@ -31,3 +31,6 @@ def main():
     if args and args[0] == "eval":
         return _eval_cli(args[1:])
     if args and args[0] == "memory":
+        return _memory_cli(args[1:])
+    if args and args[0] == "dashboard":
+        return _dashboard_cli(args[1:])
