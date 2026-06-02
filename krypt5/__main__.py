@@ -58,3 +58,6 @@ def _campaign_cli(args):
     from .campaign import run_campaign
     from .scoreboard import load_creds
     creds = load_creds()
+    url = args[0] if args and not args[0].startswith("-") else creds.get("url")
+    if not url:
+        print("usage: krypt campaign <url> [--token T] [--cookie C] [--max N] [--mcp]")
