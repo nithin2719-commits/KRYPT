@@ -52,3 +52,6 @@ def main():
     run()
 
 
+def _campaign_cli(args):
+    """krypt campaign <url> [--token T] [--cookie C] [--max N] [--concurrency K] [--mcp]"""
+    from .router import Router
