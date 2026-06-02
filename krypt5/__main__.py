@@ -34,3 +34,6 @@ def main():
         return _memory_cli(args[1:])
     if args and args[0] == "dashboard":
         return _dashboard_cli(args[1:])
+    if args and args[0] == "mcp":
+        return _mcp_cli(args[1:])
+    if args and args[0] == "campaign":
