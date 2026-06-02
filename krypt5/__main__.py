@@ -55,3 +55,6 @@ def main():
 def _campaign_cli(args):
     """krypt campaign <url> [--token T] [--cookie C] [--max N] [--concurrency K] [--mcp]"""
     from .router import Router
+    from .campaign import run_campaign
+    from .scoreboard import load_creds
+    creds = load_creds()
