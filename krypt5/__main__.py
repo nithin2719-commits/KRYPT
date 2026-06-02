@@ -49,3 +49,6 @@ def main():
         except Exception as e:
             print(f"[krypt] full-screen UI failed ({e}); falling back to simple mode")
     from .tui import run
+    run()
+
+
