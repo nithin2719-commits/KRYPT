@@ -64,3 +64,6 @@ def _campaign_cli(args):
         print("  or set CTFD_URL / CTFD_TOKEN (or CTF_COOKIE) in ~/.config/krypt/keys.env")
         return
 
+    def opt(name, default=None):
+        return args[args.index(name) + 1] if name in args else default
+    token = opt("--token", creds.get("token"))
