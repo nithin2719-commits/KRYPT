@@ -61,3 +61,6 @@ def _campaign_cli(args):
     url = args[0] if args and not args[0].startswith("-") else creds.get("url")
     if not url:
         print("usage: krypt campaign <url> [--token T] [--cookie C] [--max N] [--mcp]")
+        print("  or set CTFD_URL / CTFD_TOKEN (or CTF_COOKIE) in ~/.config/krypt/keys.env")
+        return
+
