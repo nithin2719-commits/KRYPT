@@ -76,3 +76,6 @@ def _campaign_cli(args):
         print("[krypt] connecting MCP …")
         hub = MCPHub()
     router = Router()
+    print(f"[krypt] campaign → {url}")
+    try:
+        rep = run_campaign(url, router, token=token, cookie=cookie, max_ch=max_ch,
