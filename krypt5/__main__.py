@@ -79,3 +79,6 @@ def _campaign_cli(args):
     print(f"[krypt] campaign → {url}")
     try:
         rep = run_campaign(url, router, token=token, cookie=cookie, max_ch=max_ch,
+                           concurrency=conc, hub=hub,
+                           on_event=lambda k, d: print(f"  [{k}] {d}"))
+        print("\n" + rep.summary())
