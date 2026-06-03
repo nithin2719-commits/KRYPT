@@ -70,3 +70,6 @@ def _campaign_cli(args):
     cookie = opt("--cookie", creds.get("cookie"))
     max_ch = int(opt("--max", 0))
     conc = int(opt("--concurrency", 2))
+    hub = None
+    if "--mcp" in args:
+        from .mcp_hub import MCPHub
