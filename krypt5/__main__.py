@@ -73,3 +73,6 @@ def _campaign_cli(args):
     hub = None
     if "--mcp" in args:
         from .mcp_hub import MCPHub
+        print("[krypt] connecting MCP …")
+        hub = MCPHub()
+    router = Router()
