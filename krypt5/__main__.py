@@ -67,3 +67,6 @@ def _campaign_cli(args):
     def opt(name, default=None):
         return args[args.index(name) + 1] if name in args else default
     token = opt("--token", creds.get("token"))
+    cookie = opt("--cookie", creds.get("cookie"))
+    max_ch = int(opt("--max", 0))
+    conc = int(opt("--concurrency", 2))
