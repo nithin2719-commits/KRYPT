@@ -88,3 +88,6 @@ def _campaign_cli(args):
         if hub:
             hub.shutdown()
 
+
+def _mcp_cli(args):
+    """krypt mcp [status|up]"""
