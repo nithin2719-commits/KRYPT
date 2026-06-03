@@ -85,3 +85,6 @@ def _campaign_cli(args):
     except Exception as e:
         print(f"[campaign error] {e}")
     finally:
+        if hub:
+            hub.shutdown()
+
