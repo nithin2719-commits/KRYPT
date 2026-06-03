@@ -91,3 +91,6 @@ def _campaign_cli(args):
 
 def _mcp_cli(args):
     """krypt mcp [status|up]"""
+    import os
+    sub = args[0] if args else "status"
+    if sub == "up":
