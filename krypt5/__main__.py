@@ -82,3 +82,6 @@ def _campaign_cli(args):
                            concurrency=conc, hub=hub,
                            on_event=lambda k, d: print(f"  [{k}] {d}"))
         print("\n" + rep.summary())
+    except Exception as e:
+        print(f"[campaign error] {e}")
+    finally:
