@@ -109,3 +109,6 @@ def _mcp_cli(args):
     else:
         print(f"no MCP servers connected: {hub.errors}")
         print("start the backend: krypt mcp up")
+    hub.shutdown()
+
+
