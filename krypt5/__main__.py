@@ -97,3 +97,6 @@ def _mcp_cli(args):
         import subprocess
         script = os.path.expanduser("~/tools/hexstrike-ai/start-hexstrike.sh")
         print(f"[krypt] starting hexstrike backend: {script}")
+        subprocess.Popen(["bash", script], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        print("[krypt] launched in background (port 8889). Re-run: krypt mcp status")
+        return
