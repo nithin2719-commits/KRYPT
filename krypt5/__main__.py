@@ -121,3 +121,6 @@ def _solve_cli(args):
         print("usage: krypt solve <dir> [--brain NAME] [--agy] [--prefix flag]")
         return
     path = os.path.expanduser(args[0])
+    brain = None
+    prefix = ""
+    steps = 16
