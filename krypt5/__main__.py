@@ -106,3 +106,6 @@ def _mcp_cli(args):
         for srv, tools in hub.tool_index().items():
             print(f"● {srv}: {len(tools)} tools")
             print(f"  {', '.join(tools[:16])}…")
+    else:
+        print(f"no MCP servers connected: {hub.errors}")
+        print("start the backend: krypt mcp up")
