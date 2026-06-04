@@ -124,3 +124,6 @@ def _solve_cli(args):
     brain = None
     prefix = ""
     steps = 16
+    if "--agy" in args:
+        brain = "agy-hydrogen"
+    if "--brain" in args:
