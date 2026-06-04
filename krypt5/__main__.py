@@ -115,3 +115,6 @@ def _mcp_cli(args):
 def _solve_cli(args):
     """krypt solve <dir> [--brain NAME] [--agy] [--prefix flag] [--steps N]"""
     import os
+    from .router import Router
+    from .agent import solve
+    if not args:
