@@ -112,3 +112,6 @@ def _mcp_cli(args):
     hub.shutdown()
 
 
+def _solve_cli(args):
+    """krypt solve <dir> [--brain NAME] [--agy] [--prefix flag] [--steps N]"""
+    import os
