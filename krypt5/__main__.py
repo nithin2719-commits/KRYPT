@@ -94,3 +94,6 @@ def _mcp_cli(args):
     import os
     sub = args[0] if args else "status"
     if sub == "up":
+        import subprocess
+        script = os.path.expanduser("~/tools/hexstrike-ai/start-hexstrike.sh")
+        print(f"[krypt] starting hexstrike backend: {script}")
