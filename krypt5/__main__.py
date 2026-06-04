@@ -118,3 +118,6 @@ def _solve_cli(args):
     from .router import Router
     from .agent import solve
     if not args:
+        print("usage: krypt solve <dir> [--brain NAME] [--agy] [--prefix flag]")
+        return
+    path = os.path.expanduser(args[0])
