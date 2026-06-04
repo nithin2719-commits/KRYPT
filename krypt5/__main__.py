@@ -103,3 +103,6 @@ def _mcp_cli(args):
     from .mcp_hub import MCPHub
     hub = MCPHub()
     if hub.active:
+        for srv, tools in hub.tool_index().items():
+            print(f"● {srv}: {len(tools)} tools")
+            print(f"  {', '.join(tools[:16])}…")
