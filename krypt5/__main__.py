@@ -100,3 +100,6 @@ def _mcp_cli(args):
         subprocess.Popen(["bash", script], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         print("[krypt] launched in background (port 8889). Re-run: krypt mcp status")
         return
+    from .mcp_hub import MCPHub
+    hub = MCPHub()
+    if hub.active:
