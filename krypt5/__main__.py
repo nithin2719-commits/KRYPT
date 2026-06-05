@@ -133,3 +133,6 @@ def _solve_cli(args):
     if "--steps" in args:
         steps = int(args[args.index("--steps") + 1])
     if not os.path.exists(path):
+        print(f"no such path: {path}")
+        return
+    router = Router()
