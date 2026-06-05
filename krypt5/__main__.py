@@ -151,3 +151,6 @@ def _solve_cli(args):
             print(f"[krypt] MCP: no servers connected ({hub.errors})")
     print(f"[krypt] solving {path}" + (f" with {brain}" if brain else "") + " …")
     res = solve("Recover the flag from these files.", path, router,
+                expect_prefix=prefix, max_steps=steps, hub=hub,
+                on_event=lambda k, d: print(f"  {k}: {d}"))
+    if hub:
