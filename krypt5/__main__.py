@@ -142,3 +142,6 @@ def _solve_cli(args):
     hub = None
     if "--mcp" in args:
         from .mcp_hub import MCPHub
+        print("[krypt] connecting MCP hub …")
+        hub = MCPHub()
+        if hub.active:
