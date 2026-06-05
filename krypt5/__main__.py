@@ -130,3 +130,6 @@ def _solve_cli(args):
         brain = args[args.index("--brain") + 1]
     if "--prefix" in args:
         prefix = args[args.index("--prefix") + 1]
+    if "--steps" in args:
+        steps = int(args[args.index("--steps") + 1])
+    if not os.path.exists(path):
