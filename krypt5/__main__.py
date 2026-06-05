@@ -127,3 +127,6 @@ def _solve_cli(args):
     if "--agy" in args:
         brain = "agy-hydrogen"
     if "--brain" in args:
+        brain = args[args.index("--brain") + 1]
+    if "--prefix" in args:
+        prefix = args[args.index("--prefix") + 1]
