@@ -148,3 +148,6 @@ def _solve_cli(args):
             print(f"[krypt] MCP: {sum(len(v) for v in hub.tool_index().values())} tools "
                   f"across {', '.join(hub.tool_index())}")
         else:
+            print(f"[krypt] MCP: no servers connected ({hub.errors})")
+    print(f"[krypt] solving {path}" + (f" with {brain}" if brain else "") + " …")
+    res = solve("Recover the flag from these files.", path, router,
