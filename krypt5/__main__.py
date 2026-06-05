@@ -139,3 +139,6 @@ def _solve_cli(args):
     if brain and not router.pin(brain):
         print(f"no brain '{brain}' — try: krypt --brains")
         return
+    hub = None
+    if "--mcp" in args:
+        from .mcp_hub import MCPHub
