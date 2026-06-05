@@ -145,3 +145,6 @@ def _solve_cli(args):
         print("[krypt] connecting MCP hub …")
         hub = MCPHub()
         if hub.active:
+            print(f"[krypt] MCP: {sum(len(v) for v in hub.tool_index().values())} tools "
+                  f"across {', '.join(hub.tool_index())}")
+        else:
