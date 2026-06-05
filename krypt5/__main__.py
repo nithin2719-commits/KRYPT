@@ -136,3 +136,6 @@ def _solve_cli(args):
         print(f"no such path: {path}")
         return
     router = Router()
+    if brain and not router.pin(brain):
+        print(f"no brain '{brain}' — try: krypt --brains")
+        return
