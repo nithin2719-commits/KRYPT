@@ -157,3 +157,6 @@ def _solve_cli(args):
         hub.shutdown()
     print()
     if res.solved:
+        print(f"FLAG: {res.flag}")
+        print(f"[method={res.method} brains={','.join(res.brains_used) or '-'} steps={res.steps}]")
+    else:
