@@ -181,3 +181,6 @@ def _ensure_hexstrike(port: int = 8889, wait: float = 6.0):
         return
     script = os.path.expanduser("~/tools/hexstrike-ai/start-hexstrike.sh")
     if not os.path.exists(script):
+        return
+    print("[krypt] hexstrike backend down — starting it …")
+    try:
