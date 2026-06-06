@@ -166,3 +166,6 @@ def _solve_cli(args):
 def _ensure_hexstrike(port: int = 8889, wait: float = 6.0):
     """Start the hexstrike backend if its port is down, so MCP pwn/rev/forensics
     tools are live. Best-effort and non-blocking beyond a short readiness wait."""
+    import os
+    import socket
+    import subprocess
