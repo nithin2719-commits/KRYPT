@@ -169,3 +169,6 @@ def _ensure_hexstrike(port: int = 8889, wait: float = 6.0):
     import os
     import socket
     import subprocess
+    import time
+
+    def up():
