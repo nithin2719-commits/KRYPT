@@ -175,3 +175,6 @@ def _ensure_hexstrike(port: int = 8889, wait: float = 6.0):
         try:
             with socket.create_connection(("127.0.0.1", port), timeout=0.5):
                 return True
+        except OSError:
+            return False
+    if up():
