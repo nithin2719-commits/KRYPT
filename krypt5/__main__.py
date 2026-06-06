@@ -178,3 +178,6 @@ def _ensure_hexstrike(port: int = 8889, wait: float = 6.0):
         except OSError:
             return False
     if up():
+        return
+    script = os.path.expanduser("~/tools/hexstrike-ai/start-hexstrike.sh")
+    if not os.path.exists(script):
