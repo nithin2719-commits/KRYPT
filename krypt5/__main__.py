@@ -154,3 +154,6 @@ def _solve_cli(args):
                 expect_prefix=prefix, max_steps=steps, hub=hub,
                 on_event=lambda k, d: print(f"  {k}: {d}"))
     if hub:
+        hub.shutdown()
+    print()
+    if res.solved:
