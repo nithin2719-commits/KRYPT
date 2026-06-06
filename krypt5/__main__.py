@@ -160,3 +160,6 @@ def _solve_cli(args):
         print(f"FLAG: {res.flag}")
         print(f"[method={res.method} brains={','.join(res.brains_used) or '-'} steps={res.steps}]")
     else:
+        print(f"[no flag after {res.steps} steps — retry: krypt solve {args[0]} --agy]")
+
+
