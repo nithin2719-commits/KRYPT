@@ -202,3 +202,6 @@ def _plan_cli(args):
     Planner-directed solve: a persistent planner delegates to specialist executors,
     carries evidence between attempts, escalates the brain on stagnation, pivots the
     category when a domain dead-ends, and VERIFIES the flag was derived from evidence
+    before accepting it. Best for multi-step challenges (crypto chains, rev→pwn).
+    """
+    import os
