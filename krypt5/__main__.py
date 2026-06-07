@@ -214,3 +214,6 @@ def _plan_cli(args):
     if not os.path.exists(path):
         print(f"no such path: {path}")
         return
+
+    def opt(name, default):
+        return args[args.index(name) + 1] if name in args else default
