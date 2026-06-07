@@ -184,3 +184,6 @@ def _ensure_hexstrike(port: int = 8889, wait: float = 6.0):
         return
     print("[krypt] hexstrike backend down — starting it …")
     try:
+        subprocess.Popen(["bash", script], stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True)
+    except Exception:
