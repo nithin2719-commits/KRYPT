@@ -187,3 +187,6 @@ def _ensure_hexstrike(port: int = 8889, wait: float = 6.0):
         subprocess.Popen(["bash", script], stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL, start_new_session=True)
     except Exception:
+        return
+    t0 = time.time()
+    while time.time() - t0 < wait:
