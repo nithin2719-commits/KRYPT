@@ -226,3 +226,6 @@ def _plan_cli(args):
         _ensure_hexstrike()
         from .mcp_hub import MCPHub
         print("[krypt] connecting MCP hub …")
+        hub = MCPHub()
+        if hub.active:
+            n = sum(len(v) for v in hub.tool_index().values())
