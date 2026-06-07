@@ -220,3 +220,6 @@ def _plan_cli(args):
     prefix = opt("--prefix", "")
     attempts = int(opt("--attempts", 6))
     steps = int(opt("--steps", 8))
+    # MCP is ON by default for the planner (full toolset from step 1); --no-mcp opts out
+    hub = None
+    if "--no-mcp" not in args:
