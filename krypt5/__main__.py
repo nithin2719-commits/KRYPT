@@ -211,3 +211,6 @@ def _plan_cli(args):
         print("usage: krypt plan <dir> [--prefix flag] [--attempts N] [--steps N] [--mcp]")
         return
     path = os.path.expanduser(args[0])
+    if not os.path.exists(path):
+        print(f"no such path: {path}")
+        return
