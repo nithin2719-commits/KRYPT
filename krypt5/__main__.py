@@ -217,3 +217,6 @@ def _plan_cli(args):
 
     def opt(name, default):
         return args[args.index(name) + 1] if name in args else default
+    prefix = opt("--prefix", "")
+    attempts = int(opt("--attempts", 6))
+    steps = int(opt("--steps", 8))
