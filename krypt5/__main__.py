@@ -190,3 +190,6 @@ def _ensure_hexstrike(port: int = 8889, wait: float = 6.0):
         return
     t0 = time.time()
     while time.time() - t0 < wait:
+        if up():
+            print(f"[krypt] hexstrike up on :{port}")
+            return
