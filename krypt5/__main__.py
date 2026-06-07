@@ -205,3 +205,6 @@ def _plan_cli(args):
     before accepting it. Best for multi-step challenges (crypto chains, rev→pwn).
     """
     import os
+    from .router import Router
+    from .planner import run as plan_run
+    if not args or args[0].startswith("-"):
