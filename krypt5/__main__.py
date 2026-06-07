@@ -196,3 +196,6 @@ def _ensure_hexstrike(port: int = 8889, wait: float = 6.0):
         time.sleep(0.5)
 
 
+def _plan_cli(args):
+    """krypt plan <dir> [--prefix flag] [--attempts N] [--steps N] [--mcp]
+
