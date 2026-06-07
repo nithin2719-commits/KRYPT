@@ -208,3 +208,6 @@ def _plan_cli(args):
     from .router import Router
     from .planner import run as plan_run
     if not args or args[0].startswith("-"):
+        print("usage: krypt plan <dir> [--prefix flag] [--attempts N] [--steps N] [--mcp]")
+        return
+    path = os.path.expanduser(args[0])
