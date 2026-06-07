@@ -223,3 +223,6 @@ def _plan_cli(args):
     # MCP is ON by default for the planner (full toolset from step 1); --no-mcp opts out
     hub = None
     if "--no-mcp" not in args:
+        _ensure_hexstrike()
+        from .mcp_hub import MCPHub
+        print("[krypt] connecting MCP hub …")
