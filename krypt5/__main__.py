@@ -199,3 +199,6 @@ def _ensure_hexstrike(port: int = 8889, wait: float = 6.0):
 def _plan_cli(args):
     """krypt plan <dir> [--prefix flag] [--attempts N] [--steps N] [--mcp]
 
+    Planner-directed solve: a persistent planner delegates to specialist executors,
+    carries evidence between attempts, escalates the brain on stagnation, pivots the
+    category when a domain dead-ends, and VERIFIES the flag was derived from evidence
