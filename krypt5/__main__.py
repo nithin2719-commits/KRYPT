@@ -256,3 +256,6 @@ def _plan_cli(args):
         print(f"[no verified flag after {res.attempts} attempts]")
         print("evidence gathered:")
         for c in res.state.cards[-4:]:
+            print("  " + c.render().replace("\n", "\n  "))
+
+
