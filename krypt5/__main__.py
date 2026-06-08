@@ -259,3 +259,6 @@ def _plan_cli(args):
             print("  " + c.render().replace("\n", "\n  "))
 
 
+def _eval_cli(args):
+    """krypt eval [--brain NAME] [--mcp] [--seed N] — compare architectures A–E."""
+    from .eval import run_eval, format_report
