@@ -232,3 +232,6 @@ def _plan_cli(args):
             print(f"[krypt] MCP: {n} tools across {', '.join(hub.tool_index())}")
         else:
             print(f"[krypt] MCP: no servers connected ({getattr(hub,'errors',{})}) — "
+                  "solving with deterministic + bash/python only")
+    router = Router()
+    # persistent memory on by default (recall prior techniques + instant resume)
