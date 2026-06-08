@@ -229,3 +229,6 @@ def _plan_cli(args):
         hub = MCPHub()
         if hub.active:
             n = sum(len(v) for v in hub.tool_index().values())
+            print(f"[krypt] MCP: {n} tools across {', '.join(hub.tool_index())}")
+        else:
+            print(f"[krypt] MCP: no servers connected ({getattr(hub,'errors',{})}) — "
