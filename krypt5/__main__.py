@@ -238,3 +238,6 @@ def _plan_cli(args):
     mem = None
     if "--no-memory" not in args:
         from .memory import Memory
+        mem = Memory()
+    print(f"[krypt] planner solving {path} …")
+    res = plan_run("Recover the flag from these files.", path, router,
