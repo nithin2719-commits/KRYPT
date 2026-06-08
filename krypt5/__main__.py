@@ -247,3 +247,6 @@ def _plan_cli(args):
     if hub:
         hub.shutdown()
     if mem:
+        mem.close()
+    print()
+    if res.solved:
