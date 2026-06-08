@@ -235,3 +235,6 @@ def _plan_cli(args):
                   "solving with deterministic + bash/python only")
     router = Router()
     # persistent memory on by default (recall prior techniques + instant resume)
+    mem = None
+    if "--no-memory" not in args:
+        from .memory import Memory
