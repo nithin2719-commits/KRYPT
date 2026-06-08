@@ -241,3 +241,6 @@ def _plan_cli(args):
         mem = Memory()
     print(f"[krypt] planner solving {path} …")
     res = plan_run("Recover the flag from these files.", path, router,
+                   expect_prefix=prefix, max_attempts=attempts,
+                   steps_per_attempt=steps, hub=hub, memory=mem,
+                   on_event=lambda k, d="": print(f"  {k}: {d}"))
