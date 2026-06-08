@@ -244,3 +244,6 @@ def _plan_cli(args):
                    expect_prefix=prefix, max_attempts=attempts,
                    steps_per_attempt=steps, hub=hub, memory=mem,
                    on_event=lambda k, d="": print(f"  {k}: {d}"))
+    if hub:
+        hub.shutdown()
+    if mem:
