@@ -253,3 +253,6 @@ def _plan_cli(args):
         print(f"FLAG: {res.flag}")
         print(f"[verified={res.verified} method={res.method} attempts={res.attempts}]")
     else:
+        print(f"[no verified flag after {res.attempts} attempts]")
+        print("evidence gathered:")
+        for c in res.state.cards[-4:]:
