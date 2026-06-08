@@ -250,3 +250,6 @@ def _plan_cli(args):
         mem.close()
     print()
     if res.solved:
+        print(f"FLAG: {res.flag}")
+        print(f"[verified={res.verified} method={res.method} attempts={res.attempts}]")
+    else:
