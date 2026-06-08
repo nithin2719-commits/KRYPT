@@ -262,3 +262,6 @@ def _plan_cli(args):
 def _eval_cli(args):
     """krypt eval [--brain NAME] [--mcp] [--seed N] — compare architectures A–E."""
     from .eval import run_eval, format_report
+    def opt(n, d=None):
+        return args[args.index(n) + 1] if n in args else d
+    brain = opt("--brain")
