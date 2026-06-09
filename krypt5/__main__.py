@@ -292,3 +292,6 @@ def _memory_cli(args):
             print("•", hit)
     else:
         s = m.stats()
+        print(f"episodic: {s['episodic']}  solved: {s['solved']}  "
+              f"procedural: {s['procedural']}  semantic: {s['semantic']}")
+        if s["top"]:
