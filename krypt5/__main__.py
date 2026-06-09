@@ -280,3 +280,6 @@ def _eval_cli(args):
     if hub:
         hub.shutdown()
 
+
+def _memory_cli(args):
+    """krypt memory [stats|search <q>] — inspect the persistent memory store."""
