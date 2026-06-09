@@ -274,3 +274,6 @@ def _eval_cli(args):
         hub = MCPHub()
     mode = "with live brains" if not offline else "offline (deterministic layer)"
     print(f"[krypt] running evaluation (A–E) {mode} on fresh synthetic challenges …\n")
+    rep = run_eval(brain=brain, hub=hub, seed=seed, offline=offline)
+    print(format_report(rep))
+    print(f"\n[saved → ~/.config/krypt/eval/latest.json]")
