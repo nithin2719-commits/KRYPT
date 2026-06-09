@@ -265,3 +265,6 @@ def _eval_cli(args):
     def opt(n, d=None):
         return args[args.index(n) + 1] if n in args else d
     brain = opt("--brain")
+    seed = int(opt("--seed", 0))
+    offline = "--llm" not in args          # offline by default; --llm exercises brains
+    hub = None
