@@ -271,3 +271,6 @@ def _eval_cli(args):
     if "--mcp" in args:
         _ensure_hexstrike()
         from .mcp_hub import MCPHub
+        hub = MCPHub()
+    mode = "with live brains" if not offline else "offline (deterministic layer)"
+    print(f"[krypt] running evaluation (A–E) {mode} on fresh synthetic challenges …\n")
