@@ -268,3 +268,6 @@ def _eval_cli(args):
     seed = int(opt("--seed", 0))
     offline = "--llm" not in args          # offline by default; --llm exercises brains
     hub = None
+    if "--mcp" in args:
+        _ensure_hexstrike()
+        from .mcp_hub import MCPHub
