@@ -277,3 +277,6 @@ def _eval_cli(args):
     rep = run_eval(brain=brain, hub=hub, seed=seed, offline=offline)
     print(format_report(rep))
     print(f"\n[saved → ~/.config/krypt/eval/latest.json]")
+    if hub:
+        hub.shutdown()
+
