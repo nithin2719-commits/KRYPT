@@ -286,3 +286,6 @@ def _memory_cli(args):
     from .memory import Memory
     m = Memory()
     sub = args[0] if args else "stats"
+    if sub == "search":
+        q = " ".join(args[1:])
+        for hit in m.search(q):
