@@ -283,3 +283,6 @@ def _eval_cli(args):
 
 def _memory_cli(args):
     """krypt memory [stats|search <q>] — inspect the persistent memory store."""
+    from .memory import Memory
+    m = Memory()
+    sub = args[0] if args else "stats"
