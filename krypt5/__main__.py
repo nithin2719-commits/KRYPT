@@ -289,3 +289,6 @@ def _memory_cli(args):
     if sub == "search":
         q = " ".join(args[1:])
         for hit in m.search(q):
+            print("•", hit)
+    else:
+        s = m.stats()
