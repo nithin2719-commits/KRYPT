@@ -301,3 +301,6 @@ def _memory_cli(args):
     m.close()
 
 
+def _dashboard_cli(args):
+    """krypt dashboard [--port N] — launch the SOC web console."""
+    from . import dashboard
