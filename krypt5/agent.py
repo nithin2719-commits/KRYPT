@@ -1,3 +1,6 @@
 """The brain-agnostic solve loop.
 
 Flow for one challenge:
+  1. auto_extract pre-pass — flag sitting in a file / binary strings? Done, no LLM.
+  2. otherwise a ReAct loop: the brain emits ONE action per step (a ```bash or
+     ```python block, or `FLAG: ...`); KRYPT runs it in the workdir and feeds
