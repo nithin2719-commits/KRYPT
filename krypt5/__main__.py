@@ -310,3 +310,4 @@ def _dashboard_cli(args):
 
 
 if __name__ == "__main__":
+    main()
