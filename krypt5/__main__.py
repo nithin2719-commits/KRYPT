@@ -307,3 +307,6 @@ def _dashboard_cli(args):
     def opt(n, d):
         return args[args.index(n) + 1] if n in args else d
     dashboard.run(port=int(opt("--port", 7979)))
+
+
+if __name__ == "__main__":
