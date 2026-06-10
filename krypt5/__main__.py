@@ -295,3 +295,6 @@ def _memory_cli(args):
         print(f"episodic: {s['episodic']}  solved: {s['solved']}  "
               f"procedural: {s['procedural']}  semantic: {s['semantic']}")
         if s["top"]:
+            print("top techniques:")
+            for t in s["top"]:
+                print(f"  {t['category']:10} {t['technique']:16} ×{t['wins']}")
