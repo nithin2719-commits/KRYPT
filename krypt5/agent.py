@@ -7,3 +7,6 @@ Flow for one challenge:
      back the observation. Every reply and observation is flag-scanned, so a flag
      is caught the instant it appears, not only when the model announces it.
 
+Any brain works because the Router handles the call and failover — the loop just
+needs text in, text out. Same loop runs on Ollama, agy/Hydrogen, NVIDIA, Claude.
+"""
