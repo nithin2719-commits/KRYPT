@@ -304,3 +304,6 @@ def _memory_cli(args):
 def _dashboard_cli(args):
     """krypt dashboard [--port N] — launch the SOC web console."""
     from . import dashboard
+    def opt(n, d):
+        return args[args.index(n) + 1] if n in args else d
+    dashboard.run(port=int(opt("--port", 7979)))
