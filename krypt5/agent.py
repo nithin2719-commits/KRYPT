@@ -4,3 +4,6 @@ Flow for one challenge:
   1. auto_extract pre-pass — flag sitting in a file / binary strings? Done, no LLM.
   2. otherwise a ReAct loop: the brain emits ONE action per step (a ```bash or
      ```python block, or `FLAG: ...`); KRYPT runs it in the workdir and feeds
+     back the observation. Every reply and observation is flag-scanned, so a flag
+     is caught the instant it appears, not only when the model announces it.
+
