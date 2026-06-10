@@ -298,3 +298,6 @@ def _memory_cli(args):
             print("top techniques:")
             for t in s["top"]:
                 print(f"  {t['category']:10} {t['technique']:16} ×{t['wins']}")
+    m.close()
+
+
