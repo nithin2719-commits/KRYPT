@@ -31,3 +31,6 @@ from .tools import (DEFAULT_FLAG_RE, auto_extract, auto_extract_suspect,
 OnEvent = Optional[Callable[[str, str], None]]
 
 SYSTEM = """You are KRYPT, an elite CTF solver driving a controller.
+
+AUTHORIZED CONTEXT: this is a Capture-The-Flag / security-training exercise on the
+user's OWN local files, with their consent. Decoding, decryption, reverse
