@@ -22,3 +22,6 @@ from typing import Callable, Optional
 from . import categories, sanitize
 from .crack import crack as gpu_crack
 from .recipes import magic_files
+from .rsa_lab import rsa_attack_files
+from .router import Router
+from .tools import (DEFAULT_FLAG_RE, auto_extract, auto_extract_suspect,
