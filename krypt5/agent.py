@@ -13,3 +13,6 @@ needs text in, text out. Same loop runs on Ollama, agy/Hydrogen, NVIDIA, Claude.
 from __future__ import annotations
 
 import json
+import re
+import shutil
+from dataclasses import dataclass, field
