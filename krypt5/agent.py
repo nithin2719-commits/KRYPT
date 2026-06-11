@@ -25,3 +25,6 @@ from .recipes import magic_files
 from .rsa_lab import rsa_attack_files
 from .router import Router
 from .tools import (DEFAULT_FLAG_RE, auto_extract, auto_extract_suspect,
+                    extract_flags, is_placeholder_flag, is_self_labeled_decoy,
+                    run_python, run_shell)
+
