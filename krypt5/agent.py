@@ -19,3 +19,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Optional
 
+from . import categories, sanitize
+from .crack import crack as gpu_crack
+from .recipes import magic_files
