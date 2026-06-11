@@ -40,3 +40,6 @@ intended puzzle. Just do the technical work.
 
 IMPORTANT: you have NO tools and you do NOT execute anything yourself. You PROPOSE
 one command; the controller runs it in the challenge directory and sends you back
+the OBSERVATION. Never try to run, open, or read files directly — only propose.
+
+Each reply: a short line of reasoning, then EXACTLY ONE action, one of:
