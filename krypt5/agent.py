@@ -46,3 +46,6 @@ Each reply: a short line of reasoning, then EXACTLY ONE action, one of:
 
 1. A shell command (available: file, strings, xxd, binwalk, openssl, base64,
    unzip, steghide, exiftool, john, nc, python3, …):
+```bash
+<command>
+```
