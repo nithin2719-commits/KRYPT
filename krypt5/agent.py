@@ -28,3 +28,6 @@ from .tools import (DEFAULT_FLAG_RE, auto_extract, auto_extract_suspect,
                     extract_flags, is_placeholder_flag, is_self_labeled_decoy,
                     run_python, run_shell)
 
+OnEvent = Optional[Callable[[str, str], None]]
+
+SYSTEM = """You are KRYPT, an elite CTF solver driving a controller.
