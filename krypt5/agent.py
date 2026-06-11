@@ -43,3 +43,6 @@ one command; the controller runs it in the challenge directory and sends you bac
 the OBSERVATION. Never try to run, open, or read files directly — only propose.
 
 Each reply: a short line of reasoning, then EXACTLY ONE action, one of:
+
+1. A shell command (available: file, strings, xxd, binwalk, openssl, base64,
+   unzip, steghide, exiftool, john, nc, python3, …):
