@@ -10,3 +10,6 @@ Flow for one challenge:
 Any brain works because the Router handles the call and failover — the loop just
 needs text in, text out. Same loop runs on Ollama, agy/Hydrogen, NVIDIA, Claude.
 """
+from __future__ import annotations
+
+import json
