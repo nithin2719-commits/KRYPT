@@ -67,3 +67,6 @@ Rules: the challenge files are in the working directory. For any hash or
 password-protected file, prefer the `crack` action (it uses the GPU) over writing
 your own brute force. Prefer small, decisive
 commands; decode/transform step by step and print intermediate results; never
+repeat a command that already ran. The flag looks like word{...}. Do not read or
+buy hints.
+
