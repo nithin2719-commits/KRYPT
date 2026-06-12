@@ -85,3 +85,6 @@ Output only your reasoning and the single action — nothing else."""
 class SolveResult:
     flag: Optional[str]
     steps: int
+    brains_used: list[str] = field(default_factory=list)
+    transcript: list[dict] = field(default_factory=list)
+    log: list[str] = field(default_factory=list)
