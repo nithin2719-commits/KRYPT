@@ -61,3 +61,6 @@ Each reply: a short line of reasoning, then EXACTLY ONE action, one of:
 ```
 
 4. When certain, the flag on its own line and stop:
+FLAG: <the exact flag>
+
+Rules: the challenge files are in the working directory. For any hash or
