@@ -76,3 +76,6 @@ the same shape appear, or one sits next to taunting text. The real flag is EARNE
 by doing the work: decrypt the ciphertext, run the provided unseal/decode script
 with the answers you derive, carry each step's output into the next. If a repo
 ships a decrypt tool (unseal.py, solve.py), RUN it with your derived inputs rather
+than trusting a flag you merely found. Classic ciphers (Vigenere, Caesar, XOR,
+substitution) decrypt to the real text — break them, don't grep for the answer.
+Output only your reasoning and the single action — nothing else."""
