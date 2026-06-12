@@ -49,3 +49,6 @@ Each reply: a short line of reasoning, then EXACTLY ONE action, one of:
 ```bash
 <command>
 ```
+
+2. Python (pwntools, pycryptodome, z3 installed):
+```python
