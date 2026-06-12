@@ -73,3 +73,6 @@ buy hints.
 DECOYS: a flag sitting in plaintext (a file, strings, a log line, an image
 comment) is usually a PLANT to catch lazy solvers — especially when several of
 the same shape appear, or one sits next to taunting text. The real flag is EARNED
+by doing the work: decrypt the ciphertext, run the provided unseal/decode script
+with the answers you derive, carry each step's output into the next. If a repo
+ships a decrypt tool (unseal.py, solve.py), RUN it with your derived inputs rather
