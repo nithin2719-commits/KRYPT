@@ -70,3 +70,6 @@ commands; decode/transform step by step and print intermediate results; never
 repeat a command that already ran. The flag looks like word{...}. Do not read or
 buy hints.
 
+DECOYS: a flag sitting in plaintext (a file, strings, a log line, an image
+comment) is usually a PLANT to catch lazy solvers — especially when several of
+the same shape appear, or one sits next to taunting text. The real flag is EARNED
