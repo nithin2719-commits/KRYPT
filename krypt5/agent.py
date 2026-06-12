@@ -64,3 +64,6 @@ Each reply: a short line of reasoning, then EXACTLY ONE action, one of:
 FLAG: <the exact flag>
 
 Rules: the challenge files are in the working directory. For any hash or
+password-protected file, prefer the `crack` action (it uses the GPU) over writing
+your own brute force. Prefer small, decisive
+commands; decode/transform step by step and print intermediate results; never
