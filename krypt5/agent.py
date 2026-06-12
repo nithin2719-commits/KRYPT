@@ -52,3 +52,6 @@ Each reply: a short line of reasoning, then EXACTLY ONE action, one of:
 
 2. Python (pwntools, pycryptodome, z3 installed):
 ```python
+<code that prints what you need>
+```
+
