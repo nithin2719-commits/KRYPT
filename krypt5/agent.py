@@ -82,3 +82,6 @@ Output only your reasoning and the single action — nothing else."""
 
 
 @dataclass
+class SolveResult:
+    flag: Optional[str]
+    steps: int
