@@ -58,3 +58,6 @@ Each reply: a short line of reasoning, then EXACTLY ONE action, one of:
 3. Crack a hash or a locked file on the GPU (hashcat/john + rockyou, RTX GPU):
 ```crack
 <a hash string, OR a path to a locked .zip/.rar/.pdf/.kdbx>
+```
+
+4. When certain, the flag on its own line and stop:
