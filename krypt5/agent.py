@@ -79,3 +79,6 @@ ships a decrypt tool (unseal.py, solve.py), RUN it with your derived inputs rath
 than trusting a flag you merely found. Classic ciphers (Vigenere, Caesar, XOR,
 substitution) decrypt to the real text — break them, don't grep for the answer.
 Output only your reasoning and the single action — nothing else."""
+
+
+@dataclass
