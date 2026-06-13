@@ -103,3 +103,6 @@ def _parse_action(reply: str):
     m = re.search(r"^FLAG:\s*(.+?)\s*$", reply, re.M)
     if m:
         return "flag", m.group(1).strip()
+    blocks = _FENCE.findall(reply)
+    if not blocks:
+        return None, ""
