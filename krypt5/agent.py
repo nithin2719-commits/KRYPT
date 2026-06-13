@@ -106,3 +106,6 @@ def _parse_action(reply: str):
     blocks = _FENCE.findall(reply)
     if not blocks:
         return None, ""
+    lang, code = blocks[-1]  # act on the last block
+    lang = (lang or "").lower()
+    if lang == "mcp":
