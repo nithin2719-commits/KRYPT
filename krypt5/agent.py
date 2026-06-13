@@ -109,3 +109,6 @@ def _parse_action(reply: str):
     lang, code = blocks[-1]  # act on the last block
     lang = (lang or "").lower()
     if lang == "mcp":
+        return "mcp", code.strip()
+    if lang == "crack":
+        return "crack", code.strip()
