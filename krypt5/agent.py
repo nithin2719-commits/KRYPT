@@ -112,3 +112,6 @@ def _parse_action(reply: str):
         return "mcp", code.strip()
     if lang == "crack":
         return "crack", code.strip()
+    if lang in ("python", "py"):
+        return "python", code.strip()
+    if lang in ("bash", "sh", "shell", "console", ""):
