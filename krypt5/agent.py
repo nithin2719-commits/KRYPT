@@ -97,3 +97,6 @@ class SolveResult:
 
 _FENCE = re.compile(r"```(\w+)?\s*\n(.*?)```", re.S)
 
+
+def _parse_action(reply: str):
+    """Return ('flag', value) | ('bash', code) | ('python', code) | (None, '')."""
