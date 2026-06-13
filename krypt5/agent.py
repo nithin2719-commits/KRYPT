@@ -115,3 +115,6 @@ def _parse_action(reply: str):
     if lang in ("python", "py"):
         return "python", code.strip()
     if lang in ("bash", "sh", "shell", "console", ""):
+        return "bash", code.strip()
+    return "bash", code.strip()
+
