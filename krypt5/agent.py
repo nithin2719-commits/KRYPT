@@ -91,3 +91,6 @@ class SolveResult:
     method: str = ""   # "auto" | "agent" | "none"
 
     @property
+    def solved(self) -> bool:
+        return self.flag is not None
+
