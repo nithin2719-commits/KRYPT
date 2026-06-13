@@ -118,3 +118,6 @@ def _parse_action(reply: str):
         return "bash", code.strip()
     return "bash", code.strip()
 
+
+def _unpack_archives(workdir: str) -> None:
+    """Safely extract any zip/tar archives in the workdir so the solver sees the
