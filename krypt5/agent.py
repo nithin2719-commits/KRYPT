@@ -100,3 +100,6 @@ _FENCE = re.compile(r"```(\w+)?\s*\n(.*?)```", re.S)
 
 def _parse_action(reply: str):
     """Return ('flag', value) | ('bash', code) | ('python', code) | (None, '')."""
+    m = re.search(r"^FLAG:\s*(.+?)\s*$", reply, re.M)
+    if m:
+        return "flag", m.group(1).strip()
