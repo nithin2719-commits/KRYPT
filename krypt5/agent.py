@@ -94,3 +94,6 @@ class SolveResult:
     def solved(self) -> bool:
         return self.flag is not None
 
+
+_FENCE = re.compile(r"```(\w+)?\s*\n(.*?)```", re.S)
+
