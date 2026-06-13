@@ -88,3 +88,6 @@ class SolveResult:
     brains_used: list[str] = field(default_factory=list)
     transcript: list[dict] = field(default_factory=list)
     log: list[str] = field(default_factory=list)
+    method: str = ""   # "auto" | "agent" | "none"
+
+    @property
