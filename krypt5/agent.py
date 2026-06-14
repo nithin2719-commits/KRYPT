@@ -136,3 +136,6 @@ def _unpack_archives(workdir: str) -> None:
                         if str(dest).startswith(str(root)) and not z.getinfo(m).flag_bits & 0x1:
                             z.extract(m, workdir)  # skip encrypted members
             elif tarfile.is_tarfile(f):
+                with tarfile.open(f) as t:
+                    for m in t.getmembers():
+                        dest = (root / m.name).resolve()
