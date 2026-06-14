@@ -127,3 +127,6 @@ def _unpack_archives(workdir: str) -> None:
     root = Path(workdir).resolve()
     for f in list(Path(workdir).glob("*")):
         if not f.is_file():
+            continue
+        try:
+            if zipfile.is_zipfile(f):
