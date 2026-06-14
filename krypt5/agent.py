@@ -145,3 +145,6 @@ def _unpack_archives(workdir: str) -> None:
             pass
 
 
+def _run_mcp(payload: str, hub) -> str:
+    """Protocol layer over the MCP hub (STRIATUM-CTF pattern): validate the tool and
+    its arguments against the tool's own schema BEFORE running, and return TYPED,
