@@ -154,3 +154,6 @@ def _run_mcp(payload: str, hub) -> str:
     if hub is None or not getattr(hub, "active", False):
         return "[mcp not available — use a ```bash or ```python step instead]"
     try:
+        obj = json.loads(payload)
+        tool = obj["tool"]
+        args = obj.get("args", {}) or {}
