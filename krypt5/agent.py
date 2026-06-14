@@ -157,3 +157,6 @@ def _run_mcp(payload: str, hub) -> str:
         obj = json.loads(payload)
         tool = obj["tool"]
         args = obj.get("args", {}) or {}
+    except Exception:
+        return ('[mcp: send JSON like {"tool":"strings_extract","args":'
+                '{"file_path":"./chal"}} — one object, double-quoted keys]')
