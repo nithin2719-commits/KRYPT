@@ -124,3 +124,6 @@ def _unpack_archives(workdir: str) -> None:
     real files (zip-slip guarded). Password-protected ones are left for `crack`."""
     import tarfile
     import zipfile
+    root = Path(workdir).resolve()
+    for f in list(Path(workdir).glob("*")):
+        if not f.is_file():
