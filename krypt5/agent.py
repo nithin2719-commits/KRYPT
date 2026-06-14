@@ -151,3 +151,6 @@ def _run_mcp(payload: str, hub) -> str:
     structured feedback on any problem so the brain self-corrects on the next step
     instead of looping on a malformed call. A dead backend tells the brain to fall
     back to a shell/python step rather than retry blindly."""
+    if hub is None or not getattr(hub, "active", False):
+        return "[mcp not available — use a ```bash or ```python step instead]"
+    try:
