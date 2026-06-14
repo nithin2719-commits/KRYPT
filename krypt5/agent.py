@@ -133,3 +133,6 @@ def _unpack_archives(workdir: str) -> None:
                 with zipfile.ZipFile(f) as z:
                     for m in z.namelist():
                         dest = (root / m).resolve()
+                        if str(dest).startswith(str(root)) and not z.getinfo(m).flag_bits & 0x1:
+                            z.extract(m, workdir)  # skip encrypted members
+            elif tarfile.is_tarfile(f):
