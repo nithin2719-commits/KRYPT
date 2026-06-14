@@ -121,3 +121,6 @@ def _parse_action(reply: str):
 
 def _unpack_archives(workdir: str) -> None:
     """Safely extract any zip/tar archives in the workdir so the solver sees the
+    real files (zip-slip guarded). Password-protected ones are left for `crack`."""
+    import tarfile
+    import zipfile
