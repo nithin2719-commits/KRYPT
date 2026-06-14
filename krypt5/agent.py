@@ -148,3 +148,6 @@ def _unpack_archives(workdir: str) -> None:
 def _run_mcp(payload: str, hub) -> str:
     """Protocol layer over the MCP hub (STRIATUM-CTF pattern): validate the tool and
     its arguments against the tool's own schema BEFORE running, and return TYPED,
+    structured feedback on any problem so the brain self-corrects on the next step
+    instead of looping on a malformed call. A dead backend tells the brain to fall
+    back to a shell/python step rather than retry blindly."""
