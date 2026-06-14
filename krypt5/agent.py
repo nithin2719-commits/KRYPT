@@ -139,3 +139,6 @@ def _unpack_archives(workdir: str) -> None:
                 with tarfile.open(f) as t:
                     for m in t.getmembers():
                         dest = (root / m.name).resolve()
+                        if str(dest).startswith(str(root)) and not m.isdev():
+                            t.extract(m, workdir)
+        except Exception:
