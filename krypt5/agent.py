@@ -130,3 +130,6 @@ def _unpack_archives(workdir: str) -> None:
             continue
         try:
             if zipfile.is_zipfile(f):
+                with zipfile.ZipFile(f) as z:
+                    for m in z.namelist():
+                        dest = (root / m).resolve()
