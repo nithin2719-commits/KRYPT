@@ -160,3 +160,6 @@ def _run_mcp(payload: str, hub) -> str:
     except Exception:
         return ('[mcp: send JSON like {"tool":"strings_extract","args":'
                 '{"file_path":"./chal"}} — one object, double-quoted keys]')
+    if not isinstance(args, dict):
+        return '[mcp: "args" must be an object of key→value, e.g. {"file_path":"./chal"}]'
+
