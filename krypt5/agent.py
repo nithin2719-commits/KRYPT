@@ -184,3 +184,6 @@ def _run_mcp(payload: str, hub) -> str:
         if props:
             unknown = [k for k in args if k not in props]
             if unknown:
+                return (f"[mcp: tool '{tool}' got unknown arg(s) {unknown}; "
+                        f"valid args: {', '.join(props)}.]")
+
