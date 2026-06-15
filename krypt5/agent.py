@@ -190,3 +190,6 @@ def _run_mcp(payload: str, hub) -> str:
     # 3. run it — on a backend/connection failure, steer to a fallback, don't loop
     out = hub.call(tool, args, server=server)
     if isinstance(out, str) and ("Max retries" in out or "Connection refused" in out
+                                 or "Failed to establish" in out
+                                 or out.startswith("[mcp error")):
+        return (f"[mcp: tool '{tool}' backend is unavailable right now "
