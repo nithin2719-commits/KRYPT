@@ -169,3 +169,6 @@ def _run_mcp(payload: str, hub) -> str:
     if not server:
         sugg = hub.suggest(tool) if hasattr(hub, "suggest") else []
         hint = f" Closest tools: {', '.join(sugg)}." if sugg else ""
+        return f"[mcp: no tool named '{tool}'.{hint} Pick one from the listed tools.]"
+
+    # 2. validate args against the tool's schema (required present, no unknowns)
