@@ -172,3 +172,6 @@ def _run_mcp(payload: str, hub) -> str:
         return f"[mcp: no tool named '{tool}'.{hint} Pick one from the listed tools.]"
 
     # 2. validate args against the tool's schema (required present, no unknowns)
+    if isinstance(schema, dict):
+        props = schema.get("properties", {}) or {}
+        required = schema.get("required", []) or []
