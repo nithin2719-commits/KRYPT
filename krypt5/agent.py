@@ -175,3 +175,6 @@ def _run_mcp(payload: str, hub) -> str:
     if isinstance(schema, dict):
         props = schema.get("properties", {}) or {}
         required = schema.get("required", []) or []
+        missing = [r for r in required if r not in args]
+        if missing:
+            spec = ", ".join(f"{k}({(v or {}).get('type','any')})"
