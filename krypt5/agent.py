@@ -181,3 +181,6 @@ def _run_mcp(payload: str, hub) -> str:
                              for k, v in props.items()) or "(see tool)"
             return (f"[mcp: tool '{tool}' is missing required arg(s) {missing}. "
                     f"Valid args: {spec}. Resend the ```mcp block with them.]")
+        if props:
+            unknown = [k for k in args if k not in props]
+            if unknown:
