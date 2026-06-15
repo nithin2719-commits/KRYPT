@@ -163,3 +163,6 @@ def _run_mcp(payload: str, hub) -> str:
     if not isinstance(args, dict):
         return '[mcp: "args" must be an object of key→value, e.g. {"file_path":"./chal"}]'
 
+    # 1. tool must exist — else suggest the closest real names
+    server, schema = (hub.schema_for(tool) if hasattr(hub, "schema_for")
+                      else (hub.find(tool), None))
