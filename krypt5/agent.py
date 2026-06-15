@@ -166,3 +166,6 @@ def _run_mcp(payload: str, hub) -> str:
     # 1. tool must exist — else suggest the closest real names
     server, schema = (hub.schema_for(tool) if hasattr(hub, "schema_for")
                       else (hub.find(tool), None))
+    if not server:
+        sugg = hub.suggest(tool) if hasattr(hub, "suggest") else []
+        hint = f" Closest tools: {', '.join(sugg)}." if sugg else ""
