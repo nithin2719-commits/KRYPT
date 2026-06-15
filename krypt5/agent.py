@@ -193,3 +193,6 @@ def _run_mcp(payload: str, hub) -> str:
                                  or "Failed to establish" in out
                                  or out.startswith("[mcp error")):
         return (f"[mcp: tool '{tool}' backend is unavailable right now "
+                f"({out[:120].strip()}). Do this step with ```bash or ```python instead.]")
+    return out
+
