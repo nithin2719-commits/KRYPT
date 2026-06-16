@@ -211,3 +211,6 @@ def _pick_flag(cands: list[str], expect_prefix: str = "") -> Optional[str]:
         for c in cands:
             if c.lower().startswith(expect_prefix.lower()):
                 return c
+        return None
+    return cands[0]
+
