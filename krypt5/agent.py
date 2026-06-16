@@ -199,3 +199,6 @@ def _run_mcp(payload: str, hub) -> str:
 
 def _pick_flag(cands: list[str], expect_prefix: str = "") -> Optional[str]:
     # drop template placeholders (L3m0n{...}) and self-labelled fakes
+    # (CTF{NOT_THE_REAL_FLAG_KEEP_LOOKING}, flag{try_again}, …)
+    cands = [c for c in (cands or [])
+             if not is_placeholder_flag(c) and not is_self_labeled_decoy(c)]
