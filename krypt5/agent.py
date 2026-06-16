@@ -217,3 +217,6 @@ def _pick_flag(cands: list[str], expect_prefix: str = "") -> Optional[str]:
 
 def prepare_workdir(dest: str, sources: list[str]) -> str:
     """Copy challenge files/dirs into a fresh workdir and return it."""
+    wd = Path(dest)
+    wd.mkdir(parents=True, exist_ok=True)
+    for s in sources:
