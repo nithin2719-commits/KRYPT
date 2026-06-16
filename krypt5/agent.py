@@ -196,3 +196,6 @@ def _run_mcp(payload: str, hub) -> str:
                 f"({out[:120].strip()}). Do this step with ```bash or ```python instead.]")
     return out
 
+
+def _pick_flag(cands: list[str], expect_prefix: str = "") -> Optional[str]:
+    # drop template placeholders (L3m0n{...}) and self-labelled fakes
