@@ -229,3 +229,6 @@ def prepare_workdir(dest: str, sources: list[str]) -> str:
             shutil.copy2(sp, wd / sp.name)
     return str(wd)
 
+
+def _manifest(workdir: str) -> str:
+    lines = []
