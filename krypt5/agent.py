@@ -220,3 +220,6 @@ def prepare_workdir(dest: str, sources: list[str]) -> str:
     wd = Path(dest)
     wd.mkdir(parents=True, exist_ok=True)
     for s in sources:
+        sp = Path(s).expanduser()
+        if not sp.exists():
+            continue
