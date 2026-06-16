@@ -232,3 +232,6 @@ def prepare_workdir(dest: str, sources: list[str]) -> str:
 
 def _manifest(workdir: str) -> str:
     lines = []
+    for f in sorted(Path(workdir).rglob("*")):
+        if f.is_file():
+            try:
