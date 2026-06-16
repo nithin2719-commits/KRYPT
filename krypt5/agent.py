@@ -214,3 +214,6 @@ def _pick_flag(cands: list[str], expect_prefix: str = "") -> Optional[str]:
         return None
     return cands[0]
 
+
+def prepare_workdir(dest: str, sources: list[str]) -> str:
+    """Copy challenge files/dirs into a fresh workdir and return it."""
