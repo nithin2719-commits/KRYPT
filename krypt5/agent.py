@@ -205,3 +205,6 @@ def _pick_flag(cands: list[str], expect_prefix: str = "") -> Optional[str]:
     if not cands:
         return None
     if expect_prefix:
+        # the format is known — accept ONLY a flag with that prefix, so an
+        # encrypted/encoded `word{...}` isn't mistaken for the answer (let the
+        # ladder/agent keep decoding until the real prefix appears).
