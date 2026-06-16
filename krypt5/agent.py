@@ -226,3 +226,6 @@ def prepare_workdir(dest: str, sources: list[str]) -> str:
         if sp.is_dir():
             shutil.copytree(sp, wd / sp.name, dirs_exist_ok=True)
         else:
+            shutil.copy2(sp, wd / sp.name)
+    return str(wd)
+
