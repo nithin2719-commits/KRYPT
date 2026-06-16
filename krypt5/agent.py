@@ -223,3 +223,6 @@ def prepare_workdir(dest: str, sources: list[str]) -> str:
         sp = Path(s).expanduser()
         if not sp.exists():
             continue
+        if sp.is_dir():
+            shutil.copytree(sp, wd / sp.name, dirs_exist_ok=True)
+        else:
