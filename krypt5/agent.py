@@ -265,3 +265,6 @@ _MCP_BY_CAT = {
     "forensics": ["volatility3_analyze", "binwalk_analyze", "foremost_carving",
                   "exiftool_extract", "strings_extract", "xxd_hexdump"],
     "stego": ["steghide_analysis", "binwalk_analyze", "exiftool_extract",
+              "foremost_carving", "strings_extract", "xxd_hexdump"],
+    "crypto": ["strings_extract", "xxd_hexdump", "hashcat_crack", "john_crack"],
+    "osint": ["strings_extract", "exiftool_extract"],
