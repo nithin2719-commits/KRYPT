@@ -247,3 +247,6 @@ _MCP_PREFERRED = [
     "strings_extract", "xxd_hexdump", "binwalk_analyze", "foremost_carving",
     "exiftool_extract", "steghide_analysis", "checksec_analyze", "objdump_analyze",
     "radare2_analyze", "ghidra_analysis", "gdb_analyze", "ropgadget_search",
+    "one_gadget_search", "pwntools_exploit", "john_crack", "hashcat_crack",
+    "nmap_scan", "gobuster_scan", "ffuf_scan", "nuclei_scan", "sqlmap_scan",
+    "nikto_scan", "wpscan_analyze", "volatility3_analyze",
