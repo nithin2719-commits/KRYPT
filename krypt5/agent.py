@@ -238,3 +238,6 @@ def _manifest(workdir: str) -> str:
                 sz = f.stat().st_size
             except OSError:
                 sz = -1
+            lines.append(f"  {f.relative_to(workdir)}  ({sz} bytes)")
+    return "\n".join(lines) or "  (no files)"
+
