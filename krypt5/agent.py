@@ -259,3 +259,6 @@ _MCP_BY_CAT = {
     "rev": ["ghidra_analysis", "radare2_analyze", "objdump_analyze", "gdb_analyze",
             "checksec_analyze", "strings_extract"],
     "pwn": ["checksec_analyze", "ropgadget_search", "one_gadget_search",
+            "pwntools_exploit", "gdb_analyze", "objdump_analyze", "libc_database_lookup"],
+    "web": ["sqlmap_scan", "nuclei_scan", "ffuf_scan", "gobuster_scan",
+            "nikto_scan", "wpscan_analyze", "arjun_parameter_discovery"],
