@@ -235,3 +235,6 @@ def _manifest(workdir: str) -> str:
     for f in sorted(Path(workdir).rglob("*")):
         if f.is_file():
             try:
+                sz = f.stat().st_size
+            except OSError:
+                sz = -1
