@@ -244,3 +244,6 @@ def _manifest(workdir: str) -> str:
 
 # curated CTF-relevant MCP tools to surface to the brain (if the hub has them)
 _MCP_PREFERRED = [
+    "strings_extract", "xxd_hexdump", "binwalk_analyze", "foremost_carving",
+    "exiftool_extract", "steghide_analysis", "checksec_analyze", "objdump_analyze",
+    "radare2_analyze", "ghidra_analysis", "gdb_analyze", "ropgadget_search",
