@@ -241,3 +241,6 @@ def _manifest(workdir: str) -> str:
             lines.append(f"  {f.relative_to(workdir)}  ({sz} bytes)")
     return "\n".join(lines) or "  (no files)"
 
+
+# curated CTF-relevant MCP tools to surface to the brain (if the hub has them)
+_MCP_PREFERRED = [
