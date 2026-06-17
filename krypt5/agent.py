@@ -253,3 +253,6 @@ _MCP_PREFERRED = [
 ]
 
 
+# per-domain MCP tool shortlist — surfaced FIRST so the specialist reaches for the
+# right heavy tool on step 1 (classify → dispatch, instead of discovering it late).
+_MCP_BY_CAT = {
