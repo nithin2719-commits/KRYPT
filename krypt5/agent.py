@@ -262,3 +262,6 @@ _MCP_BY_CAT = {
             "pwntools_exploit", "gdb_analyze", "objdump_analyze", "libc_database_lookup"],
     "web": ["sqlmap_scan", "nuclei_scan", "ffuf_scan", "gobuster_scan",
             "nikto_scan", "wpscan_analyze", "arjun_parameter_discovery"],
+    "forensics": ["volatility3_analyze", "binwalk_analyze", "foremost_carving",
+                  "exiftool_extract", "strings_extract", "xxd_hexdump"],
+    "stego": ["steghide_analysis", "binwalk_analyze", "exiftool_extract",
