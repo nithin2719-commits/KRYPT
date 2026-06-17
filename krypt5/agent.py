@@ -256,3 +256,6 @@ _MCP_PREFERRED = [
 # per-domain MCP tool shortlist — surfaced FIRST so the specialist reaches for the
 # right heavy tool on step 1 (classify → dispatch, instead of discovering it late).
 _MCP_BY_CAT = {
+    "rev": ["ghidra_analysis", "radare2_analyze", "objdump_analyze", "gdb_analyze",
+            "checksec_analyze", "strings_extract"],
+    "pwn": ["checksec_analyze", "ropgadget_search", "one_gadget_search",
