@@ -280,3 +280,6 @@ def _mcp_prompt(hub, cat: str = "") -> str:
     ordered = [t for t in _MCP_BY_CAT.get(cat, []) if t in have]
     for t in _MCP_PREFERRED:
         if t in have and t not in ordered:
+            ordered.append(t)
+    if not ordered:
+        ordered = sorted(have)[:24]
