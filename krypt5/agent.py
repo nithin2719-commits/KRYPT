@@ -304,3 +304,6 @@ def solve(challenge: str, workdir: str, router: Router,
 
     res = SolveResult(flag=None, steps=0)
 
+    # 0. unpack archives so the ladder/agent see the real files inside
+    _unpack_archives(workdir)
+
