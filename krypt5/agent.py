@@ -283,3 +283,6 @@ def _mcp_prompt(hub, cat: str = "") -> str:
             ordered.append(t)
     if not ordered:
         ordered = sorted(have)[:24]
+    listing = ", ".join(ordered[:20])
+    lead = (f"For {cat}, reach for: {', '.join(_MCP_BY_CAT.get(cat, [])[:4])}. "
+            if cat in _MCP_BY_CAT else "")
