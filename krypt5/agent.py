@@ -295,3 +295,6 @@ def _mcp_prompt(hub, cat: str = "") -> str:
 
 def solve(challenge: str, workdir: str, router: Router,
           flag_pattern: str = DEFAULT_FLAG_RE, expect_prefix: str = "",
+          max_steps: int = 14, step_timeout: int = 40,
+          on_event: OnEvent = None, hub=None, prefer: str = None,
+          context: str = "") -> SolveResult:
