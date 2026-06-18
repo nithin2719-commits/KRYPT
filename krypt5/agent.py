@@ -286,3 +286,6 @@ def _mcp_prompt(hub, cat: str = "") -> str:
     listing = ", ".join(ordered[:20])
     lead = (f"For {cat}, reach for: {', '.join(_MCP_BY_CAT.get(cat, [])[:4])}. "
             if cat in _MCP_BY_CAT else "")
+    return ("\n\nYou also have MCP tools (schema-validated — a bad call is rejected "
+            "with the valid args, so fix and resend). To call one, emit:\n"
+            "```mcp\n{\"tool\": \"<name>\", \"args\": {\"<k>\": \"<v>\"}}\n```\n"
