@@ -313,3 +313,6 @@ def solve(challenge: str, workdir: str, router: Router,
         emit("auto-win", flag)
         res.flag, res.method = flag, "auto"
         res.log.append(f"auto-extract found: {flag}")
+        return res
+
+    # 1b. decode-ladder: nested base64/hex/gzip/rot13/xor… cracked with no LLM
