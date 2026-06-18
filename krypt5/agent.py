@@ -307,3 +307,6 @@ def solve(challenge: str, workdir: str, router: Router,
     # 0. unpack archives so the ladder/agent see the real files inside
     _unpack_archives(workdir)
 
+    # 1a. instant-win: flag sitting in a file / in a binary's strings
+    flag = _pick_flag(auto_extract(workdir, flag_pattern), expect_prefix)
+    if flag:
