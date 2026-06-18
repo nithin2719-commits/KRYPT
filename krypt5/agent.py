@@ -277,3 +277,6 @@ def _mcp_prompt(hub, cat: str = "") -> str:
         return ""
     have = {t for ts in hub.tool_index().values() for t in ts}
     # category tools first, then the generic CTF set — all filtered to what's live
+    ordered = [t for t in _MCP_BY_CAT.get(cat, []) if t in have]
+    for t in _MCP_PREFERRED:
+        if t in have and t not in ordered:
