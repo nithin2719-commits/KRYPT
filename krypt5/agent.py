@@ -292,3 +292,6 @@ def _mcp_prompt(hub, cat: str = "") -> str:
             f"{lead}Available MCP tools: {listing}\n"
             "Use MCP for heavy pwn/rev/forensics/recon; bash/python for quick steps.")
 
+
+def solve(challenge: str, workdir: str, router: Router,
+          flag_pattern: str = DEFAULT_FLAG_RE, expect_prefix: str = "",
