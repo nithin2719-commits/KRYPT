@@ -274,3 +274,6 @@ _MCP_BY_CAT = {
 
 def _mcp_prompt(hub, cat: str = "") -> str:
     if not hub or not hub.active:
+        return ""
+    have = {t for ts in hub.tool_index().values() for t in ts}
+    # category tools first, then the generic CTF set — all filtered to what's live
