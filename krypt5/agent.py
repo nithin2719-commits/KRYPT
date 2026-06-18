@@ -298,3 +298,6 @@ def solve(challenge: str, workdir: str, router: Router,
           max_steps: int = 14, step_timeout: int = 40,
           on_event: OnEvent = None, hub=None, prefer: str = None,
           context: str = "") -> SolveResult:
+    def emit(kind, detail=""):
+        if on_event:
+            on_event(kind, detail)
