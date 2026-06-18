@@ -271,3 +271,6 @@ _MCP_BY_CAT = {
     "misc": ["strings_extract", "binwalk_analyze", "xxd_hexdump", "exiftool_extract"],
 }
 
+
+def _mcp_prompt(hub, cat: str = "") -> str:
+    if not hub or not hub.active:
