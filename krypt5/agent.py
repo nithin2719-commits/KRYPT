@@ -301,3 +301,6 @@ def solve(challenge: str, workdir: str, router: Router,
     def emit(kind, detail=""):
         if on_event:
             on_event(kind, detail)
+
+    res = SolveResult(flag=None, steps=0)
+
