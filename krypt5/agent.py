@@ -310,3 +310,6 @@ def solve(challenge: str, workdir: str, router: Router,
     # 1a. instant-win: flag sitting in a file / in a binary's strings
     flag = _pick_flag(auto_extract(workdir, flag_pattern), expect_prefix)
     if flag:
+        emit("auto-win", flag)
+        res.flag, res.method = flag, "auto"
+        res.log.append(f"auto-extract found: {flag}")
