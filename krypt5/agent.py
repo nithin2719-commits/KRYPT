@@ -316,3 +316,6 @@ def solve(challenge: str, workdir: str, router: Router,
         return res
 
     # 1b. decode-ladder: nested base64/hex/gzip/rot13/xor… cracked with no LLM
+    hit = magic_files(workdir, flag_pattern, prefix=expect_prefix)
+    if hit:
+        flag, fname, recipe = hit
