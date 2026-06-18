@@ -289,3 +289,6 @@ def _mcp_prompt(hub, cat: str = "") -> str:
     return ("\n\nYou also have MCP tools (schema-validated — a bad call is rejected "
             "with the valid args, so fix and resend). To call one, emit:\n"
             "```mcp\n{\"tool\": \"<name>\", \"args\": {\"<k>\": \"<v>\"}}\n```\n"
+            f"{lead}Available MCP tools: {listing}\n"
+            "Use MCP for heavy pwn/rev/forensics/recon; bash/python for quick steps.")
+
