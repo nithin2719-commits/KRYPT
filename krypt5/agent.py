@@ -268,3 +268,6 @@ _MCP_BY_CAT = {
               "foremost_carving", "strings_extract", "xxd_hexdump"],
     "crypto": ["strings_extract", "xxd_hexdump", "hashcat_crack", "john_crack"],
     "osint": ["strings_extract", "exiftool_extract"],
+    "misc": ["strings_extract", "binwalk_analyze", "xxd_hexdump", "exiftool_extract"],
+}
+
