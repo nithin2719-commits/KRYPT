@@ -334,3 +334,6 @@ def solve(challenge: str, workdir: str, router: Router,
         res.log.append(f"rsa pre-pass error (ignored): {e}")
     if rhit:
         flag, method = rhit
+        emit("rsa-win", f"{flag}  [{method}]")
+        res.flag, res.method = flag, "rsa"
+        res.log.append(f"rsa-lab {method} = {flag}")
