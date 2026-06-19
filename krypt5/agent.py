@@ -343,3 +343,6 @@ def solve(challenge: str, workdir: str, router: Router,
     cat = categories.detect(challenge, workdir)
     emit("category", cat)
     if prefer is None and not router.pinned:   # category default, unless overridden
+        pb = categories.preferred_brain(cat)
+        if pb and any(p.name == pb and p.available() for p in router.providers):
+            prefer = pb
