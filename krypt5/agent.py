@@ -358,3 +358,6 @@ def solve(challenge: str, workdir: str, router: Router,
     desc = sanitize.wrap_untrusted(
         challenge.strip() or "(no description — work from the files)", "challenge")
     decoy_note = ""
+    if len(suspect_flags) >= 1:
+        decoy_note = (f"\n\nNOTE: {len(suspect_flags)} plaintext flag(s) are already "
+                      "lying in the files. These are almost certainly DECOYS — do not "
