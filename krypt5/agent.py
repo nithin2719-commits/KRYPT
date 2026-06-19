@@ -352,3 +352,6 @@ def solve(challenge: str, workdir: str, router: Router,
     # injection text (incl. 2+ of the same prefix): never accept these as the
     # answer (a hijacked/weak brain may parrot them) — they only surface as the
     # clearly-labelled last resort after everything else.
+    suspect_flags = set(auto_extract_suspect(workdir, flag_pattern))
+
+    manifest = _manifest(workdir)
