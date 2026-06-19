@@ -322,3 +322,6 @@ def solve(challenge: str, workdir: str, router: Router,
         emit("ladder-win", f"{flag}  [{fname}: {'/'.join(recipe) or 'raw'}]")
         res.flag, res.method = flag, "ladder"
         res.log.append(f"decode-ladder {fname}: {'->'.join(recipe)} = {flag}")
+        return res
+
+    # 1c. RSA specialist: parse n/e/c (+ PEM/cipher files) and run the standard
