@@ -319,3 +319,6 @@ def solve(challenge: str, workdir: str, router: Router,
     hit = magic_files(workdir, flag_pattern, prefix=expect_prefix)
     if hit:
         flag, fname, recipe = hit
+        emit("ladder-win", f"{flag}  [{fname}: {'/'.join(recipe) or 'raw'}]")
+        res.flag, res.method = flag, "ladder"
+        res.log.append(f"decode-ladder {fname}: {'->'.join(recipe)} = {flag}")
