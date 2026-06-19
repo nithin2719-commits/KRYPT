@@ -337,3 +337,6 @@ def solve(challenge: str, workdir: str, router: Router,
         emit("rsa-win", f"{flag}  [{method}]")
         res.flag, res.method = flag, "rsa"
         res.log.append(f"rsa-lab {method} = {flag}")
+        return res
+
+    # 2. ReAct loop — detect the domain, route hard ones to a strong brain
