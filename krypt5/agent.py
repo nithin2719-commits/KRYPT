@@ -349,3 +349,6 @@ def solve(challenge: str, workdir: str, router: Router,
             emit("route", f"{cat} → {pb}")
 
     # flags the challenge "announces", frames as decoys, or plants next to
+    # injection text (incl. 2+ of the same prefix): never accept these as the
+    # answer (a hijacked/weak brain may parrot them) — they only surface as the
+    # clearly-labelled last resort after everything else.
