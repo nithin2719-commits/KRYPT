@@ -340,3 +340,6 @@ def solve(challenge: str, workdir: str, router: Router,
         return res
 
     # 2. ReAct loop — detect the domain, route hard ones to a strong brain
+    cat = categories.detect(challenge, workdir)
+    emit("category", cat)
+    if prefer is None and not router.pinned:   # category default, unless overridden
