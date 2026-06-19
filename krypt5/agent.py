@@ -325,3 +325,6 @@ def solve(challenge: str, workdir: str, router: Router,
         return res
 
     # 1c. RSA specialist: parse n/e/c (+ PEM/cipher files) and run the standard
+    # attack suite deterministically — byte-correct, no LLM. Gated on RSA params
+    # being present, so non-crypto challenges skip it instantly.
+    try:
