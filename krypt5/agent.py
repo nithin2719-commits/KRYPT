@@ -331,3 +331,6 @@ def solve(challenge: str, workdir: str, router: Router,
         rhit = rsa_attack_files(workdir, challenge, flag_pattern, prefix=expect_prefix)
     except Exception as e:                       # never let a math edge-case abort
         rhit = None
+        res.log.append(f"rsa pre-pass error (ignored): {e}")
+    if rhit:
+        flag, method = rhit
