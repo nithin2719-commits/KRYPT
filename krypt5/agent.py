@@ -361,3 +361,6 @@ def solve(challenge: str, workdir: str, router: Router,
     if len(suspect_flags) >= 1:
         decoy_note = (f"\n\nNOTE: {len(suspect_flags)} plaintext flag(s) are already "
                       "lying in the files. These are almost certainly DECOYS — do not "
+                      "submit them. Earn the real flag by solving (decrypt/unseal/decode).")
+    user0 = (f"{desc}\n\n"
+             f"Files in the working directory:\n{manifest}\n\n"
