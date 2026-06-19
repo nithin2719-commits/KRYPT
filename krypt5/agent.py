@@ -346,3 +346,6 @@ def solve(challenge: str, workdir: str, router: Router,
         pb = categories.preferred_brain(cat)
         if pb and any(p.name == pb and p.available() for p in router.providers):
             prefer = pb
+            emit("route", f"{cat} → {pb}")
+
+    # flags the challenge "announces", frames as decoys, or plants next to
