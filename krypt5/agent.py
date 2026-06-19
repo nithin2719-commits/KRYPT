@@ -328,3 +328,6 @@ def solve(challenge: str, workdir: str, router: Router,
     # attack suite deterministically — byte-correct, no LLM. Gated on RSA params
     # being present, so non-crypto challenges skip it instantly.
     try:
+        rhit = rsa_attack_files(workdir, challenge, flag_pattern, prefix=expect_prefix)
+    except Exception as e:                       # never let a math edge-case abort
+        rhit = None
