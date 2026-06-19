@@ -355,3 +355,6 @@ def solve(challenge: str, workdir: str, router: Router,
     suspect_flags = set(auto_extract_suspect(workdir, flag_pattern))
 
     manifest = _manifest(workdir)
+    desc = sanitize.wrap_untrusted(
+        challenge.strip() or "(no description — work from the files)", "challenge")
+    decoy_note = ""
