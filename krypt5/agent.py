@@ -373,3 +373,6 @@ def solve(challenge: str, workdir: str, router: Router,
     # KRYPT's OWN derived analysis, not untrusted challenge data, so it is NOT
     # wrapped: the executor should build on it.
     if context.strip():
+        messages.append({"role": "user", "content":
+                         "PLANNER CONTEXT (trusted — earlier KRYPT findings and the "
+                         "hypothesis to pursue now):\n" + context.strip()})
