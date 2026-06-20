@@ -367,3 +367,6 @@ def solve(challenge: str, workdir: str, router: Router,
              f"Category looks like: {cat}. {categories.guidance(cat)}\n\n"
              f"The flag matches: {flag_pattern}{decoy_note}\n"
              f"Begin. One action per reply.{_mcp_prompt(hub, cat)}")
+    messages = [{"role": "system", "content": SYSTEM + "\n\n" + sanitize.SECURITY_NOTE},
+                {"role": "user", "content": user0}]
+    # trusted planner context (prior specialists' evidence/hypotheses) — this is
