@@ -385,3 +385,6 @@ def solve(challenge: str, workdir: str, router: Router,
         if ev == "filtered":
             emit("filtered", f"{name} hit a safety filter → failing over")
         elif ev == "exhausted":
+            emit("exhausted", detail)
+
+    for step in range(1, max_steps + 1):
