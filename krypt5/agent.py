@@ -394,3 +394,6 @@ def solve(challenge: str, workdir: str, router: Router,
                                        timeout=240, solving=True, prefer=prefer,
                                        notify=rnotify)
         except Exception as e:
+            emit("error", str(e))
+            res.log.append(f"step {step}: brain error {e}")
+            break
