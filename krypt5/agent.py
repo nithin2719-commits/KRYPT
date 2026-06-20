@@ -364,3 +364,6 @@ def solve(challenge: str, workdir: str, router: Router,
                       "submit them. Earn the real flag by solving (decrypt/unseal/decode).")
     user0 = (f"{desc}\n\n"
              f"Files in the working directory:\n{manifest}\n\n"
+             f"Category looks like: {cat}. {categories.guidance(cat)}\n\n"
+             f"The flag matches: {flag_pattern}{decoy_note}\n"
+             f"Begin. One action per reply.{_mcp_prompt(hub, cat)}")
