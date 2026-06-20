@@ -382,3 +382,6 @@ def solve(challenge: str, workdir: str, router: Router,
         return flag if (flag and flag not in suspect_flags) else None
 
     def rnotify(ev, name, detail):
+        if ev == "filtered":
+            emit("filtered", f"{name} hit a safety filter → failing over")
+        elif ev == "exhausted":
