@@ -388,3 +388,6 @@ def solve(challenge: str, workdir: str, router: Router,
             emit("exhausted", detail)
 
     for step in range(1, max_steps + 1):
+        res.steps = step
+        try:
+            reply, brain = router.chat(messages, max_tokens=1600, temperature=0.2,
