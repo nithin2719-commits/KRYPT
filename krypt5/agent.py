@@ -376,3 +376,6 @@ def solve(challenge: str, workdir: str, router: Router,
         messages.append({"role": "user", "content":
                          "PLANNER CONTEXT (trusted — earlier KRYPT findings and the "
                          "hypothesis to pursue now):\n" + context.strip()})
+    recent: list[str] = []  # for loop detection
+
+    def confident(flag):
