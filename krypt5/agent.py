@@ -370,3 +370,6 @@ def solve(challenge: str, workdir: str, router: Router,
     messages = [{"role": "system", "content": SYSTEM + "\n\n" + sanitize.SECURITY_NOTE},
                 {"role": "user", "content": user0}]
     # trusted planner context (prior specialists' evidence/hypotheses) — this is
+    # KRYPT's OWN derived analysis, not untrusted challenge data, so it is NOT
+    # wrapped: the executor should build on it.
+    if context.strip():
