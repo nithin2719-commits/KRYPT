@@ -379,3 +379,6 @@ def solve(challenge: str, workdir: str, router: Router,
     recent: list[str] = []  # for loop detection
 
     def confident(flag):
+        return flag if (flag and flag not in suspect_flags) else None
+
+    def rnotify(ev, name, detail):
