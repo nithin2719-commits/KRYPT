@@ -391,3 +391,6 @@ def solve(challenge: str, workdir: str, router: Router,
         res.steps = step
         try:
             reply, brain = router.chat(messages, max_tokens=1600, temperature=0.2,
+                                       timeout=240, solving=True, prefer=prefer,
+                                       notify=rnotify)
+        except Exception as e:
