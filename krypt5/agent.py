@@ -400,3 +400,6 @@ def solve(challenge: str, workdir: str, router: Router,
         if brain not in res.brains_used:
             res.brains_used.append(brain)
         messages.append({"role": "assistant", "content": reply})
+        res.transcript.append({"role": "assistant", "brain": brain, "content": reply})
+        emit("step", f"{step}:{brain}")
+
