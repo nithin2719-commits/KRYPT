@@ -421,3 +421,6 @@ def solve(challenge: str, workdir: str, router: Router,
             return res
 
         if kind in ("bash", "python", "mcp", "crack"):
+            norm = f"{kind}:" + " ".join(payload.split())
+            if recent.count(norm) >= 1:
+                # already ran this exact thing — break the loop instead of repeating
