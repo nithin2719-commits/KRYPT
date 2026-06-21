@@ -436,3 +436,6 @@ def solve(challenge: str, workdir: str, router: Router,
             emit("tool", f"{kind}: {payload[:80]}")
             if kind == "mcp":
                 obs = _run_mcp(payload, hub)
+            elif kind == "crack":
+                emit("gpu-crack", payload[:60])
+                obs = gpu_crack(payload.strip(), timeout=max(step_timeout, 180))
