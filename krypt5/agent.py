@@ -403,3 +403,6 @@ def solve(challenge: str, workdir: str, router: Router,
         res.transcript.append({"role": "assistant", "brain": brain, "content": reply})
         emit("step", f"{step}:{brain}")
 
+        # flag may appear in the reasoning itself
+        hit = confident(_pick_flag(extract_flags(reply, flag_pattern), expect_prefix))
+
