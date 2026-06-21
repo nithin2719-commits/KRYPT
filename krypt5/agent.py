@@ -439,3 +439,6 @@ def solve(challenge: str, workdir: str, router: Router,
             elif kind == "crack":
                 emit("gpu-crack", payload[:60])
                 obs = gpu_crack(payload.strip(), timeout=max(step_timeout, 180))
+            else:
+                obs = (run_python if kind == "python" else run_shell)(payload, workdir, step_timeout)
+            res.log.append(f"step {step} [{kind}] {payload[:120]}\n-> {obs[:200]}")
