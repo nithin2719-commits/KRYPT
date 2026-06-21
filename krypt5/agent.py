@@ -424,3 +424,6 @@ def solve(challenge: str, workdir: str, router: Router,
             norm = f"{kind}:" + " ".join(payload.split())
             if recent.count(norm) >= 1:
                 # already ran this exact thing — break the loop instead of repeating
+                messages.append({"role": "user", "content": (
+                    "You already ran that exact command; repeating it will not help. "
+                    "The previous output is above. Take a DIFFERENT step: e.g. pipe the "
