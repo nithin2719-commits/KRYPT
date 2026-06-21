@@ -433,3 +433,6 @@ def solve(challenge: str, workdir: str, router: Router,
                 recent.append(norm)
                 continue
             recent.append(norm)
+            emit("tool", f"{kind}: {payload[:80]}")
+            if kind == "mcp":
+                obs = _run_mcp(payload, hub)
