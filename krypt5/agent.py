@@ -427,3 +427,6 @@ def solve(challenge: str, workdir: str, router: Router,
                 messages.append({"role": "user", "content": (
                     "You already ran that exact command; repeating it will not help. "
                     "The previous output is above. Take a DIFFERENT step: e.g. pipe the "
+                    "decoded bytes into another tool (base64 -d | zcat, xxd, python with "
+                    "gzip/zlib/pwntools), run `file` on intermediate output, or try a "
+                    "different transform. One new action.")})
