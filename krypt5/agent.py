@@ -409,3 +409,6 @@ def solve(challenge: str, workdir: str, router: Router,
         kind, payload = _parse_action(reply)
         if kind == "flag":
             hit = hit or confident(_pick_flag(extract_flags(payload, flag_pattern) or [payload], expect_prefix))
+            if hit:
+                emit("flag", hit)
+                res.flag, res.method = hit, "agent"
