@@ -397,3 +397,6 @@ def solve(challenge: str, workdir: str, router: Router,
             emit("error", str(e))
             res.log.append(f"step {step}: brain error {e}")
             break
+        if brain not in res.brains_used:
+            res.brains_used.append(brain)
+        messages.append({"role": "assistant", "content": reply})
