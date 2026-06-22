@@ -451,3 +451,6 @@ def solve(challenge: str, workdir: str, router: Router,
                 return res
             messages.append({"role": "user", "content":
                              "OBSERVATION:\n" + sanitize.wrap_untrusted(obs, "tool output")})
+        else:
+            messages.append({"role": "user",
+                             "content": "No action found. Reply with ONE ```bash or "
