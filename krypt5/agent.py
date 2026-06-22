@@ -442,3 +442,6 @@ def solve(challenge: str, workdir: str, router: Router,
             else:
                 obs = (run_python if kind == "python" else run_shell)(payload, workdir, step_timeout)
             res.log.append(f"step {step} [{kind}] {payload[:120]}\n-> {obs[:200]}")
+            # flag in the observation?
+            hit = confident(_pick_flag(extract_flags(obs, flag_pattern), expect_prefix))
+            if hit:
