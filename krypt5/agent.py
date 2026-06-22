@@ -448,3 +448,6 @@ def solve(challenge: str, workdir: str, router: Router,
                 emit("flag", hit)
                 res.flag, res.method = hit, "agent"
                 res.log.append(f"step {step}: flag in output {hit} (via {brain})")
+                return res
+            messages.append({"role": "user", "content":
+                             "OBSERVATION:\n" + sanitize.wrap_untrusted(obs, "tool output")})
