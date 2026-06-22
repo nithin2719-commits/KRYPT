@@ -454,3 +454,6 @@ def solve(challenge: str, workdir: str, router: Router,
         else:
             messages.append({"role": "user",
                              "content": "No action found. Reply with ONE ```bash or "
+                                        "```python block, or `FLAG: <flag>` when sure."})
+
+    # last resort: an announced / injection-adjacent candidate (likely a planted
