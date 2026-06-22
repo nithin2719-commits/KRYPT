@@ -460,3 +460,6 @@ def solve(challenge: str, workdir: str, router: Router,
     # fake, so only used when nothing real was derived — and clearly labelled).
     sflag = _pick_flag(auto_extract_suspect(workdir, flag_pattern), expect_prefix)
     if sflag:
+        emit("suspect-flag", f"{sflag} (low confidence — may be a planted fake)")
+        res.flag, res.method = sflag, "suspect"
+        res.log.append(f"LOW-CONFIDENCE announced/injection-adjacent flag: {sflag}")
