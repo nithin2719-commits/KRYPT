@@ -466,3 +466,5 @@ def solve(challenge: str, workdir: str, router: Router,
         return res
 
     res.method = "none"
+    emit("giveup", f"{res.steps} steps, no flag")
+    return res
