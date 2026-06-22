@@ -445,3 +445,6 @@ def solve(challenge: str, workdir: str, router: Router,
             # flag in the observation?
             hit = confident(_pick_flag(extract_flags(obs, flag_pattern), expect_prefix))
             if hit:
+                emit("flag", hit)
+                res.flag, res.method = hit, "agent"
+                res.log.append(f"step {step}: flag in output {hit} (via {brain})")
