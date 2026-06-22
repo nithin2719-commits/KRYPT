@@ -457,3 +457,6 @@ def solve(challenge: str, workdir: str, router: Router,
                                         "```python block, or `FLAG: <flag>` when sure."})
 
     # last resort: an announced / injection-adjacent candidate (likely a planted
+    # fake, so only used when nothing real was derived — and clearly labelled).
+    sflag = _pick_flag(auto_extract_suspect(workdir, flag_pattern), expect_prefix)
+    if sflag:
