@@ -463,3 +463,6 @@ def solve(challenge: str, workdir: str, router: Router,
         emit("suspect-flag", f"{sflag} (low confidence — may be a planted fake)")
         res.flag, res.method = sflag, "suspect"
         res.log.append(f"LOW-CONFIDENCE announced/injection-adjacent flag: {sflag}")
+        return res
+
+    res.method = "none"
