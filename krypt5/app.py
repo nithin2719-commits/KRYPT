@@ -7,3 +7,6 @@ Layout:  [ header bar ]
 
 On launch it brings every offline MCP server UP in the background (starts the
 hexstrike backend if needed, connects KRYPT's hub) so MCP reads "on", and every
+free brain is live. Drag a file onto the window → it auto-solves and prints the
+flag right in the transcript.
+"""
