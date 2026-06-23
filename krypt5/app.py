@@ -10,3 +10,6 @@ hexstrike backend if needed, connects KRYPT's hub) so MCP reads "on", and every
 free brain is live. Drag a file onto the window → it auto-solves and prints the
 flag right in the transcript.
 """
+from __future__ import annotations
+
+import os
