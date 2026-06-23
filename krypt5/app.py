@@ -19,3 +19,6 @@ import tempfile
 import threading
 import time
 from pathlib import Path
+
+import requests
+from prompt_toolkit.application import Application
