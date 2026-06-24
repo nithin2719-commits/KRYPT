@@ -61,3 +61,6 @@ STYLE = Style.from_dict({
     "transcript": f"{TXT} bg:{BG}",
     "input": f"{WHITE} bg:{BG} bold",
     "ok": WHITE, "err": ERR, "warn": WARN, "dim": DIMG, "accent": WHITE,
+    "flag": f"{WHITE} bold",
+    "logo": DIMG, "logo.hi": f"{WHITE} bold", "hero": f"bg:{BG}",
+    "hero.head": f"{WHITE} bold", "hero.key": f"{TXT}", "hero.dim": DIMG,
