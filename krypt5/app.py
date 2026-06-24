@@ -31,3 +31,6 @@ from prompt_toolkit.styles import Style
 from prompt_toolkit.widgets import Frame, TextArea
 
 from . import __version__
+from .agent import solve
+from .config import ensure_config_scaffold
+from .router import Router
