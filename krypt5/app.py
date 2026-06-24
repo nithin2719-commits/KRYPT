@@ -58,3 +58,6 @@ STYLE = Style.from_dict({
     "status.key": f"bg:{PANEL} {WHITE} bold",
     "frame.border": "#5a5a5a",
     "frame.label": f"{TXT} bold",
+    "transcript": f"{TXT} bg:{BG}",
+    "input": f"{WHITE} bg:{BG} bold",
+    "ok": WHITE, "err": ERR, "warn": WARN, "dim": DIMG, "accent": WHITE,
