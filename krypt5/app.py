@@ -55,3 +55,6 @@ STYLE = Style.from_dict({
     "header": f"bg:{WHITE} #000000 bold",
     "header.dim": f"bg:{WHITE} #2a2a2a",
     "status": f"bg:{PANEL} {DIMG}",
+    "status.key": f"bg:{PANEL} {WHITE} bold",
+    "frame.border": "#5a5a5a",
+    "frame.label": f"{TXT} bold",
