@@ -64,3 +64,6 @@ STYLE = Style.from_dict({
     "flag": f"{WHITE} bold",
     "logo": DIMG, "logo.hi": f"{WHITE} bold", "hero": f"bg:{BG}",
     "hero.head": f"{WHITE} bold", "hero.key": f"{TXT}", "hero.dim": DIMG,
+    "hero.on": WHITE,
+})
+
