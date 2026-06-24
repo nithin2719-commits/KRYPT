@@ -76,3 +76,6 @@ LOGO = [
     "██  ██ ██  ██   ██   ██       ██  ",
 ]
 
+HEX_START = os.path.expanduser("~/tools/hexstrike-ai/start-hexstrike.sh")
+
+
