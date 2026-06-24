@@ -37,3 +37,6 @@ from .router import Router
 from .session import Conversation
 from .tui import (SYSTEM_PROMPT, _dropped_paths, extract_local_paths,
                   looks_like_challenge, detect_flag_format)
+
+# monochrome — black & white, mono
+WHITE = "#ffffff"   # primary / bright
