@@ -40,3 +40,6 @@ from .tui import (SYSTEM_PROMPT, _dropped_paths, extract_local_paths,
 
 # monochrome — black & white, mono
 WHITE = "#ffffff"   # primary / bright
+TXT = "#e6e6e6"     # body text
+GRN = "#cfcfcf"     # secondary light grey
+CYAN = "#ffffff"    # accent = bright white
