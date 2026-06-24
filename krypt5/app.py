@@ -46,3 +46,6 @@ CYAN = "#ffffff"    # accent = bright white
 NEON = "#ffffff"    # primary = white
 DIMG = "#7a7a7a"    # dim grey
 ERR = "#bdbdbd"
+WARN = "#dddddd"
+BG = "#000000"      # black
+PANEL = "#141414"
