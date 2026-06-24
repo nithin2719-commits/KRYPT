@@ -52,3 +52,6 @@ PANEL = "#141414"
 A, OK, DIM = WHITE, WHITE, DIMG
 
 STYLE = Style.from_dict({
+    "header": f"bg:{WHITE} #000000 bold",
+    "header.dim": f"bg:{WHITE} #2a2a2a",
+    "status": f"bg:{PANEL} {DIMG}",
