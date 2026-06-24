@@ -43,3 +43,6 @@ WHITE = "#ffffff"   # primary / bright
 TXT = "#e6e6e6"     # body text
 GRN = "#cfcfcf"     # secondary light grey
 CYAN = "#ffffff"    # accent = bright white
+NEON = "#ffffff"    # primary = white
+DIMG = "#7a7a7a"    # dim grey
+ERR = "#bdbdbd"
