@@ -49,3 +49,6 @@ ERR = "#bdbdbd"
 WARN = "#dddddd"
 BG = "#000000"      # black
 PANEL = "#141414"
+A, OK, DIM = WHITE, WHITE, DIMG
+
+STYLE = Style.from_dict({
