@@ -67,3 +67,6 @@ STYLE = Style.from_dict({
     "hero.on": WHITE,
 })
 
+# big blocky KRYPT logo — 5 letters, 7 columns each (6 glyph + 1 gap)
+LOGO = [
+    "██  ██ █████  ██  ██ █████  ██████",
