@@ -34,3 +34,6 @@ from . import __version__
 from .agent import solve
 from .config import ensure_config_scaffold
 from .router import Router
+from .session import Conversation
+from .tui import (SYSTEM_PROMPT, _dropped_paths, extract_local_paths,
+                  looks_like_challenge, detect_flag_format)
