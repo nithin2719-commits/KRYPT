@@ -97,3 +97,6 @@ class KryptApp:
                                    # either way (it pastes a path, not a mouse event).
         self.last_flag = None      # most recent solved flag, for Ctrl-Y copy
 
+        self.transcript = TextArea(
+            text="", read_only=True, scrollbar=True, wrap_lines=True, focusable=True,
+            style="class:transcript")
