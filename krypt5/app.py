@@ -94,3 +94,6 @@ class KryptApp:
         self.mouse_on = False      # OFF by default so the terminal's own click-drag
                                    # text selection / copy works; F2 toggles it on
                                    # for wheel-scroll. Drag-drop of files still works
+                                   # either way (it pastes a path, not a mouse event).
+        self.last_flag = None      # most recent solved flag, for Ctrl-Y copy
+
