@@ -88,3 +88,6 @@ class KryptApp:
         self.mcp = "starting…"
         self.busy = ""
         self.loop = None
+        self.lines: list[str] = []
+        self.hero_visible = True   # AGX-style dashboard, hidden after first input
+        self.anim = 0              # logo animation frame
