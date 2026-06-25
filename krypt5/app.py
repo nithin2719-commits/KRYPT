@@ -82,3 +82,6 @@ HEX_START = os.path.expanduser("~/tools/hexstrike-ai/start-hexstrike.sh")
 class KryptApp:
     def __init__(self):
         ensure_config_scaffold()
+        self.router = Router()
+        self.conv = Conversation(system=SYSTEM_PROMPT)
+        self.hub = None
