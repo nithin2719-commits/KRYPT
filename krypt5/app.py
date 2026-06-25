@@ -100,3 +100,6 @@ class KryptApp:
         self.transcript = TextArea(
             text="", read_only=True, scrollbar=True, wrap_lines=True, focusable=True,
             style="class:transcript")
+        self.input = TextArea(
+            height=1, multiline=False, wrap_lines=False, prompt="❯ ",
+            style="class:input", accept_handler=self._accept)
