@@ -103,3 +103,6 @@ class KryptApp:
         self.input = TextArea(
             height=1, multiline=False, wrap_lines=False, prompt="❯ ",
             style="class:input", accept_handler=self._accept)
+
+        # the hero logo is tall; only show it when the window has the rows to spare,
+        # otherwise a small terminal can't fit the layout and prompt_toolkit bails
