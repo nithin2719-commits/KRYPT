@@ -91,3 +91,6 @@ class KryptApp:
         self.lines: list[str] = []
         self.hero_visible = True   # AGX-style dashboard, hidden after first input
         self.anim = 0              # logo animation frame
+        self.mouse_on = False      # OFF by default so the terminal's own click-drag
+                                   # text selection / copy works; F2 toggles it on
+                                   # for wheel-scroll. Drag-drop of files still works
