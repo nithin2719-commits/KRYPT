@@ -85,3 +85,6 @@ class KryptApp:
         self.router = Router()
         self.conv = Conversation(system=SYSTEM_PROMPT)
         self.hub = None
+        self.mcp = "starting…"
+        self.busy = ""
+        self.loop = None
