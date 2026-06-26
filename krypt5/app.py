@@ -130,3 +130,6 @@ class KryptApp:
             header,
             hero,
             Frame(self.transcript, title="session"),
+            Frame(self.input, title="message  ·  drag a file to solve"),
+            status,
+        ])
