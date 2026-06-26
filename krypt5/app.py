@@ -109,3 +109,6 @@ class KryptApp:
         # with "Window too small…". The chat + input must always fit.
         def _rows():
             from prompt_toolkit.application import get_app
+            try:
+                return get_app().output.get_size().rows
+            except Exception:
