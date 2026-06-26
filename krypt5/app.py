@@ -112,3 +112,6 @@ class KryptApp:
             try:
                 return get_app().output.get_size().rows
             except Exception:
+                return 40
+
+        hero = ConditionalContainer(
