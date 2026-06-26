@@ -139,3 +139,6 @@ class KryptApp:
                                mouse_support=Condition(lambda: self.mouse_on))
         self._boot_banner()
 
+    # ---- chrome ----------------------------------------------------------
+    def _header(self):
+        n = sum(1 for _, s in self.router.roster() if s == "ready")
