@@ -127,3 +127,6 @@ class KryptApp:
             Window(FormattedTextControl(self._status), height=1, style="class:status"),
             filter=Condition(lambda: _rows() >= 10))
         body = HSplit([
+            header,
+            hero,
+            Frame(self.transcript, title="session"),
