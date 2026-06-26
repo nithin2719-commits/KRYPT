@@ -115,3 +115,6 @@ class KryptApp:
                 return 40
 
         hero = ConditionalContainer(
+            Window(FormattedTextControl(self._hero),
+                   height=D(min=0, preferred=16), style="class:hero"),
+            filter=Condition(lambda: self.hero_visible and _rows() >= 24))
