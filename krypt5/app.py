@@ -133,3 +133,6 @@ class KryptApp:
             Frame(self.input, title="message  ·  drag a file to solve"),
             status,
         ])
+        self.app = Application(layout=Layout(body, focused_element=self.input),
+                               key_bindings=self._keys(), style=STYLE,
+                               full_screen=True,
