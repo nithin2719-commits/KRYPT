@@ -124,3 +124,6 @@ class KryptApp:
             Window(FormattedTextControl(self._header), height=1, style="class:header"),
             filter=Condition(lambda: _rows() >= 8))
         status = ConditionalContainer(
+            Window(FormattedTextControl(self._status), height=1, style="class:status"),
+            filter=Condition(lambda: _rows() >= 10))
+        body = HSplit([
