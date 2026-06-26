@@ -106,3 +106,6 @@ class KryptApp:
 
         # the hero logo is tall; only show it when the window has the rows to spare,
         # otherwise a small terminal can't fit the layout and prompt_toolkit bails
+        # with "Window too small…". The chat + input must always fit.
+        def _rows():
+            from prompt_toolkit.application import get_app
