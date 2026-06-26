@@ -121,3 +121,6 @@ class KryptApp:
         # header/status are 1 row each but get dropped on a very short window so the
         # transcript + input still have room.
         header = ConditionalContainer(
+            Window(FormattedTextControl(self._header), height=1, style="class:header"),
+            filter=Condition(lambda: _rows() >= 8))
+        status = ConditionalContainer(
