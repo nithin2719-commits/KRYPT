@@ -178,3 +178,6 @@ class KryptApp:
             ("/mcp          150 hexstrike tools", "hero.key"),
             ("/model <n>    pick a brain · /help", "hero.key"),
         ]
+        right = [
+            ("Ready", "hero.head"),
+            (f"{n} brains online", "hero.on"),
