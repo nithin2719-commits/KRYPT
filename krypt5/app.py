@@ -163,3 +163,6 @@ class KryptApp:
         frags = [("", "\n")]
         hi = self.anim % 5  # which KRYPT letter glows this frame
         for row in LOGO:
+            frags.append(("", "  "))
+            for col, ch in enumerate(row):
+                frags.append(("class:logo.hi" if col // 7 == hi else "class:logo", ch))
