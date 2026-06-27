@@ -169,3 +169,6 @@ class KryptApp:
             frags.append(("", "\n"))
         frags.append(("class:hero.dim",
                       "   multi-brain CTF engine · fair-play · GPU cracking\n\n"))
+        n = sum(1 for _, s in self.router.roster() if s == "ready")
+        left = [
+            ("Start here", "hero.head"),
