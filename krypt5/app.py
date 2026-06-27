@@ -145,3 +145,6 @@ class KryptApp:
         brain = self.router.pinned or "auto"
         return [("class:header", f"  ✦ KRYPT  "),
                 ("class:header.dim", f"multi-brain CTF solver · v{__version__}"),
+                ("class:header.dim", "        "),
+                ("class:header", f"{n} brains"),
+                ("class:header.dim", f"  ·  brain: {brain}  ·  mcp: {self.mcp}  ")]
