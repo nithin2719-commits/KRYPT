@@ -148,3 +148,6 @@ class KryptApp:
                 ("class:header.dim", "        "),
                 ("class:header", f"{n} brains"),
                 ("class:header.dim", f"  ·  brain: {brain}  ·  mcp: {self.mcp}  ")]
+
+    def _status(self):
+        hint = self.busy or "drag a file to solve"
