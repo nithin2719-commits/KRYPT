@@ -157,3 +157,6 @@ class KryptApp:
                 ("class:status.key", "ctrl-y"), ("class:status", " copy flag   "),
                 ("class:status.key", "F2"), ("class:status", f" {mouse}   "),
                 ("class:status", f"·   {hint}   "),
+                ("class:status.key", "ctrl-q"), ("class:status", " quit  ")]
+
+    def _hero(self):
