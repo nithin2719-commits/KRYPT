@@ -172,3 +172,6 @@ class KryptApp:
         n = sum(1 for _, s in self.router.roster() if s == "ready")
         left = [
             ("Start here", "hero.head"),
+            ("drag a file   → solve & print the flag", "hero.key"),
+            ("/solve <dir>  crack a folder (--mcp --agy)", "hero.key"),
+            ("/brains       list the models", "hero.key"),
