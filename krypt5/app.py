@@ -154,3 +154,6 @@ class KryptApp:
         mouse = "mouse:on" if self.mouse_on else "mouse:off (select to copy)"
         return [("class:status", "  "),
                 ("class:status.key", "enter"), ("class:status", " send   "),
+                ("class:status.key", "ctrl-y"), ("class:status", " copy flag   "),
+                ("class:status.key", "F2"), ("class:status", f" {mouse}   "),
+                ("class:status", f"·   {hint}   "),
