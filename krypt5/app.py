@@ -142,3 +142,6 @@ class KryptApp:
     # ---- chrome ----------------------------------------------------------
     def _header(self):
         n = sum(1 for _, s in self.router.roster() if s == "ready")
+        brain = self.router.pinned or "auto"
+        return [("class:header", f"  ✦ KRYPT  "),
+                ("class:header.dim", f"multi-brain CTF solver · v{__version__}"),
