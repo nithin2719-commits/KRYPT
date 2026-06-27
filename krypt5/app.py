@@ -160,3 +160,6 @@ class KryptApp:
                 ("class:status.key", "ctrl-q"), ("class:status", " quit  ")]
 
     def _hero(self):
+        frags = [("", "\n")]
+        hi = self.anim % 5  # which KRYPT letter glows this frame
+        for row in LOGO:
