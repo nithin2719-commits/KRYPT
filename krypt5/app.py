@@ -151,3 +151,6 @@ class KryptApp:
 
     def _status(self):
         hint = self.busy or "drag a file to solve"
+        mouse = "mouse:on" if self.mouse_on else "mouse:off (select to copy)"
+        return [("class:status", "  "),
+                ("class:status.key", "enter"), ("class:status", " send   "),
