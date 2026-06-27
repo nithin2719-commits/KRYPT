@@ -175,3 +175,6 @@ class KryptApp:
             ("drag a file   → solve & print the flag", "hero.key"),
             ("/solve <dir>  crack a folder (--mcp --agy)", "hero.key"),
             ("/brains       list the models", "hero.key"),
+            ("/mcp          150 hexstrike tools", "hero.key"),
+            ("/model <n>    pick a brain · /help", "hero.key"),
+        ]
