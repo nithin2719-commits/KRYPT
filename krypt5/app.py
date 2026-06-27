@@ -166,3 +166,6 @@ class KryptApp:
             frags.append(("", "  "))
             for col, ch in enumerate(row):
                 frags.append(("class:logo.hi" if col // 7 == hi else "class:logo", ch))
+            frags.append(("", "\n"))
+        frags.append(("class:hero.dim",
+                      "   multi-brain CTF engine · fair-play · GPU cracking\n\n"))
