@@ -190,3 +190,6 @@ class KryptApp:
             lt, lst = left[i] if i < len(left) else ("", "hero.dim")
             rt, rst = right[i] if i < len(right) else ("", "hero.dim")
             frags.append((f"class:{lst}", "  " + lt.ljust(46)))
+            frags.append((f"class:{rst}", rt))
+            frags.append(("", "\n"))
+        return frags
