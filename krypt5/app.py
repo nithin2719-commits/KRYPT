@@ -187,3 +187,6 @@ class KryptApp:
             ("fair-play · never reads hints", "hero.dim"),
         ]
         for i in range(max(len(left), len(right))):
+            lt, lst = left[i] if i < len(left) else ("", "hero.dim")
+            rt, rst = right[i] if i < len(right) else ("", "hero.dim")
+            frags.append((f"class:{lst}", "  " + lt.ljust(46)))
