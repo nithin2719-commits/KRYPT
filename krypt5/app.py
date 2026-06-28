@@ -196,3 +196,6 @@ class KryptApp:
 
     async def _animate(self):
         import asyncio
+        while getattr(self.app, "is_running", False):
+            await asyncio.sleep(0.45)
+            if self.hero_visible:
