@@ -205,3 +205,6 @@ class KryptApp:
     # ---- transcript ------------------------------------------------------
     def _render(self):
         self.transcript.text = "\n".join(self.lines)
+        self.transcript.buffer.cursor_position = len(self.transcript.text)
+        if self.app.is_running:
+            self.app.invalidate()
