@@ -214,3 +214,6 @@ class KryptApp:
         if self.loop:
             self.loop.call_soon_threadsafe(self._render)
         else:
+            self._render()
+
+    def _boot_banner(self):
