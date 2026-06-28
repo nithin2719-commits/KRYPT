@@ -211,3 +211,6 @@ class KryptApp:
 
     def log(self, line: str = ""):
         self.lines.append(line)
+        if self.loop:
+            self.loop.call_soon_threadsafe(self._render)
+        else:
