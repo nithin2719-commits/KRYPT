@@ -202,3 +202,6 @@ class KryptApp:
                 self.anim += 1
                 self.app.invalidate()
 
+    # ---- transcript ------------------------------------------------------
+    def _render(self):
+        self.transcript.text = "\n".join(self.lines)
