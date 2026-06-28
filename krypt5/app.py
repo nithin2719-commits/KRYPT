@@ -184,3 +184,6 @@ class KryptApp:
             ("live  · groq · openrouter · glm", "hero.dim"),
             ("free  · opencode · agy · pollinations · ollama", "hero.dim"),
             (f"mcp: {self.mcp}  ·  gpu: hashcat (RTX 3070 Ti)", "hero.dim"),
+            ("fair-play · never reads hints", "hero.dim"),
+        ]
+        for i in range(max(len(left), len(right))):
