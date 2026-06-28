@@ -208,3 +208,6 @@ class KryptApp:
         self.transcript.buffer.cursor_position = len(self.transcript.text)
         if self.app.is_running:
             self.app.invalidate()
+
+    def log(self, line: str = ""):
+        self.lines.append(line)
