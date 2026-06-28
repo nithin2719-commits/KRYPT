@@ -193,3 +193,6 @@ class KryptApp:
             frags.append((f"class:{rst}", rt))
             frags.append(("", "\n"))
         return frags
+
+    async def _animate(self):
+        import asyncio
