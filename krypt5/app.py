@@ -217,3 +217,6 @@ class KryptApp:
             self._render()
 
     def _boot_banner(self):
+        self.lines += [""]  # transcript starts clean; the hero dashboard is the welcome
+        self._render()
+
