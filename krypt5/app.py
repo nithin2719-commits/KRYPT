@@ -199,3 +199,6 @@ class KryptApp:
         while getattr(self.app, "is_running", False):
             await asyncio.sleep(0.45)
             if self.hero_visible:
+                self.anim += 1
+                self.app.invalidate()
+
