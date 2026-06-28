@@ -220,3 +220,6 @@ class KryptApp:
         self.lines += [""]  # transcript starts clean; the hero dashboard is the welcome
         self._render()
 
+    # ---- lifecycle -------------------------------------------------------
+    def _keys(self):
+        kb = KeyBindings()
