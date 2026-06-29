@@ -235,3 +235,6 @@ class KryptApp:
             self._render()
 
         @kb.add("f2")      # toggle mouse capture: off = select/copy, on = wheel-scroll
+        def _(event):
+            self.mouse_on = not self.mouse_on
+            self.log(f"  mouse {'ON — wheel scrolls, text-select OFF' if self.mouse_on else 'OFF — drag to select & copy'}")
