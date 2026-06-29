@@ -250,3 +250,6 @@ class KryptApp:
             self._render()
 
         @kb.add("pageup")      # keyboard scroll (mouse wheel is off so copy works)
+        def _(event):
+            w = self.transcript.window
+            w.vertical_scroll = max(0, getattr(w, "vertical_scroll", 0) - 12)
