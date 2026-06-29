@@ -244,3 +244,6 @@ class KryptApp:
         def _(event):
             if self.last_flag:
                 ok = self._clip(self.last_flag)
+                self.log(f"  {'✓ flag copied to clipboard' if ok else '… no clipboard tool (wl-copy/xclip); flag saved to file'}: {self.last_flag}")
+            else:
+                self.log("  (no flag yet to copy)")
