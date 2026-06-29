@@ -229,3 +229,6 @@ class KryptApp:
         def _(event):
             event.app.exit()
 
+        @kb.add("c-l")
+        def _(event):
+            self.lines = []
