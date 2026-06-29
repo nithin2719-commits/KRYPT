@@ -232,3 +232,6 @@ class KryptApp:
         @kb.add("c-l")
         def _(event):
             self.lines = []
+            self._render()
+
+        @kb.add("f2")      # toggle mouse capture: off = select/copy, on = wheel-scroll
