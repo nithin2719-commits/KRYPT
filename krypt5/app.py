@@ -238,3 +238,6 @@ class KryptApp:
         def _(event):
             self.mouse_on = not self.mouse_on
             self.log(f"  mouse {'ON — wheel scrolls, text-select OFF' if self.mouse_on else 'OFF — drag to select & copy'}")
+            self._render()
+
+        @kb.add("c-y")     # copy the last solved flag to the system clipboard
