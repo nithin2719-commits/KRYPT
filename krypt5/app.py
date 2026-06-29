@@ -226,3 +226,6 @@ class KryptApp:
 
         @kb.add("c-q")
         @kb.add("c-c")
+        def _(event):
+            event.app.exit()
+
