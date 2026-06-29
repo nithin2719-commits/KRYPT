@@ -223,3 +223,6 @@ class KryptApp:
     # ---- lifecycle -------------------------------------------------------
     def _keys(self):
         kb = KeyBindings()
+
+        @kb.add("c-q")
+        @kb.add("c-c")
