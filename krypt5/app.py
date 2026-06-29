@@ -241,3 +241,6 @@ class KryptApp:
             self._render()
 
         @kb.add("c-y")     # copy the last solved flag to the system clipboard
+        def _(event):
+            if self.last_flag:
+                ok = self._clip(self.last_flag)
