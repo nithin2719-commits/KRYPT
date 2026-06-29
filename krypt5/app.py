@@ -247,3 +247,6 @@ class KryptApp:
                 self.log(f"  {'✓ flag copied to clipboard' if ok else '… no clipboard tool (wl-copy/xclip); flag saved to file'}: {self.last_flag}")
             else:
                 self.log("  (no flag yet to copy)")
+            self._render()
+
+        @kb.add("pageup")      # keyboard scroll (mouse wheel is off so copy works)
