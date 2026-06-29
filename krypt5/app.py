@@ -253,3 +253,6 @@ class KryptApp:
         def _(event):
             w = self.transcript.window
             w.vertical_scroll = max(0, getattr(w, "vertical_scroll", 0) - 12)
+
+        @kb.add("pagedown")
+        def _(event):
