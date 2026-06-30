@@ -259,3 +259,6 @@ class KryptApp:
             w = self.transcript.window
             w.vertical_scroll = getattr(w, "vertical_scroll", 0) + 12
         return kb
+
+    # ---- copy / save helpers --------------------------------------------
+    def _clip(self, text: str) -> bool:
