@@ -286,3 +286,6 @@ class KryptApp:
             return str(CONFIG_DIR / "last_flag.txt")
         except Exception:
             return ""
+
+    def _flag_won(self, res, workdir: str = ""):
+        """Record a solved flag: remember it, auto-copy, auto-save, and tell the user."""
