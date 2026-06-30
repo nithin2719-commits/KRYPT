@@ -289,3 +289,6 @@ class KryptApp:
 
     def _flag_won(self, res, workdir: str = ""):
         """Record a solved flag: remember it, auto-copy, auto-save, and tell the user."""
+        self.last_flag = res.flag
+        self.log(f"  ══════════ FLAG ══════════")
+        self.log(f"   {res.flag}")
