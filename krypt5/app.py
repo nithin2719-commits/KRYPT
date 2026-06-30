@@ -265,3 +265,6 @@ class KryptApp:
         """Copy to the Wayland/X clipboard; return True on success."""
         import shutil
         import subprocess
+        for cmd in (["wl-copy"], ["xclip", "-selection", "clipboard"], ["xsel", "-b"]):
+            if shutil.which(cmd[0]):
+                try:
