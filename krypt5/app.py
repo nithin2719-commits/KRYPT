@@ -262,3 +262,6 @@ class KryptApp:
 
     # ---- copy / save helpers --------------------------------------------
     def _clip(self, text: str) -> bool:
+        """Copy to the Wayland/X clipboard; return True on success."""
+        import shutil
+        import subprocess
