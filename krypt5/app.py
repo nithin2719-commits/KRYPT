@@ -280,3 +280,6 @@ class KryptApp:
         from .config import CONFIG_DIR
         try:
             CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+            (CONFIG_DIR / "last_flag.txt").write_text(flag + "\n")
+            with (CONFIG_DIR / "solves.log").open("a") as f:
+                f.write(f"{datetime.datetime.now().isoformat(timespec='seconds')}\t{flag}\t{workdir}\n")
