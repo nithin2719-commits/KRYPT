@@ -268,3 +268,6 @@ class KryptApp:
         for cmd in (["wl-copy"], ["xclip", "-selection", "clipboard"], ["xsel", "-b"]):
             if shutil.which(cmd[0]):
                 try:
+                    subprocess.run(cmd, input=text.encode(), timeout=5, check=True)
+                    return True
+                except Exception:
