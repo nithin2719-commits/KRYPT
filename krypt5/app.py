@@ -295,3 +295,6 @@ class KryptApp:
         self.log(f"  ── via {res.method}"
                  + (f" · {','.join(res.brains_used)}" if res.brains_used else "") + " ──")
         copied = self._clip(res.flag)
+        path = self._save_flag(res.flag, workdir)
+        tips = ["Ctrl-Y to copy"]
+        if copied:
