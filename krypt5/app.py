@@ -298,3 +298,6 @@ class KryptApp:
         path = self._save_flag(res.flag, workdir)
         tips = ["Ctrl-Y to copy"]
         if copied:
+            tips = ["✓ copied to clipboard", "Ctrl-Y to copy again"]
+        if path:
+            tips.append(f"saved → {path}")
