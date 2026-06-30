@@ -301,3 +301,6 @@ class KryptApp:
             tips = ["✓ copied to clipboard", "Ctrl-Y to copy again"]
         if path:
             tips.append(f"saved → {path}")
+        self.log(f"  [{' · '.join(tips)}]")
+
+    def _accept(self, buff):
