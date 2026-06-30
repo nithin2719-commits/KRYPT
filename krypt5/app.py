@@ -283,3 +283,6 @@ class KryptApp:
             (CONFIG_DIR / "last_flag.txt").write_text(flag + "\n")
             with (CONFIG_DIR / "solves.log").open("a") as f:
                 f.write(f"{datetime.datetime.now().isoformat(timespec='seconds')}\t{flag}\t{workdir}\n")
+            return str(CONFIG_DIR / "last_flag.txt")
+        except Exception:
+            return ""
