@@ -277,3 +277,6 @@ class KryptApp:
     def _save_flag(self, flag: str, workdir: str = "") -> str:
         """Always persist the flag to a file so it is retrievable even if copy fails."""
         import datetime
+        from .config import CONFIG_DIR
+        try:
+            CONFIG_DIR.mkdir(parents=True, exist_ok=True)
