@@ -292,3 +292,6 @@ class KryptApp:
         self.last_flag = res.flag
         self.log(f"  ══════════ FLAG ══════════")
         self.log(f"   {res.flag}")
+        self.log(f"  ── via {res.method}"
+                 + (f" · {','.join(res.brains_used)}" if res.brains_used else "") + " ──")
+        copied = self._clip(res.flag)
