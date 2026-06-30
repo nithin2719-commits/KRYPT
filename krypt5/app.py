@@ -274,3 +274,6 @@ class KryptApp:
                     continue
         return False
 
+    def _save_flag(self, flag: str, workdir: str = "") -> str:
+        """Always persist the flag to a file so it is retrievable even if copy fails."""
+        import datetime
