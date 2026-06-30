@@ -271,3 +271,6 @@ class KryptApp:
                     subprocess.run(cmd, input=text.encode(), timeout=5, check=True)
                     return True
                 except Exception:
+                    continue
+        return False
+
