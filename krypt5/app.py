@@ -331,3 +331,6 @@ class KryptApp:
                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 for _ in range(30):
                     time.sleep(1)
+                    if self._hex_health():
+                        up = True
+                        break
