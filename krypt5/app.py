@@ -319,3 +319,6 @@ class KryptApp:
             self.app.run(pre_run=pre_run)
         finally:
             if self.hub:
+                self.hub.shutdown()
+
+    # ---- MCP auto-start on launch ---------------------------------------
