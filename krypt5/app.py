@@ -334,3 +334,6 @@ class KryptApp:
                     if self._hex_health():
                         up = True
                         break
+            from .mcp_hub import MCPHub
+            self.hub = MCPHub()
+            if self.hub.active:
