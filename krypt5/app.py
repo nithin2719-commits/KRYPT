@@ -310,3 +310,6 @@ class KryptApp:
         return False  # clear the input line
 
     def run(self):
+        def pre_run():
+            import asyncio
+            self.loop = asyncio.get_event_loop()
