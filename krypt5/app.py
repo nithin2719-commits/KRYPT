@@ -328,3 +328,6 @@ class KryptApp:
             if not up and os.path.exists(HEX_START):
                 self.log(f"  [mcp] starting hexstrike backend …")
                 subprocess.Popen(["bash", HEX_START],
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                for _ in range(30):
+                    time.sleep(1)
