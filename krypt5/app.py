@@ -325,3 +325,6 @@ class KryptApp:
     def _start_mcp(self):
         try:
             up = self._hex_health()
+            if not up and os.path.exists(HEX_START):
+                self.log(f"  [mcp] starting hexstrike backend …")
+                subprocess.Popen(["bash", HEX_START],
