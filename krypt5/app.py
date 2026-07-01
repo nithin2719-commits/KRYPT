@@ -307,3 +307,6 @@ class KryptApp:
         text = buff.text.strip()
         if text:
             threading.Thread(target=self._handle, args=(text,), daemon=True).start()
+        return False  # clear the input line
+
+    def run(self):
