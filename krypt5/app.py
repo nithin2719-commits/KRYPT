@@ -322,3 +322,6 @@ class KryptApp:
                 self.hub.shutdown()
 
     # ---- MCP auto-start on launch ---------------------------------------
+    def _start_mcp(self):
+        try:
+            up = self._hex_health()
