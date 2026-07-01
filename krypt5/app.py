@@ -304,3 +304,6 @@ class KryptApp:
         self.log(f"  [{' · '.join(tips)}]")
 
     def _accept(self, buff):
+        text = buff.text.strip()
+        if text:
+            threading.Thread(target=self._handle, args=(text,), daemon=True).start()
