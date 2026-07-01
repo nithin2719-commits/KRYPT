@@ -340,3 +340,6 @@ class KryptApp:
                 tot = sum(len(v) for v in self.hub.tool_index().values())
                 self.mcp = "on"
                 self.log(f"  [mcp] ready — {tot} tools across {', '.join(self.hub.tool_index())}")
+            else:
+                self.mcp = "off"
+                self.log(f"  [mcp] no servers connected ({self.hub.errors})")
