@@ -337,3 +337,6 @@ class KryptApp:
             from .mcp_hub import MCPHub
             self.hub = MCPHub()
             if self.hub.active:
+                tot = sum(len(v) for v in self.hub.tool_index().values())
+                self.mcp = "on"
+                self.log(f"  [mcp] ready — {tot} tools across {', '.join(self.hub.tool_index())}")
