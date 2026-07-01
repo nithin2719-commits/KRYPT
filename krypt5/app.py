@@ -316,3 +316,6 @@ class KryptApp:
             self.loop.create_task(self._animate())
             threading.Thread(target=self._start_mcp, daemon=True).start()
         try:
+            self.app.run(pre_run=pre_run)
+        finally:
+            if self.hub:
