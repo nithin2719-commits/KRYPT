@@ -313,3 +313,6 @@ class KryptApp:
         def pre_run():
             import asyncio
             self.loop = asyncio.get_event_loop()
+            self.loop.create_task(self._animate())
+            threading.Thread(target=self._start_mcp, daemon=True).start()
+        try:
