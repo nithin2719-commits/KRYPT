@@ -358,3 +358,6 @@ class KryptApp:
 
     # ---- input handling --------------------------------------------------
     def _handle(self, text: str):
+        if self.hero_visible:   # dashboard gives way to the transcript on first use
+            self.hero_visible = False
+            if self.loop:
