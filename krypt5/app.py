@@ -361,3 +361,6 @@ class KryptApp:
         if self.hero_visible:   # dashboard gives way to the transcript on first use
             self.hero_visible = False
             if self.loop:
+                self.loop.call_soon_threadsafe(self.app.invalidate)
+        try:
+            dropped = _dropped_paths(text)
