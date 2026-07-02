@@ -346,3 +346,6 @@ class KryptApp:
         except Exception as e:
             self.mcp = "off"
             self.log(f"  [mcp] startup error: {e}")
+        if self.loop:
+            self.loop.call_soon_threadsafe(self.app.invalidate)
+
