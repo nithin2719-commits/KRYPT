@@ -349,3 +349,6 @@ class KryptApp:
         if self.loop:
             self.loop.call_soon_threadsafe(self.app.invalidate)
 
+    @staticmethod
+    def _hex_health() -> bool:
+        try:
