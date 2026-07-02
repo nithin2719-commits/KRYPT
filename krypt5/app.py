@@ -370,3 +370,6 @@ class KryptApp:
                 self._command(text)
             else:
                 paths = extract_local_paths(text)
+                if paths:
+                    self._solve_challenge(text, paths)
+                elif looks_like_challenge(text):
