@@ -352,3 +352,6 @@ class KryptApp:
     @staticmethod
     def _hex_health() -> bool:
         try:
+            return requests.get("http://127.0.0.1:8889/health", timeout=2).status_code == 200
+        except Exception:
+            return False
