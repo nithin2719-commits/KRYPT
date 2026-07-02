@@ -343,3 +343,6 @@ class KryptApp:
             else:
                 self.mcp = "off"
                 self.log(f"  [mcp] no servers connected ({self.hub.errors})")
+        except Exception as e:
+            self.mcp = "off"
+            self.log(f"  [mcp] startup error: {e}")
