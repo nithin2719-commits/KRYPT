@@ -373,3 +373,6 @@ class KryptApp:
                 if paths:
                     self._solve_challenge(text, paths)
                 elif looks_like_challenge(text):
+                    self._solve_text(text)
+                else:
+                    self._chat(text)
