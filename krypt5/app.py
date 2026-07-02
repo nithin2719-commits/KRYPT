@@ -364,3 +364,6 @@ class KryptApp:
                 self.loop.call_soon_threadsafe(self.app.invalidate)
         try:
             dropped = _dropped_paths(text)
+            if dropped:
+                self._solve_paths(dropped)
+            elif text.startswith("/"):
