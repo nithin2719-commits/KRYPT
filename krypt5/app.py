@@ -367,3 +367,6 @@ class KryptApp:
             if dropped:
                 self._solve_paths(dropped)
             elif text.startswith("/"):
+                self._command(text)
+            else:
+                paths = extract_local_paths(text)
