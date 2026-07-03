@@ -415,3 +415,6 @@ class KryptApp:
             elif self.router.pin(arg):
                 self.log(f"  brain pinned → {arg}")
             else:
+                self.log(f"  no brain '{arg}' — /brains")
+        elif cmd == "chat":
+            if arg:
