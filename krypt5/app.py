@@ -382,3 +382,6 @@ class KryptApp:
         if self.loop:
             self.loop.call_soon_threadsafe(self.app.invalidate)
 
+    def _command(self, line: str):
+        cmd, _, arg = line[1:].partition(" ")
+        cmd, arg = cmd.lower(), arg.strip()
