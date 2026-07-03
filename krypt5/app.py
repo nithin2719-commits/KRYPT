@@ -385,3 +385,6 @@ class KryptApp:
     def _command(self, line: str):
         cmd, _, arg = line[1:].partition(" ")
         cmd, arg = cmd.lower(), arg.strip()
+        if cmd in ("quit", "exit", "q"):
+            self.app.exit()
+        elif cmd in ("help", "h", "?"):
