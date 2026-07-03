@@ -412,3 +412,6 @@ class KryptApp:
         elif cmd == "model":
             if arg in ("auto", "off", ""):
                 self.router.pin(None); self.log("  brain: auto (failover)")
+            elif self.router.pin(arg):
+                self.log(f"  brain pinned → {arg}")
+            else:
