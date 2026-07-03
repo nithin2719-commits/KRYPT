@@ -406,3 +406,6 @@ class KryptApp:
         elif cmd == "mcp":
             if self.hub and self.hub.active:
                 for srv, tools in self.hub.tool_index().items():
+                    self.log(f"  ● {srv}: {len(tools)} tools  ({', '.join(tools[:10])}…)")
+            else:
+                self.log(f"  mcp: {self.mcp}")
