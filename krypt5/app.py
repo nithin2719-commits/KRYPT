@@ -394,3 +394,6 @@ class KryptApp:
             self.log("  keys: Ctrl-Y copy flag · F2 toggle mouse (off = drag-select to copy) · "
                      "PgUp/PgDn scroll · Ctrl-L clear · Ctrl-Q quit")
             self.log("  every solved flag is also saved to ~/.config/krypt/last_flag.txt")
+        elif cmd == "solve":
+            parts = arg.split()
+            if not parts:
