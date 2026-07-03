@@ -391,3 +391,6 @@ class KryptApp:
             self.log("  paste a challenge or a file/dir path → auto-classify & solve")
             self.log("  commands: drag a file · /solve <dir> [--mcp|--agy] · /chat <msg> · "
                      "/campaign <ctf-url> · /brains · /mcp · /model <name>|auto · /reset · /quit")
+            self.log("  keys: Ctrl-Y copy flag · F2 toggle mouse (off = drag-select to copy) · "
+                     "PgUp/PgDn scroll · Ctrl-L clear · Ctrl-Q quit")
+            self.log("  every solved flag is also saved to ~/.config/krypt/last_flag.txt")
