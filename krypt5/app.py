@@ -388,3 +388,6 @@ class KryptApp:
         if cmd in ("quit", "exit", "q"):
             self.app.exit()
         elif cmd in ("help", "h", "?"):
+            self.log("  paste a challenge or a file/dir path → auto-classify & solve")
+            self.log("  commands: drag a file · /solve <dir> [--mcp|--agy] · /chat <msg> · "
+                     "/campaign <ctf-url> · /brains · /mcp · /model <name>|auto · /reset · /quit")
