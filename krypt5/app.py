@@ -403,3 +403,6 @@ class KryptApp:
             for p, s in self.router.roster():
                 dot = "●" if s == "ready" else "○"
                 self.log(f"  {dot} {p.name:18} {s:14} {p.model}")
+        elif cmd == "mcp":
+            if self.hub and self.hub.active:
+                for srv, tools in self.hub.tool_index().items():
