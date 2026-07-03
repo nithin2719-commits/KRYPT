@@ -376,3 +376,6 @@ class KryptApp:
                     self._solve_text(text)
                 else:
                     self._chat(text)
+        except Exception as e:
+            self.log(f"  [err] {e}")
+        self.busy = ""
