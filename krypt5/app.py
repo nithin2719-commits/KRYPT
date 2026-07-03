@@ -397,3 +397,6 @@ class KryptApp:
         elif cmd == "solve":
             parts = arg.split()
             if not parts:
+                self.log("  usage: /solve <dir> [--mcp] [--agy] [--prefix flag]"); return
+            self._solve_paths([parts[0]], parts)
+        elif cmd in ("brains", "models"):
