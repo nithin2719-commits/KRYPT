@@ -379,3 +379,6 @@ class KryptApp:
         except Exception as e:
             self.log(f"  [err] {e}")
         self.busy = ""
+        if self.loop:
+            self.loop.call_soon_threadsafe(self.app.invalidate)
+
