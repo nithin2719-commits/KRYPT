@@ -400,3 +400,6 @@ class KryptApp:
                 self.log("  usage: /solve <dir> [--mcp] [--agy] [--prefix flag]"); return
             self._solve_paths([parts[0]], parts)
         elif cmd in ("brains", "models"):
+            for p, s in self.router.roster():
+                dot = "●" if s == "ready" else "○"
+                self.log(f"  {dot} {p.name:18} {s:14} {p.model}")
