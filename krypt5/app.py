@@ -409,3 +409,6 @@ class KryptApp:
                     self.log(f"  ● {srv}: {len(tools)} tools  ({', '.join(tools[:10])}…)")
             else:
                 self.log(f"  mcp: {self.mcp}")
+        elif cmd == "model":
+            if arg in ("auto", "off", ""):
+                self.router.pin(None); self.log("  brain: auto (failover)")
