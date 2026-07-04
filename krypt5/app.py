@@ -424,3 +424,6 @@ class KryptApp:
         elif cmd == "reset":
             self.conv.reset(); self.log("  chat cleared")
         elif cmd == "campaign":
+            self._campaign(arg)
+        else:
+            self.log(f"  unknown /{cmd} — /help")
