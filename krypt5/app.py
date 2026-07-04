@@ -421,3 +421,6 @@ class KryptApp:
                 self._chat(arg)
             else:
                 self.log("  usage: /chat <message>  (force a chat reply, skip auto-solve)")
+        elif cmd == "reset":
+            self.conv.reset(); self.log("  chat cleared")
+        elif cmd == "campaign":
