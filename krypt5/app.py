@@ -418,3 +418,6 @@ class KryptApp:
                 self.log(f"  no brain '{arg}' — /brains")
         elif cmd == "chat":
             if arg:
+                self._chat(arg)
+            else:
+                self.log("  usage: /chat <message>  (force a chat reply, skip auto-solve)")
