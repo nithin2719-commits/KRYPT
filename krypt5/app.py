@@ -445,3 +445,6 @@ class KryptApp:
             rep = run_campaign(url, self.router, token=token, cookie=cookie,
                                hub=self.hub, on_event=lambda k, d: self.log(f"    [{k}] {d}"))
             for ln in rep.summary().splitlines():
+                self.log("  " + ln)
+        except Exception as e:
+            self.log(f"  [campaign error] {e}")
