@@ -427,3 +427,6 @@ class KryptApp:
             self._campaign(arg)
         else:
             self.log(f"  unknown /{cmd} — /help")
+
+    def _campaign(self, arg):
+        from .campaign import run_campaign
