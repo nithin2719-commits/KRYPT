@@ -448,3 +448,6 @@ class KryptApp:
                 self.log("  " + ln)
         except Exception as e:
             self.log(f"  [campaign error] {e}")
+
+    def _solve_paths(self, paths, argv=None):
+        argv = argv or []
