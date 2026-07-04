@@ -442,3 +442,6 @@ class KryptApp:
         self.busy = "campaign…"
         self.log(f"  ⚔ campaign → {url}")
         try:
+            rep = run_campaign(url, self.router, token=token, cookie=cookie,
+                               hub=self.hub, on_event=lambda k, d: self.log(f"    [{k}] {d}"))
+            for ln in rep.summary().splitlines():
