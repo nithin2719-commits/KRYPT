@@ -430,3 +430,6 @@ class KryptApp:
 
     def _campaign(self, arg):
         from .campaign import run_campaign
+        from .scoreboard import load_creds
+        creds = load_creds()
+        parts = arg.split()
