@@ -439,3 +439,6 @@ class KryptApp:
             return
         token = parts[parts.index("--token") + 1] if "--token" in parts else creds.get("token")
         cookie = creds.get("cookie")
+        self.busy = "campaign…"
+        self.log(f"  ⚔ campaign → {url}")
+        try:
