@@ -433,3 +433,6 @@ class KryptApp:
         from .scoreboard import load_creds
         creds = load_creds()
         parts = arg.split()
+        url = parts[0] if parts and not parts[0].startswith("-") else creds.get("url")
+        if not url:
+            self.log("  usage: /campaign <ctfd-url>  (or set CTFD_URL/CTFD_TOKEN in keys.env)")
