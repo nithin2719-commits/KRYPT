@@ -436,3 +436,6 @@ class KryptApp:
         url = parts[0] if parts and not parts[0].startswith("-") else creds.get("url")
         if not url:
             self.log("  usage: /campaign <ctfd-url>  (or set CTFD_URL/CTFD_TOKEN in keys.env)")
+            return
+        token = parts[parts.index("--token") + 1] if "--token" in parts else creds.get("token")
+        cookie = creds.get("cookie")
