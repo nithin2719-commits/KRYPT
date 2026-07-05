@@ -475,3 +475,6 @@ class KryptApp:
         self.log("")
         self.log(f"  ✦ solving {', '.join(Path(p).name for p in real)}"
                  + (f"  [brain: {brain}]" if brain else "") + " [planner+mcp]")
+        # Planner path: deterministic pre-pass (instant wins) → specialist executors
+        # with the MCP toolset always on → evidence carryover, escalation, and a
+        # verification gate. A strict upgrade over the flat solve.
