@@ -469,3 +469,6 @@ class KryptApp:
             for p in real:
                 pp = Path(p)
                 (shutil.copytree if pp.is_dir() else shutil.copy2)(
+                    p, Path(workdir) / pp.name if pp.is_dir() else workdir)
+
+        self.busy = "solving…"
