@@ -463,3 +463,6 @@ class KryptApp:
             self.log(f"  no brain '{brain}'"); return
 
         if len(real) == 1 and Path(real[0]).is_dir():
+            workdir = real[0]
+        else:
+            workdir = tempfile.mkdtemp(prefix="krypt_drop_")
