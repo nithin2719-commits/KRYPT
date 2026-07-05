@@ -460,3 +460,6 @@ class KryptApp:
         if not real:
             self.log(f"  no such path: {paths}"); return
         if brain and not self.router.pin(brain):
+            self.log(f"  no brain '{brain}'"); return
+
+        if len(real) == 1 and Path(real[0]).is_dir():
