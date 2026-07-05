@@ -478,3 +478,6 @@ class KryptApp:
         # Planner path: deterministic pre-pass (instant wins) → specialist executors
         # with the MCP toolset always on → evidence carryover, escalation, and a
         # verification gate. A strict upgrade over the flat solve.
+        from .planner import run as plan_run
+        res = plan_run("Recover the flag from these files.", workdir, self.router,
+                       expect_prefix=prefix, hub=self.hub,
