@@ -466,3 +466,6 @@ class KryptApp:
             workdir = real[0]
         else:
             workdir = tempfile.mkdtemp(prefix="krypt_drop_")
+            for p in real:
+                pp = Path(p)
+                (shutil.copytree if pp.is_dir() else shutil.copy2)(
