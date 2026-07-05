@@ -451,3 +451,6 @@ class KryptApp:
 
     def _solve_paths(self, paths, argv=None):
         argv = argv or []
+        brain = "agy-hydrogen" if "--agy" in argv else None
+        if "--brain" in argv:
+            brain = argv[argv.index("--brain") + 1]
