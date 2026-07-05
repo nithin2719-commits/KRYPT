@@ -454,3 +454,6 @@ class KryptApp:
         brain = "agy-hydrogen" if "--agy" in argv else None
         if "--brain" in argv:
             brain = argv[argv.index("--brain") + 1]
+        prefix = argv[argv.index("--prefix") + 1] if "--prefix" in argv else ""
+        use_mcp = "--mcp" in argv
+        real = [os.path.expanduser(p) for p in paths if os.path.exists(os.path.expanduser(p))]
