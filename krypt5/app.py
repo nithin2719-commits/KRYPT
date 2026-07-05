@@ -472,3 +472,6 @@ class KryptApp:
                     p, Path(workdir) / pp.name if pp.is_dir() else workdir)
 
         self.busy = "solving…"
+        self.log("")
+        self.log(f"  ✦ solving {', '.join(Path(p).name for p in real)}"
+                 + (f"  [brain: {brain}]" if brain else "") + " [planner+mcp]")
