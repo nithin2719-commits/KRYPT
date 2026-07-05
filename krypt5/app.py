@@ -457,3 +457,6 @@ class KryptApp:
         prefix = argv[argv.index("--prefix") + 1] if "--prefix" in argv else ""
         use_mcp = "--mcp" in argv
         real = [os.path.expanduser(p) for p in paths if os.path.exists(os.path.expanduser(p))]
+        if not real:
+            self.log(f"  no such path: {paths}"); return
+        if brain and not self.router.pin(brain):
