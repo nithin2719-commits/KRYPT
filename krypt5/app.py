@@ -487,3 +487,6 @@ class KryptApp:
         self.log("")
         if res.solved:
             self._flag_won(res, workdir)
+        else:
+            self.log(f"  ✗ no verified flag after {res.attempts} attempts — "
+                     "try: drag again after /model agy-hydrogen")
