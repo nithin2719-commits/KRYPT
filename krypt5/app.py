@@ -481,3 +481,6 @@ class KryptApp:
         from .planner import run as plan_run
         res = plan_run("Recover the flag from these files.", workdir, self.router,
                        expect_prefix=prefix, hub=self.hub,
+                       on_event=lambda k, d="": self.log(f"     {k}: {d}"))
+        if brain:
+            self.router.pin(None)
