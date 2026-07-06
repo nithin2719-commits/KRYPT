@@ -499,3 +499,6 @@ class KryptApp:
         import shutil
         import tempfile
         from pathlib import Path
+        from .agent import solve
+        if len(paths) == 1 and Path(paths[0]).is_dir():
+            workdir = paths[0]
