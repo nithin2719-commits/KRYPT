@@ -511,3 +511,6 @@ class KryptApp:
                         shutil.copytree(pp, Path(workdir) / pp.name, dirs_exist_ok=True)
                     else:
                         shutil.copy2(p, workdir)
+                except Exception as e:
+                    self.log(f"  could not copy {pp.name}: {e}")
+        # guess the flag format from the description (e.g. 'L3m0n{reference}')
