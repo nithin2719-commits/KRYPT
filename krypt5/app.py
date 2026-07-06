@@ -493,3 +493,6 @@ class KryptApp:
         self.log("")
 
     def _solve_challenge(self, text: str, paths: list):
+        """A pasted challenge that references local file(s): load them and solve,
+        using the pasted text as the description and auto-detecting the flag format."""
+        import re
