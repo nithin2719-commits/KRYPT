@@ -490,3 +490,6 @@ class KryptApp:
         else:
             self.log(f"  ✗ no verified flag after {res.attempts} attempts — "
                      "try: drag again after /model agy-hydrogen")
+        self.log("")
+
+    def _solve_challenge(self, text: str, paths: list):
