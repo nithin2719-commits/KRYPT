@@ -484,3 +484,6 @@ class KryptApp:
                        on_event=lambda k, d="": self.log(f"     {k}: {d}"))
         if brain:
             self.router.pin(None)
+        self.log("")
+        if res.solved:
+            self._flag_won(res, workdir)
