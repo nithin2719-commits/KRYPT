@@ -502,3 +502,6 @@ class KryptApp:
         from .agent import solve
         if len(paths) == 1 and Path(paths[0]).is_dir():
             workdir = paths[0]
+        else:
+            workdir = tempfile.mkdtemp(prefix="krypt_chal_")
+            for p in paths:
