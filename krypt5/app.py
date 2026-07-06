@@ -496,3 +496,6 @@ class KryptApp:
         """A pasted challenge that references local file(s): load them and solve,
         using the pasted text as the description and auto-detecting the flag format."""
         import re
+        import shutil
+        import tempfile
+        from pathlib import Path
