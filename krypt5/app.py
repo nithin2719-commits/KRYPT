@@ -505,3 +505,6 @@ class KryptApp:
         else:
             workdir = tempfile.mkdtemp(prefix="krypt_chal_")
             for p in paths:
+                pp = Path(p)
+                try:
+                    if pp.is_dir():
