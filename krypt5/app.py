@@ -520,3 +520,6 @@ class KryptApp:
         names = ", ".join(Path(p).name for p in paths)
         self.busy = "solving…"
         self.log("")
+        self.log(f"  ✦ challenge — files: {names}" + (f"  · format {prefix}{{…}}" if prefix else ""))
+        kw = {"expect_prefix": prefix}
+        if pat:
