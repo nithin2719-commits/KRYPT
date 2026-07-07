@@ -529,3 +529,6 @@ class KryptApp:
                        on_event=lambda k, d="": self.log(f"     {k}: {d}"), **kw)
         self.log("")
         if res.solved:
+            self._flag_won(res, workdir)
+        else:
+            self.log(f"  ✗ no verified flag after {res.attempts} attempts — "
