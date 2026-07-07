@@ -517,3 +517,6 @@ class KryptApp:
         m = re.search(r"\b([A-Za-z0-9_]{2,15})\{[^}\n]{1,40}\}", text)
         prefix = m.group(1) if m else ""
         pat = (re.escape(prefix) + r"\{[^}\r\n]{1,160}\}") if prefix else None
+        names = ", ".join(Path(p).name for p in paths)
+        self.busy = "solving…"
+        self.log("")
