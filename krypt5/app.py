@@ -514,3 +514,6 @@ class KryptApp:
                 except Exception as e:
                     self.log(f"  could not copy {pp.name}: {e}")
         # guess the flag format from the description (e.g. 'L3m0n{reference}')
+        m = re.search(r"\b([A-Za-z0-9_]{2,15})\{[^}\n]{1,40}\}", text)
+        prefix = m.group(1) if m else ""
+        pat = (re.escape(prefix) + r"\{[^}\r\n]{1,160}\}") if prefix else None
