@@ -535,3 +535,6 @@ class KryptApp:
                      "try: /solve the folder with --agy")
         self.log("")
 
+    def _solve_text(self, text: str):
+        """A pasted challenge with NO local file — copy-paste a CTF prompt/ciphertext
+        straight into the terminal. Write it to a workdir, classify it, and run the
