@@ -523,3 +523,6 @@ class KryptApp:
         self.log(f"  ✦ challenge — files: {names}" + (f"  · format {prefix}{{…}}" if prefix else ""))
         kw = {"expect_prefix": prefix}
         if pat:
+            kw["flag_pattern"] = pat
+        from .planner import run as plan_run
+        res = plan_run(text, workdir, self.router, hub=self.hub,
