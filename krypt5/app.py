@@ -532,3 +532,6 @@ class KryptApp:
             self._flag_won(res, workdir)
         else:
             self.log(f"  ✗ no verified flag after {res.attempts} attempts — "
+                     "try: /solve the folder with --agy")
+        self.log("")
+
