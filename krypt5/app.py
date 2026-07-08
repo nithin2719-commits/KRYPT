@@ -553,3 +553,6 @@ class KryptApp:
         self.log(f"  ✦ pasted challenge ({len(text)} chars, no file) — classifying & solving"
                  + (f"  · format {prefix}{{…}}" if prefix else ""))
         kw = {"expect_prefix": prefix}
+        if pat:
+            kw["flag_pattern"] = pat
+        from .planner import run as plan_run
