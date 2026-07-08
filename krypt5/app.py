@@ -538,3 +538,6 @@ class KryptApp:
     def _solve_text(self, text: str):
         """A pasted challenge with NO local file — copy-paste a CTF prompt/ciphertext
         straight into the terminal. Write it to a workdir, classify it, and run the
+        planner (deterministic ladder/RSA pre-pass → specialists + MCP), streaming the
+        full progress. The flag format is read from the prompt (preferring a 'Format:'
+        spec, so a decoy like CTF{NOT_THE_REAL_FLAG} is not mistaken for the target)."""
