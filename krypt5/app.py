@@ -547,3 +547,6 @@ class KryptApp:
         workdir = tempfile.mkdtemp(prefix="krypt_paste_")
         (Path(workdir) / "challenge.txt").write_text(text)
         prefix = detect_flag_format(text)
+        pat = (re.escape(prefix) + r"\{[^}\r\n]{1,160}\}") if prefix else None
+        self.busy = "solving…"
+        self.log("")
