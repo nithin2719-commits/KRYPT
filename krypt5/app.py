@@ -550,3 +550,6 @@ class KryptApp:
         pat = (re.escape(prefix) + r"\{[^}\r\n]{1,160}\}") if prefix else None
         self.busy = "solving…"
         self.log("")
+        self.log(f"  ✦ pasted challenge ({len(text)} chars, no file) — classifying & solving"
+                 + (f"  · format {prefix}{{…}}" if prefix else ""))
+        kw = {"expect_prefix": prefix}
