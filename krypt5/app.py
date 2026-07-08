@@ -541,3 +541,6 @@ class KryptApp:
         planner (deterministic ladder/RSA pre-pass → specialists + MCP), streaming the
         full progress. The flag format is read from the prompt (preferring a 'Format:'
         spec, so a decoy like CTF{NOT_THE_REAL_FLAG} is not mistaken for the target)."""
+        import re
+        import tempfile
+        from pathlib import Path
