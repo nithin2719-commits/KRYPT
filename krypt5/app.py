@@ -556,3 +556,6 @@ class KryptApp:
         if pat:
             kw["flag_pattern"] = pat
         from .planner import run as plan_run
+        res = plan_run(text.strip(), workdir, self.router, hub=self.hub,
+                       on_event=lambda k, d="": self.log(f"     {k}: {d}"), **kw)
+        self.log("")
