@@ -562,3 +562,6 @@ class KryptApp:
         if res.solved:
             self._flag_won(res, workdir)
         else:
+            self.log(f"  ✗ no verified flag after {res.attempts} attempts — "
+                     "paste again after /model agy-hydrogen, or /chat to discuss it")
+        self.log("")
