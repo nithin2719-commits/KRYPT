@@ -544,3 +544,6 @@ class KryptApp:
         import re
         import tempfile
         from pathlib import Path
+        workdir = tempfile.mkdtemp(prefix="krypt_paste_")
+        (Path(workdir) / "challenge.txt").write_text(text)
+        prefix = detect_flag_format(text)
