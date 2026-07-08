@@ -565,3 +565,6 @@ class KryptApp:
             self.log(f"  ✗ no verified flag after {res.attempts} attempts — "
                      "paste again after /model agy-hydrogen, or /chat to discuss it")
         self.log("")
+
+    def _chat(self, text: str):
+        self.conv.user(text)
