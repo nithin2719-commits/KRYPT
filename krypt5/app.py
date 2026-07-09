@@ -586,3 +586,6 @@ class KryptApp:
 
 
 def run():
+    KryptApp().run()
+
+
