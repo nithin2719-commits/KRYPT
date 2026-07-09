@@ -7,3 +7,6 @@ Two jobs:
      number (new tools + new findings + a flag candidate appearing), so escalation
      fires on *lack of progress*, not just an exact repeat.
 
+Token counts are estimates (len/4) — the router's providers return plain text, not
+usage objects, so this is a deliberate rough tally, honest about being approximate.
+"""
