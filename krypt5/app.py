@@ -580,3 +580,6 @@ class KryptApp:
                 self.log(f"    {ln}")
             self.log("")
         except Exception as e:
+            self.log(f"  [err] {e}")
+            if self.conv.messages and self.conv.messages[-1]["role"] == "user":
+                self.conv.messages.pop()
