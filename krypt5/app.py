@@ -568,3 +568,6 @@ class KryptApp:
 
     def _chat(self, text: str):
         self.conv.user(text)
+        self.busy = "thinking…"
+        if self.loop:
+            self.loop.call_soon_threadsafe(self.app.invalidate)
