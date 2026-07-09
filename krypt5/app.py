@@ -571,3 +571,6 @@ class KryptApp:
         self.busy = "thinking…"
         if self.loop:
             self.loop.call_soon_threadsafe(self.app.invalidate)
+        self.log(f"  ❯ {text}")
+        try:
+            reply, brain = self.router.chat(self.conv.to_messages(), max_tokens=2048)
