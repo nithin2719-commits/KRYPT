@@ -577,3 +577,6 @@ class KryptApp:
             self.conv.assistant(reply)
             self.log(f"  ✦ {brain}")
             for ln in reply.splitlines():
+                self.log(f"    {ln}")
+            self.log("")
+        except Exception as e:
