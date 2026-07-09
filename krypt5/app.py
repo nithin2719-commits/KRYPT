@@ -574,3 +574,6 @@ class KryptApp:
         self.log(f"  ❯ {text}")
         try:
             reply, brain = self.router.chat(self.conv.to_messages(), max_tokens=2048)
+            self.conv.assistant(reply)
+            self.log(f"  ✦ {brain}")
+            for ln in reply.splitlines():
