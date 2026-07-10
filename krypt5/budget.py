@@ -34,3 +34,6 @@ class Budget:
 
     def add_text(self, *chunks: str):
         self.tokens += sum(len(c or "") for c in chunks) // 4
+
+    def elapsed(self) -> float:
+        return time.time() - self.started
