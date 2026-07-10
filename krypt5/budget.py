@@ -49,3 +49,6 @@ class Budget:
         if self.tokens >= self.max_tokens:
             return True, f"token budget (~{self.max_tokens}) reached"
         return False, ""
+
+    def summary(self) -> str:
+        return (f"{self.attempts} attempts · {self.elapsed():.0f}s · ~{self.tokens} tok")
