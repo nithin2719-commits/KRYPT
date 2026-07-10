@@ -16,3 +16,6 @@ import time
 from dataclasses import dataclass, field
 
 
+@dataclass
+class Budget:
+    max_seconds: float = 600.0
