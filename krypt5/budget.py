@@ -25,3 +25,6 @@ class Budget:
     attempts: int = 0
     tokens: int = 0
 
+    def start(self):
+        self.started = time.time()
+        return self
