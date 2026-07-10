@@ -31,3 +31,6 @@ class Budget:
 
     def tick_attempt(self):
         self.attempts += 1
+
+    def add_text(self, *chunks: str):
+        self.tokens += sum(len(c or "") for c in chunks) // 4
