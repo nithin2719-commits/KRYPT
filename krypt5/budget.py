@@ -28,3 +28,6 @@ class Budget:
     def start(self):
         self.started = time.time()
         return self
+
+    def tick_attempt(self):
+        self.attempts += 1
