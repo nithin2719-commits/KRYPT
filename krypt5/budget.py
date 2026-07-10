@@ -46,3 +46,6 @@ class Budget:
             return True, f"attempt budget ({self.max_attempts}) reached"
         if self.elapsed() >= self.max_seconds:
             return True, f"time budget ({self.max_seconds:.0f}s) reached"
+        if self.tokens >= self.max_tokens:
+            return True, f"token budget (~{self.max_tokens}) reached"
+        return False, ""
