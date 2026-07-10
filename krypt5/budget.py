@@ -22,3 +22,6 @@ class Budget:
     max_attempts: int = 8
     max_tokens: int = 400_000       # rough estimate ceiling (len/4)
     started: float = field(default_factory=time.time)
+    attempts: int = 0
+    tokens: int = 0
+
