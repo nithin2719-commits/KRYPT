@@ -40,3 +40,6 @@ class Budget:
 
     def remaining_seconds(self) -> float:
         return max(0.0, self.max_seconds - self.elapsed())
+
+    def exhausted(self) -> tuple[bool, str]:
+        if self.attempts >= self.max_attempts:
