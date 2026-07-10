@@ -43,3 +43,6 @@ class Budget:
 
     def exhausted(self) -> tuple[bool, str]:
         if self.attempts >= self.max_attempts:
+            return True, f"attempt budget ({self.max_attempts}) reached"
+        if self.elapsed() >= self.max_seconds:
+            return True, f"time budget ({self.max_seconds:.0f}s) reached"
