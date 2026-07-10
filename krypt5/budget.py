@@ -37,3 +37,6 @@ class Budget:
 
     def elapsed(self) -> float:
         return time.time() - self.started
+
+    def remaining_seconds(self) -> float:
+        return max(0.0, self.max_seconds - self.elapsed())
