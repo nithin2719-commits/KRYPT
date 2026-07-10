@@ -52,3 +52,6 @@ class Budget:
 
     def summary(self) -> str:
         return (f"{self.attempts} attempts · {self.elapsed():.0f}s · ~{self.tokens} tok")
+
+
+def progress_score(new_tools: set, new_findings: set, got_candidate: bool) -> float:
