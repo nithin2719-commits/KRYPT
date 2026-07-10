@@ -19,3 +19,6 @@ from dataclasses import dataclass, field
 @dataclass
 class Budget:
     max_seconds: float = 600.0
+    max_attempts: int = 8
+    max_tokens: int = 400_000       # rough estimate ceiling (len/4)
+    started: float = field(default_factory=time.time)
