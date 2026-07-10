@@ -55,3 +55,5 @@ class Budget:
 
 
 def progress_score(new_tools: set, new_findings: set, got_candidate: bool) -> float:
+    """How much did this attempt advance things? 0 = pure stagnation."""
+    return (1.5 * len(new_tools) + 1.0 * len(new_findings) + (2.0 if got_candidate else 0.0))
