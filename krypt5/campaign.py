@@ -4,3 +4,6 @@ login → enumerate every unsolved challenge → (concurrently) download its fil
 detect the domain, solve, and SUBMIT the flag. The platform's correct/incorrect
 verdict is the ground truth, so KRYPT learns the real flag prefix from the first
 correct solve and retries wrong ones with a stronger brain. Fair-play is enforced
+by policy.py — hints are never unlocked.
+"""
+from __future__ import annotations
