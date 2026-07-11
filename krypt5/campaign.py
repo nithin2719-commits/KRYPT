@@ -19,3 +19,6 @@ from .agent import solve
 from .scoreboard import detect_platform
 
 OnEvent = Optional[Callable[[str, str], None]]
+
+
+@dataclass
