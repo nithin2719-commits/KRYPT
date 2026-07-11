@@ -34,3 +34,6 @@ class Outcome:
 @dataclass
 class CampaignReport:
     outcomes: list[Outcome] = field(default_factory=list)
+
+    @property
+    def solved(self):
