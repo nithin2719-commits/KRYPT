@@ -37,3 +37,6 @@ class CampaignReport:
 
     @property
     def solved(self):
+        return [o for o in self.outcomes if o.status == "correct"]
+
+    @property
