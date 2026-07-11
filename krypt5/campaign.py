@@ -22,3 +22,6 @@ OnEvent = Optional[Callable[[str, str], None]]
 
 
 @dataclass
+class Outcome:
+    name: str
+    category: str
