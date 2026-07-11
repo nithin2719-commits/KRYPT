@@ -40,3 +40,6 @@ class CampaignReport:
         return [o for o in self.outcomes if o.status == "correct"]
 
     @property
+    def points(self):
+        return sum(o.value for o in self.solved)
+
