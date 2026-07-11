@@ -28,3 +28,6 @@ class Outcome:
     value: int
     status: str          # correct | incorrect | unsolved | already_solved | error…
     flag: Optional[str] = None
+    method: str = ""
+
+
