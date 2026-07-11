@@ -7,3 +7,6 @@ correct solve and retries wrong ones with a stronger brain. Fair-play is enforce
 by policy.py — hints are never unlocked.
 """
 from __future__ import annotations
+
+import os
+import tempfile
