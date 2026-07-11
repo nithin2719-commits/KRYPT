@@ -31,3 +31,6 @@ class Outcome:
     method: str = ""
 
 
+@dataclass
+class CampaignReport:
+    outcomes: list[Outcome] = field(default_factory=list)
