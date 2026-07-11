@@ -1,3 +1,6 @@
 """Campaign engine — solve a whole CTF board end to end.
 
 login → enumerate every unsolved challenge → (concurrently) download its files,
+detect the domain, solve, and SUBMIT the flag. The platform's correct/incorrect
+verdict is the ground truth, so KRYPT learns the real flag prefix from the first
+correct solve and retries wrong ones with a stronger brain. Fair-play is enforced
