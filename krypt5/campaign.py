@@ -43,3 +43,6 @@ class CampaignReport:
     def points(self):
         return sum(o.value for o in self.solved)
 
+    def summary(self) -> str:
+        total = len(self.outcomes)
+        lines = [f"solved {len(self.solved)}/{total} · {self.points} pts"]
