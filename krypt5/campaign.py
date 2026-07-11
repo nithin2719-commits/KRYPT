@@ -25,3 +25,6 @@ OnEvent = Optional[Callable[[str, str], None]]
 class Outcome:
     name: str
     category: str
+    value: int
+    status: str          # correct | incorrect | unsolved | already_solved | error…
+    flag: Optional[str] = None
