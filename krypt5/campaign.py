@@ -79,3 +79,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
         try:
             detail = adapter.detail(ch.id)
         except Exception as e:
+            with lock:
+                report.outcomes.append(Outcome(ch.name, ch.category, ch.value, f"error:{e}"))
+            return
