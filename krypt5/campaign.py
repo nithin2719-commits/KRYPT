@@ -55,3 +55,6 @@ class CampaignReport:
 
 def run_campaign(url: str, router, token: str = None, cookie: str = None,
                  max_ch: int = 0, concurrency: int = 2, hub=None,
+                 on_event: OnEvent = None) -> CampaignReport:
+    def emit(k, d=""):
+        if on_event:
