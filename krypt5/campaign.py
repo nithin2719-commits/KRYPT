@@ -67,3 +67,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
     who = adapter.whoami()
     chs = adapter.challenges()
     unsolved = [c for c in chs if not c.solved]
+    if max_ch:
+        unsolved = unsolved[:max_ch]
+    emit("start", f"{adapter.name} as {who} · {len(unsolved)} unsolved / {len(chs)} total")
