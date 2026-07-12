@@ -70,3 +70,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
     if max_ch:
         unsolved = unsolved[:max_ch]
     emit("start", f"{adapter.name} as {who} · {len(unsolved)} unsolved / {len(chs)} total")
+
+    report = CampaignReport()
+    lock = threading.Lock()
