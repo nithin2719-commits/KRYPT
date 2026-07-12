@@ -52,3 +52,6 @@ class CampaignReport:
                          + (f"  {o.flag}" if o.flag else ""))
         return "\n".join(lines)
 
+
+def run_campaign(url: str, router, token: str = None, cookie: str = None,
+                 max_ch: int = 0, concurrency: int = 2, hub=None,
