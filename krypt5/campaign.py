@@ -82,3 +82,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
             with lock:
                 report.outcomes.append(Outcome(ch.name, ch.category, ch.value, f"error:{e}"))
             return
+        workdir = tempfile.mkdtemp(prefix=f"krypt_c{ch.id}_")
+        for furl in detail.files:
+            fname = furl.split("?")[0].rstrip("/").split("/")[-1] or "file"
