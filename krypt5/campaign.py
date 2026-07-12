@@ -49,3 +49,6 @@ class CampaignReport:
         for o in sorted(self.outcomes, key=lambda x: (x.status != "correct", -x.value)):
             mark = {"correct": "✓", "incorrect": "✗", "unsolved": "·"}.get(o.status, "?")
             lines.append(f"  {mark} [{o.category:10.10}] {o.name:34.34} {o.status}"
+                         + (f"  {o.flag}" if o.flag else ""))
+        return "\n".join(lines)
+
