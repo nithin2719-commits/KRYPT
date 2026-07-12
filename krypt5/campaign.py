@@ -58,3 +58,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
                  on_event: OnEvent = None) -> CampaignReport:
     def emit(k, d=""):
         if on_event:
+            on_event(k, d)
+
+    adapter = detect_platform(url, token, cookie)
