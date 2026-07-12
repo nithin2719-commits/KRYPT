@@ -61,3 +61,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
             on_event(k, d)
 
     adapter = detect_platform(url, token, cookie)
+    if adapter is None:
+        raise RuntimeError(f"no supported CTF platform detected at {url} "
+                           "(CTFd expected; check the URL / token)")
