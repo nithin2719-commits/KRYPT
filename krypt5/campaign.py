@@ -76,3 +76,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
     learned = {"prefix": ""}
 
     def work(ch):
+        try:
+            detail = adapter.detail(ch.id)
+        except Exception as e:
