@@ -73,3 +73,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
 
     report = CampaignReport()
     lock = threading.Lock()
+    learned = {"prefix": ""}
+
+    def work(ch):
