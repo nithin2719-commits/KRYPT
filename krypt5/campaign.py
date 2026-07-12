@@ -46,3 +46,6 @@ class CampaignReport:
     def summary(self) -> str:
         total = len(self.outcomes)
         lines = [f"solved {len(self.solved)}/{total} · {self.points} pts"]
+        for o in sorted(self.outcomes, key=lambda x: (x.status != "correct", -x.value)):
+            mark = {"correct": "✓", "incorrect": "✗", "unsolved": "·"}.get(o.status, "?")
+            lines.append(f"  {mark} [{o.category:10.10}] {o.name:34.34} {o.status}"
