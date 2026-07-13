@@ -103,3 +103,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
                     flag = res.flag
                     status = adapter.submit(ch.id, res.flag)
         if status == "correct":
+            with lock:
+                if not learned["prefix"] and flag and "{" in flag:
+                    learned["prefix"] = flag.split("{")[0]
