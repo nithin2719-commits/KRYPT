@@ -100,3 +100,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
                 res = solve(text, workdir, router, expect_prefix=learned["prefix"],
                             hub=hub, max_steps=22, prefer="agy-hydrogen")
                 if res.flag and res.flag != flag:
+                    flag = res.flag
+                    status = adapter.submit(ch.id, res.flag)
+        if status == "correct":
