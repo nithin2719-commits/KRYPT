@@ -112,3 +112,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
         emit("done", f"{ch.name}: {status}" + (f" {flag}" if status == 'correct' else ""))
 
     with ThreadPoolExecutor(max_workers=max(1, concurrency)) as ex:
+        list(ex.map(work, unsolved))
+    emit("finished", report.summary())
+    return report
