@@ -91,3 +91,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
         emit("solving", f"[{ch.category}] {ch.name}")
 
         res = solve(text, workdir, router, expect_prefix=learned["prefix"],
+                    hub=hub, max_steps=14)
+        status, flag = "unsolved", res.flag
+        if res.flag:
