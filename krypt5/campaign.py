@@ -106,3 +106,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
             with lock:
                 if not learned["prefix"] and flag and "{" in flag:
                     learned["prefix"] = flag.split("{")[0]
+        with lock:
+            report.outcomes.append(
+                Outcome(ch.name, ch.category, ch.value, status, flag, res.method))
