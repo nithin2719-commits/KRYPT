@@ -88,3 +88,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
             adapter.download(furl, os.path.join(workdir, fname))
         text = (f"{detail.name}  [{detail.category}] (worth {detail.value})\n"
                 f"{detail.description}\n{detail.connection_info}".strip())
+        emit("solving", f"[{ch.category}] {ch.name}")
+
+        res = solve(text, workdir, router, expect_prefix=learned["prefix"],
