@@ -1,3 +1,6 @@
 """Detect a challenge's domain and give the solver domain-specific muscle.
 
 Knowing the category lets KRYPT (1) inject concrete, expert guidance for that
+domain into the brain prompt, (2) point it at the right MCP tools, and (3) route
+hard reasoning (pwn/rev) to a strong brain like agy's Gemini Hydrogen. This is
+what turns a generic loop into something that actually solves every domain.
