@@ -109,3 +109,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
         with lock:
             report.outcomes.append(
                 Outcome(ch.name, ch.category, ch.value, status, flag, res.method))
+        emit("done", f"{ch.name}: {status}" + (f" {flag}" if status == 'correct' else ""))
+
+    with ThreadPoolExecutor(max_workers=max(1, concurrency)) as ex:
