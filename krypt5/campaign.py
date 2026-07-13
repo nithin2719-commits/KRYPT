@@ -97,3 +97,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
             status = adapter.submit(ch.id, res.flag)
             if status == "incorrect":
                 # retry harder: force the strong brain, more steps
+                res = solve(text, workdir, router, expect_prefix=learned["prefix"],
+                            hub=hub, max_steps=22, prefer="agy-hydrogen")
+                if res.flag and res.flag != flag:
