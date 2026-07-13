@@ -94,3 +94,6 @@ def run_campaign(url: str, router, token: str = None, cookie: str = None,
                     hub=hub, max_steps=14)
         status, flag = "unsolved", res.flag
         if res.flag:
+            status = adapter.submit(ch.id, res.flag)
+            if status == "incorrect":
+                # retry harder: force the strong brain, more steps
