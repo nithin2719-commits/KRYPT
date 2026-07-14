@@ -16,3 +16,6 @@ _KW = {
               r"vigen|atbash|rot13|affine|polybius|morse|base32|base58|base64|hash|"
               r"ecc|elliptic|discrete log|modulus|public key|private key|crib|"
               r"intercept|transmission|encoded|plaintext)\b",
+    "pwn": r"\b(pwn|overflow|buffer|shellcode|rop|ret2|libc|heap|format string|"
+           r"gets|strcpy|canary|nc \S+ \d+|binary exploit)\b",
+    "rev": r"\b(reverse|reversing|decompile|disassemble|crackme|license|keygen|"
