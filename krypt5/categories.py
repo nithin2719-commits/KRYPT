@@ -22,3 +22,6 @@ _KW = {
            r"obfuscat|unpack|what is the password|serial)\b",
     "web": r"\b(http|https?://|sql|sqli|xss|ssrf|ssti|lfi|rfi|jwt|cookie|php|"
            r"flask|node|api|csrf|idor|upload|admin panel)\b",
+    "forensics": r"\b(pcap|wireshark|memory dump|volatility|disk image|carve|"
+                 r"recover|packet|network capture|\.raw|\.vmem|\.pcapng?)\b",
+    "stego": r"\b(steg|stegano|hidden|lsb|least significant|embedded|zsteg|"
