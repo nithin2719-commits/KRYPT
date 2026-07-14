@@ -25,3 +25,6 @@ _KW = {
     "forensics": r"\b(pcap|wireshark|memory dump|volatility|disk image|carve|"
                  r"recover|packet|network capture|\.raw|\.vmem|\.pcapng?)\b",
     "stego": r"\b(steg|stegano|hidden|lsb|least significant|embedded|zsteg|"
+             r"steghide|spectrogram|exif)\b",
+    "osint": r"\b(osint|find the person|geolocat|who is|social media|username|"
+             r"reconnaissance|public records)\b",
