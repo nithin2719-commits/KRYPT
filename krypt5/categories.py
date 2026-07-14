@@ -19,3 +19,6 @@ _KW = {
     "pwn": r"\b(pwn|overflow|buffer|shellcode|rop|ret2|libc|heap|format string|"
            r"gets|strcpy|canary|nc \S+ \d+|binary exploit)\b",
     "rev": r"\b(reverse|reversing|decompile|disassemble|crackme|license|keygen|"
+           r"obfuscat|unpack|what is the password|serial)\b",
+    "web": r"\b(http|https?://|sql|sqli|xss|ssrf|ssti|lfi|rfi|jwt|cookie|php|"
+           r"flask|node|api|csrf|idor|upload|admin panel)\b",
