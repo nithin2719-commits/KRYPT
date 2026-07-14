@@ -7,3 +7,6 @@ what turns a generic loop into something that actually solves every domain.
 """
 from __future__ import annotations
 
+import re
+from pathlib import Path
+
