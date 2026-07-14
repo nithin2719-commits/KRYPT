@@ -13,3 +13,6 @@ from pathlib import Path
 # category -> (description keywords, file extensions, magic sniffers)
 _KW = {
     "crypto": r"\b(rsa|aes|cipher|ciphertext|encrypt|decrypt|decode|encod|xor|caesar|"
+              r"vigen|atbash|rot13|affine|polybius|morse|base32|base58|base64|hash|"
+              r"ecc|elliptic|discrete log|modulus|public key|private key|crib|"
+              r"intercept|transmission|encoded|plaintext)\b",
