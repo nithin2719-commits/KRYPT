@@ -10,3 +10,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+# category -> (description keywords, file extensions, magic sniffers)
+_KW = {
+    "crypto": r"\b(rsa|aes|cipher|ciphertext|encrypt|decrypt|decode|encod|xor|caesar|"
