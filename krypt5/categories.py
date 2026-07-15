@@ -31,3 +31,6 @@ _KW = {
 }
 _EXT = {
     "forensics": {".pcap", ".pcapng", ".raw", ".vmem", ".mem", ".dmp", ".e01", ".dd"},
+    "stego": {".png", ".jpg", ".jpeg", ".bmp", ".gif", ".wav", ".mp3", ".flac"},
+    "web": {".php", ".html", ".js", ".jsp", ".asp"},
+    "rev": {".exe", ".dll", ".apk", ".jar", ".class", ".pyc", ".so"},
