@@ -49,3 +49,6 @@ GUIDANCE = {
            "one_gadget_search, pwntools_exploit, gdb_analyze.",
     "rev": "REV: get the disassembly/decompilation — MCP ghidra_analysis or "
            "radare2_analyze, or `objdump -d`, `strings`, `ltrace`. Find the "
+           "comparison/check function; the flag is often built byte-by-byte, "
+           "xor'd, or compared to a constant. Reconstruct it in python.",
+    "web": "WEB: fetch the page and read source/headers/cookies/robots.txt; test "
