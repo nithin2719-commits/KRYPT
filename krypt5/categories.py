@@ -28,3 +28,6 @@ _KW = {
              r"steghide|spectrogram|exif)\b",
     "osint": r"\b(osint|find the person|geolocat|who is|social media|username|"
              r"reconnaissance|public records)\b",
+}
+_EXT = {
+    "forensics": {".pcap", ".pcapng", ".raw", ".vmem", ".mem", ".dmp", ".e01", ".dd"},
