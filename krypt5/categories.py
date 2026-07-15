@@ -37,3 +37,6 @@ _EXT = {
 }
 
 GUIDANCE = {
+    "crypto": "CRYPTO: the decode-ladder already tried nested base64/hex/gzip/"
+              "rot13/xor/caesar/atbash/base58/railfence. If it's RSA, read n,e,c "
+              "and try: small e (cube root), shared factors (gcd of moduli), "
