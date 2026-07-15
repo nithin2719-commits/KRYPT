@@ -46,3 +46,6 @@ GUIDANCE = {
            "pattern; look for a win()/system()/`/bin/sh`; build the exploit with "
            "pwntools (cyclic, p64, ELF, process/remote); leak libc and ret2libc if "
            "needed. Use the MCP tools checksec_analyze, ropgadget_search, "
+           "one_gadget_search, pwntools_exploit, gdb_analyze.",
+    "rev": "REV: get the disassembly/decompilation — MCP ghidra_analysis or "
+           "radare2_analyze, or `objdump -d`, `strings`, `ltrace`. Find the "
