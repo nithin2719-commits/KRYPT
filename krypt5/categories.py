@@ -52,3 +52,6 @@ GUIDANCE = {
            "comparison/check function; the flag is often built byte-by-byte, "
            "xor'd, or compared to a constant. Reconstruct it in python.",
     "web": "WEB: fetch the page and read source/headers/cookies/robots.txt; test "
+           "SQLi, LFI/RFI, SSTI, IDOR, auth bypass, JWT weaknesses. Use MCP "
+           "nuclei_scan, sqlmap_scan, ffuf_scan, gobuster_scan, dalfox_xss_scan.",
+    "forensics": "FORENSICS: `binwalk` and `foremost` to carve embedded files; "
