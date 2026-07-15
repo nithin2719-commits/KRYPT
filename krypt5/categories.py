@@ -34,3 +34,6 @@ _EXT = {
     "stego": {".png", ".jpg", ".jpeg", ".bmp", ".gif", ".wav", ".mp3", ".flac"},
     "web": {".php", ".html", ".js", ".jsp", ".asp"},
     "rev": {".exe", ".dll", ".apk", ".jar", ".class", ".pyc", ".so"},
+}
+
+GUIDANCE = {
