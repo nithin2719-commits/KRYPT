@@ -43,3 +43,6 @@ GUIDANCE = {
               "Fermat (close primes), Wiener (large e), factordb; use python with "
               "pycryptodome/sympy. For classical, do frequency analysis.",
     "pwn": "PWN: `checksec` the binary; find the overflow offset with a cyclic "
+           "pattern; look for a win()/system()/`/bin/sh`; build the exploit with "
+           "pwntools (cyclic, p64, ELF, process/remote); leak libc and ret2libc if "
+           "needed. Use the MCP tools checksec_analyze, ropgadget_search, "
