@@ -61,3 +61,6 @@ GUIDANCE = {
     "stego": "STEGO: try `steghide extract` (empty passphrase + rockyou), `zsteg` "
              "for PNG/BMP LSB, `exiftool`, `binwalk`, `strings`; for audio check a "
              "spectrogram; inspect LSB planes in python/PIL. Use MCP "
+             "steghide_analysis, binwalk_analyze, exiftool_extract.",
+    "osint": "OSINT: pull every clue from the prompt/metadata; search usernames, "
+             "reverse-image/geolocation cues; corroborate across sources.",
