@@ -91,3 +91,6 @@ def _sniff(workdir: str) -> dict[str, int]:
             scores["rev"] = scores.get("rev", 0) + 1
         elif head[:2] == b"MZ":
             scores["rev"] = scores.get("rev", 0) + 2
+        else:
+            try:                                  # an encoded blob in a text file = crypto
+                from .recipes import _candidate_tokens
