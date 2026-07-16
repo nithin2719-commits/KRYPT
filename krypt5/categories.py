@@ -67,3 +67,6 @@ GUIDANCE = {
     "misc": "MISC: inspect the files, identify the encoding/format, and work step "
             "by step. Try the decode-ladder output and `file`/`strings` first.",
 }
+
+# hard-reasoning domains get a strong brain when the user hasn't pinned one
+# (crypto is left on auto — the decode-ladder usually solves it before the loop)
