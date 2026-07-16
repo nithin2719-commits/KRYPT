@@ -76,3 +76,6 @@ _PREFERRED_BRAIN = {"pwn": "agy-hydrogen", "rev": "agy-hydrogen"}
 def _sniff(workdir: str) -> dict[str, int]:
     scores: dict[str, int] = {}
     for f in Path(workdir).rglob("*"):
+        if not f.is_file():
+            continue
+        ext = f.suffix.lower()
