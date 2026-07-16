@@ -64,3 +64,6 @@ GUIDANCE = {
              "steghide_analysis, binwalk_analyze, exiftool_extract.",
     "osint": "OSINT: pull every clue from the prompt/metadata; search usernames, "
              "reverse-image/geolocation cues; corroborate across sources.",
+    "misc": "MISC: inspect the files, identify the encoding/format, and work step "
+            "by step. Try the decode-ladder output and `file`/`strings` first.",
+}
