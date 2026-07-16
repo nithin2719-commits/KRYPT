@@ -55,3 +55,6 @@ GUIDANCE = {
            "SQLi, LFI/RFI, SSTI, IDOR, auth bypass, JWT weaknesses. Use MCP "
            "nuclei_scan, sqlmap_scan, ffuf_scan, gobuster_scan, dalfox_xss_scan.",
     "forensics": "FORENSICS: `binwalk` and `foremost` to carve embedded files; "
+                 "`exiftool` for metadata; for memory dumps use MCP "
+                 "volatility3_analyze; for .pcap use `tshark`/`strings` and follow "
+                 "TCP streams; always `strings` the file.",
