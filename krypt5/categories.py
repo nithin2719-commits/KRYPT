@@ -82,3 +82,6 @@ def _sniff(workdir: str) -> dict[str, int]:
         for cat, exts in _EXT.items():
             if ext in exts:
                 scores[cat] = scores.get(cat, 0) + 2
+        try:
+            head = f.read_bytes()[:4]
+        except Exception:
