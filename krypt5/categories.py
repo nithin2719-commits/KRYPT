@@ -79,3 +79,6 @@ def _sniff(workdir: str) -> dict[str, int]:
         if not f.is_file():
             continue
         ext = f.suffix.lower()
+        for cat, exts in _EXT.items():
+            if ext in exts:
+                scores[cat] = scores.get(cat, 0) + 2
