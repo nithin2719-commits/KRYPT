@@ -70,3 +70,6 @@ GUIDANCE = {
 
 # hard-reasoning domains get a strong brain when the user hasn't pinned one
 # (crypto is left on auto — the decode-ladder usually solves it before the loop)
+_PREFERRED_BRAIN = {"pwn": "agy-hydrogen", "rev": "agy-hydrogen"}
+
+
