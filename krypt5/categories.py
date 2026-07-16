@@ -85,3 +85,6 @@ def _sniff(workdir: str) -> dict[str, int]:
         try:
             head = f.read_bytes()[:4]
         except Exception:
+            continue
+        if head[:4] == b"\x7fELF":
+            scores["pwn"] = scores.get("pwn", 0) + 2
