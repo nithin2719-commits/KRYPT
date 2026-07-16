@@ -73,3 +73,6 @@ GUIDANCE = {
 _PREFERRED_BRAIN = {"pwn": "agy-hydrogen", "rev": "agy-hydrogen"}
 
 
+def _sniff(workdir: str) -> dict[str, int]:
+    scores: dict[str, int] = {}
+    for f in Path(workdir).rglob("*"):
