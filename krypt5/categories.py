@@ -58,3 +58,6 @@ GUIDANCE = {
                  "`exiftool` for metadata; for memory dumps use MCP "
                  "volatility3_analyze; for .pcap use `tshark`/`strings` and follow "
                  "TCP streams; always `strings` the file.",
+    "stego": "STEGO: try `steghide extract` (empty passphrase + rockyou), `zsteg` "
+             "for PNG/BMP LSB, `exiftool`, `binwalk`, `strings`; for audio check a "
+             "spectrogram; inspect LSB planes in python/PIL. Use MCP "
