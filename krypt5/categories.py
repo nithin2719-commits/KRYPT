@@ -88,3 +88,6 @@ def _sniff(workdir: str) -> dict[str, int]:
             continue
         if head[:4] == b"\x7fELF":
             scores["pwn"] = scores.get("pwn", 0) + 2
+            scores["rev"] = scores.get("rev", 0) + 1
+        elif head[:2] == b"MZ":
+            scores["rev"] = scores.get("rev", 0) + 2
