@@ -118,3 +118,4 @@ def guidance(cat: str) -> str:
 
 
 def preferred_brain(cat: str) -> str | None:
+    return _PREFERRED_BRAIN.get(cat)
