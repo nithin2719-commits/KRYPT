@@ -106,3 +106,6 @@ def detect(challenge: str, workdir: str) -> str:
     text = (challenge or "").lower()
     for cat, rx in _KW.items():
         n = len(re.findall(rx, text))
+        if n:
+            scores[cat] = scores.get(cat, 0) + n
+    if not scores:
