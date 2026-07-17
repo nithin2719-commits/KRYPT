@@ -115,3 +115,6 @@ def detect(challenge: str, workdir: str) -> str:
 
 def guidance(cat: str) -> str:
     return GUIDANCE.get(cat, GUIDANCE["misc"])
+
+
+def preferred_brain(cat: str) -> str | None:
