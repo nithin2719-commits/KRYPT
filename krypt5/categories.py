@@ -109,3 +109,6 @@ def detect(challenge: str, workdir: str) -> str:
         if n:
             scores[cat] = scores.get(cat, 0) + n
     if not scores:
+        return "misc"
+    return max(scores, key=scores.get)
+
