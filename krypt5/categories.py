@@ -100,3 +100,6 @@ def _sniff(workdir: str) -> dict[str, int]:
                 pass
     return scores
 
+
+def detect(challenge: str, workdir: str) -> str:
+    scores = _sniff(workdir)
