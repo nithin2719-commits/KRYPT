@@ -94,3 +94,6 @@ def _sniff(workdir: str) -> dict[str, int]:
         else:
             try:                                  # an encoded blob in a text file = crypto
                 from .recipes import _candidate_tokens
+                if f.stat().st_size < 1_000_000 and _candidate_tokens(f.read_bytes()):
+                    scores["crypto"] = scores.get("crypto", 0) + 2
+            except Exception:
