@@ -103,3 +103,6 @@ def _sniff(workdir: str) -> dict[str, int]:
 
 def detect(challenge: str, workdir: str) -> str:
     scores = _sniff(workdir)
+    text = (challenge or "").lower()
+    for cat, rx in _KW.items():
+        n = len(re.findall(rx, text))
