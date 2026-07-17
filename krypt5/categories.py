@@ -112,3 +112,6 @@ def detect(challenge: str, workdir: str) -> str:
         return "misc"
     return max(scores, key=scores.get)
 
+
+def guidance(cat: str) -> str:
+    return GUIDANCE.get(cat, GUIDANCE["misc"])
