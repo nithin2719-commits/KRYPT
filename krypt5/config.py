@@ -10,3 +10,6 @@ no binary) are simply skipped. Local Ollama always works, so KRYPT is never
 fully offline — exactly the "when Claude's 5-hour session dies, keep going"
 guarantee.
 """
+from __future__ import annotations
+
+import json
