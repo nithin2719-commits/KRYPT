@@ -4,3 +4,6 @@ Every cloud brain here speaks the OpenAI /chat/completions format, so one code
 path drives all of them and failover between them is lossless. Keys are read
 from the environment and from ~/.config/krypt/keys.env (simple KEY=VALUE lines).
 Priority / model overrides live in ~/.config/krypt/providers.json (optional).
+
+Nothing here needs a key to *exist*: providers with no key (or, for the CLI,
+no binary) are simply skipped. Local Ollama always works, so KRYPT is never
