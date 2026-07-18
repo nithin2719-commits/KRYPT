@@ -25,3 +25,6 @@ PROVIDERS_JSON = CONFIG_DIR / "providers.json"
 
 
 def _load_keys_env() -> dict[str, str]:
+    """Read ~/.config/krypt/keys.env into a dict (does not touch os.environ)."""
+    out: dict[str, str] = {}
+    try:
