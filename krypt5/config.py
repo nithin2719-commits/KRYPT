@@ -22,3 +22,6 @@ from typing import Optional
 CONFIG_DIR = Path(os.path.expanduser("~/.config/krypt"))
 KEYS_ENV = CONFIG_DIR / "keys.env"
 PROVIDERS_JSON = CONFIG_DIR / "providers.json"
+
+
+def _load_keys_env() -> dict[str, str]:
