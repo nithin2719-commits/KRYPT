@@ -7,3 +7,6 @@ Priority / model overrides live in ~/.config/krypt/providers.json (optional).
 
 Nothing here needs a key to *exist*: providers with no key (or, for the CLI,
 no binary) are simply skipped. Local Ollama always works, so KRYPT is never
+fully offline — exactly the "when Claude's 5-hour session dies, keep going"
+guarantee.
+"""
