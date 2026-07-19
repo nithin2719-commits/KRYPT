@@ -61,3 +61,6 @@ def getkey(*names: str) -> Optional[str]:
 class Provider:
     name: str                 # short id, e.g. "nvidia"
     label: str                # human label for the TUI
+    kind: str                 # "openai" | "anthropic" | "claude_cli" | "ollama"
+    model: str                # default model id
+    base_url: str = ""        # OpenAI-compatible base (…/v1)
