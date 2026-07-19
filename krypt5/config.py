@@ -67,3 +67,6 @@ class Provider:
     key: Optional[str] = None # resolved api key (None if not needed/absent)
     key_env: tuple[str, ...] = ()  # env/keys.env names that supply the key
     vision: bool = False      # can accept image content blocks
+    enabled: bool = True
+    note: str = ""            # setup hint shown when unavailable
+    extra_headers: dict = field(default_factory=dict)
