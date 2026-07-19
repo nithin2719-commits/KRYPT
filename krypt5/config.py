@@ -58,3 +58,6 @@ def getkey(*names: str) -> Optional[str]:
 
 
 @dataclass
+class Provider:
+    name: str                 # short id, e.g. "nvidia"
+    label: str                # human label for the TUI
