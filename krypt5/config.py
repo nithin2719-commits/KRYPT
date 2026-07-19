@@ -34,3 +34,6 @@ def _load_keys_env() -> dict[str, str]:
                 continue
             k, _, v = line.partition("=")
             out[k.strip()] = v.strip().strip('"').strip("'")
+    except FileNotFoundError:
+        pass
+    except Exception:
