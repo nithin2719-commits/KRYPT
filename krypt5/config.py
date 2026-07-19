@@ -52,3 +52,6 @@ def getkey(*names: str) -> Optional[str]:
             return v.strip()
     for n in names:
         v = _FILE_KEYS.get(n)
+        if v:
+            return v
+    return None
