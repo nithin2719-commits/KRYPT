@@ -31,3 +31,6 @@ def _load_keys_env() -> dict[str, str]:
         for line in KEYS_ENV.read_text().splitlines():
             line = line.strip()
             if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, _, v = line.partition("=")
+            out[k.strip()] = v.strip().strip('"').strip("'")
