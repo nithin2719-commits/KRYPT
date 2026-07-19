@@ -64,3 +64,6 @@ class Provider:
     kind: str                 # "openai" | "anthropic" | "claude_cli" | "ollama"
     model: str                # default model id
     base_url: str = ""        # OpenAI-compatible base (…/v1)
+    key: Optional[str] = None # resolved api key (None if not needed/absent)
+    key_env: tuple[str, ...] = ()  # env/keys.env names that supply the key
+    vision: bool = False      # can accept image content blocks
