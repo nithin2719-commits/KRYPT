@@ -28,3 +28,6 @@ def _load_keys_env() -> dict[str, str]:
     """Read ~/.config/krypt/keys.env into a dict (does not touch os.environ)."""
     out: dict[str, str] = {}
     try:
+        for line in KEYS_ENV.read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
