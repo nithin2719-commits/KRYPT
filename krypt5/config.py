@@ -43,3 +43,6 @@ def _load_keys_env() -> dict[str, str]:
 
 _FILE_KEYS = _load_keys_env()
 
+
+def getkey(*names: str) -> Optional[str]:
+    """First non-empty value for any of these names, env first then keys.env."""
