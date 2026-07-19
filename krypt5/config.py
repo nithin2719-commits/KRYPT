@@ -40,3 +40,6 @@ def _load_keys_env() -> dict[str, str]:
         pass
     return out
 
+
+_FILE_KEYS = _load_keys_env()
+
