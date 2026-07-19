@@ -49,3 +49,6 @@ def getkey(*names: str) -> Optional[str]:
     for n in names:
         v = os.environ.get(n)
         if v:
+            return v.strip()
+    for n in names:
+        v = _FILE_KEYS.get(n)
