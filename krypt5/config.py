@@ -55,3 +55,6 @@ def getkey(*names: str) -> Optional[str]:
         if v:
             return v
     return None
+
+
+@dataclass
