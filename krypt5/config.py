@@ -37,3 +37,6 @@ def _load_keys_env() -> dict[str, str]:
     except FileNotFoundError:
         pass
     except Exception:
+        pass
+    return out
+
