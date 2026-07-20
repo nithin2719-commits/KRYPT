@@ -100,3 +100,6 @@ class Provider:
 
 def _default_providers() -> list[Provider]:
     """The stock brain stack, in default failover priority order.
+
+    Claude first (strongest), then the free cloud brains that keep KRYPT alive
+    when Claude's session is spent, then always-on local models.
