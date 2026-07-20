@@ -106,3 +106,6 @@ def _default_providers() -> list[Provider]:
     """
     P: list[Provider] = []
 
+    # 1. Claude via the installed CLI — uses the user's Claude login, no api key.
+    P.append(Provider(
+        "claude-cli", "Claude (CLI session)", "claude_cli",
