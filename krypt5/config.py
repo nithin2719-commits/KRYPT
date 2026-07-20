@@ -103,3 +103,6 @@ def _default_providers() -> list[Provider]:
 
     Claude first (strongest), then the free cloud brains that keep KRYPT alive
     when Claude's session is spent, then always-on local models.
+    """
+    P: list[Provider] = []
+
