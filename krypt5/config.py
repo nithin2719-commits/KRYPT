@@ -70,3 +70,6 @@ class Provider:
     enabled: bool = True
     note: str = ""            # setup hint shown when unavailable
     extra_headers: dict = field(default_factory=dict)
+    agentic: bool = False     # True = a CLI agent that runs its own tools; it
+                              # can't serve as a completion brain inside KRYPT's
+                              # tool loop (it tries to act and gets auto-denied).
