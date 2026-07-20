@@ -73,3 +73,6 @@ class Provider:
     agentic: bool = False     # True = a CLI agent that runs its own tools; it
                               # can't serve as a completion brain inside KRYPT's
                               # tool loop (it tries to act and gets auto-denied).
+    planner_ok: bool = False  # agentic brain that, told "don't execute", reliably
+                              # emits one command as text — usable as a loop planner.
+    keyless: bool = False     # OpenAI-compatible endpoint that needs no api key.
