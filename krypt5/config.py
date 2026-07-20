@@ -76,3 +76,6 @@ class Provider:
     planner_ok: bool = False  # agentic brain that, told "don't execute", reliably
                               # emits one command as text — usable as a loop planner.
     keyless: bool = False     # OpenAI-compatible endpoint that needs no api key.
+    uncensored: bool = False  # local security/pentest model with no content filter —
+                              # the preferred backstop once a cloud brain has refused.
+
