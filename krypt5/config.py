@@ -82,3 +82,6 @@ class Provider:
     def __post_init__(self):
         if self.kind in ("claude_cli", "agy_cli", "opencode_cli"):
             self.agentic = True
+        if self.kind in ("agy_cli", "opencode_cli"):
+            self.planner_ok = True   # verified: both respect "do not execute"
+
