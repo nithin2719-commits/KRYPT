@@ -85,3 +85,6 @@ class Provider:
         if self.kind in ("agy_cli", "opencode_cli"):
             self.planner_ok = True   # verified: both respect "do not execute"
 
+    def available(self) -> bool:
+        if not self.enabled:
+            return False
