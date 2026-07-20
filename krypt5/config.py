@@ -94,3 +94,6 @@ class Provider:
         if self.kind == "ollama":
             return True  # reachability is checked lazily at call time
         if self.kind in ("openai", "anthropic"):
+            return bool(self.base_url or self.kind == "anthropic") and (bool(self.key) or self.keyless)
+        return False
+
