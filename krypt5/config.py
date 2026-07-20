@@ -97,3 +97,6 @@ class Provider:
             return bool(self.base_url or self.kind == "anthropic") and (bool(self.key) or self.keyless)
         return False
 
+
+def _default_providers() -> list[Provider]:
+    """The stock brain stack, in default failover priority order.
