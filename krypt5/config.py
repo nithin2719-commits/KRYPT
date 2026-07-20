@@ -79,3 +79,6 @@ class Provider:
     uncensored: bool = False  # local security/pentest model with no content filter —
                               # the preferred backstop once a cloud brain has refused.
 
+    def __post_init__(self):
+        if self.kind in ("claude_cli", "agy_cli", "opencode_cli"):
+            self.agentic = True
