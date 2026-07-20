@@ -91,3 +91,6 @@ class Provider:
         if self.kind in ("claude_cli", "agy_cli", "opencode_cli"):
             bin0 = (self.base_url or self.kind.split("_")[0]).split()[0]
             return shutil.which(bin0) is not None or Path(bin0).exists()
+        if self.kind == "ollama":
+            return True  # reachability is checked lazily at call time
+        if self.kind in ("openai", "anthropic"):
