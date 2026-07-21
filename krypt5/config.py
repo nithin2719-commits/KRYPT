@@ -121,3 +121,6 @@ def _default_providers() -> list[Provider]:
         model="Gemini 4 Hydrogen (High)", base_url="agy", vision=False,
         note="needs the `agy` CLI signed in",
     ))
+
+    # opencode free models — DeepSeek-v4.1 / Nemotron via opencode's gateway,
+    # NO api key, NO rental. Strong free brains that work out of the box.
