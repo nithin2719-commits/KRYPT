@@ -142,3 +142,6 @@ def _default_providers() -> list[Provider]:
     ))
     # Pollinations — fully keyless OpenAI-compatible endpoint (GPT-6 Luna). No key.
     P.append(Provider(
+        "pollinations", "Pollinations (free, keyless)", "openai",
+        model="openai", base_url="https://text.pollinations.ai/openai",
+        keyless=True, vision=False, note="keyless public endpoint",
