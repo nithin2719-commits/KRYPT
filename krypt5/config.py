@@ -124,3 +124,6 @@ def _default_providers() -> list[Provider]:
 
     # opencode free models — DeepSeek-v4.1 / Nemotron via opencode's gateway,
     # NO api key, NO rental. Strong free brains that work out of the box.
+    _oc = shutil.which("opencode") or os.path.expanduser("~/.opencode/bin/opencode")
+    P.append(Provider(
+        "opencode-deepseek", "DeepSeek v4.1 (opencode free)", "opencode_cli",
