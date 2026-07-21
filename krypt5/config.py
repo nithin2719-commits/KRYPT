@@ -139,3 +139,6 @@ def _default_providers() -> list[Provider]:
         "opencode-vision", "Nemotron Vision (opencode free)", "opencode_cli",
         model="opencode/nemotron-3.5-super-vl-free", base_url=_oc, vision=True,
         note="opencode CLI — free, no key, sees images",
+    ))
+    # Pollinations — fully keyless OpenAI-compatible endpoint (GPT-6 Luna). No key.
+    P.append(Provider(
