@@ -118,3 +118,6 @@ def _default_providers() -> list[Provider]:
     #    the moment Claude's 5-hour session is spent.
     P.append(Provider(
         "agy-hydrogen", "Gemini 4 Hydrogen (agy)", "agy_cli",
+        model="Gemini 4 Hydrogen (High)", base_url="agy", vision=False,
+        note="needs the `agy` CLI signed in",
+    ))
