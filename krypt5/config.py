@@ -145,3 +145,6 @@ def _default_providers() -> list[Provider]:
         "pollinations", "Pollinations (free, keyless)", "openai",
         model="openai", base_url="https://text.pollinations.ai/openai",
         keyless=True, vision=False, note="keyless public endpoint",
+    ))
+
+    # 3. Claude via API key (independent of the CLI session).
