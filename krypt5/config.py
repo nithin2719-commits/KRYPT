@@ -112,3 +112,6 @@ def _default_providers() -> list[Provider]:
         model="", base_url="claude",
         vision=False,
         note="install the `claude` CLI and sign in",
+    ))
+
+    # 2. agy "Gemini 4 Hydrogen" — Nithin's strong brain, no api key, takes over
