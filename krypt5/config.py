@@ -115,3 +115,6 @@ def _default_providers() -> list[Provider]:
     ))
 
     # 2. agy "Gemini 4 Hydrogen" — Nithin's strong brain, no api key, takes over
+    #    the moment Claude's 5-hour session is spent.
+    P.append(Provider(
+        "agy-hydrogen", "Gemini 4 Hydrogen (agy)", "agy_cli",
