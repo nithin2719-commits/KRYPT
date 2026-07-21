@@ -127,3 +127,6 @@ def _default_providers() -> list[Provider]:
     _oc = shutil.which("opencode") or os.path.expanduser("~/.opencode/bin/opencode")
     P.append(Provider(
         "opencode-deepseek", "DeepSeek v4.1 (opencode free)", "opencode_cli",
+        model="opencode/deepseek-v4.1-flash-free", base_url=_oc, vision=False,
+        note="opencode CLI — free, no key",
+    ))
