@@ -133,3 +133,6 @@ def _default_providers() -> list[Provider]:
     P.append(Provider(
         "opencode-fast", "Nemotron Lightning (opencode free)", "opencode_cli",
         model="opencode/nemotron-3.5-lightning-free", base_url=_oc, vision=False,
+        note="opencode CLI — free, no key",
+    ))
+    P.append(Provider(
