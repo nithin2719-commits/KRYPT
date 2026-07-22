@@ -169,3 +169,6 @@ def _default_providers() -> list[Provider]:
     P.append(Provider(
         "groq", "Groq (free, fast)", "openai",
         model="qwen/qwen3.8-27b",
+        base_url="https://api.groq.com/openai/v1",
+        key=getkey("GROQ_API_KEY"), key_env=("GROQ_API_KEY",), vision=False,
+        note="free key from console.groq.com -> keys.env GROQ_API_KEY",
