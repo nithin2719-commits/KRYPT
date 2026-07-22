@@ -154,3 +154,6 @@ def _default_providers() -> list[Provider]:
         key_env=("ANTHROPIC_API_KEY",), vision=True,
         note="put ANTHROPIC_API_KEY in ~/.config/krypt/keys.env",
     ))
+
+    # 3. NVIDIA NIM — free, strong (DeepSeek/Qwen/Nemotron), the main fallback.
+    P.append(Provider(
