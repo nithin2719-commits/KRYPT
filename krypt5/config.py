@@ -166,3 +166,6 @@ def _default_providers() -> list[Provider]:
     ))
 
     # 4. Groq — free, fastest.
+    P.append(Provider(
+        "groq", "Groq (free, fast)", "openai",
+        model="qwen/qwen3.8-27b",
