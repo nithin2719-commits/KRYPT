@@ -163,3 +163,6 @@ def _default_providers() -> list[Provider]:
         key=getkey("NVIDIA_API_KEY", "NVIDIA_NIM_API_KEY"),
         key_env=("NVIDIA_API_KEY",), vision=False,
         note="free key (nvapi-…) from build.nvidia.com -> keys.env NVIDIA_API_KEY",
+    ))
+
+    # 4. Groq — free, fastest.
