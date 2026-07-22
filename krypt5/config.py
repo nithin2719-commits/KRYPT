@@ -160,3 +160,6 @@ def _default_providers() -> list[Provider]:
         "nvidia", "NVIDIA NIM (free)", "openai",
         model="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
         base_url="https://integrate.api.nvidia.com/v1",
+        key=getkey("NVIDIA_API_KEY", "NVIDIA_NIM_API_KEY"),
+        key_env=("NVIDIA_API_KEY",), vision=False,
+        note="free key (nvapi-…) from build.nvidia.com -> keys.env NVIDIA_API_KEY",
