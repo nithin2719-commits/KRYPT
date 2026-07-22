@@ -172,3 +172,6 @@ def _default_providers() -> list[Provider]:
         base_url="https://api.groq.com/openai/v1",
         key=getkey("GROQ_API_KEY"), key_env=("GROQ_API_KEY",), vision=False,
         note="free key from console.groq.com -> keys.env GROQ_API_KEY",
+    ))
+
+    # 5. Cerebras — free, very fast.
