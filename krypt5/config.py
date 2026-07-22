@@ -151,3 +151,6 @@ def _default_providers() -> list[Provider]:
     P.append(Provider(
         "anthropic", "Claude (API)", "anthropic",
         model="claude-opus-4-8", key=getkey("ANTHROPIC_API_KEY"),
+        key_env=("ANTHROPIC_API_KEY",), vision=True,
+        note="put ANTHROPIC_API_KEY in ~/.config/krypt/keys.env",
+    ))
