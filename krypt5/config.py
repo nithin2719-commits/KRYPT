@@ -157,3 +157,6 @@ def _default_providers() -> list[Provider]:
 
     # 3. NVIDIA NIM — free, strong (DeepSeek/Qwen/Nemotron), the main fallback.
     P.append(Provider(
+        "nvidia", "NVIDIA NIM (free)", "openai",
+        model="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        base_url="https://integrate.api.nvidia.com/v1",
