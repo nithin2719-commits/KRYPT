@@ -148,3 +148,6 @@ def _default_providers() -> list[Provider]:
     ))
 
     # 3. Claude via API key (independent of the CLI session).
+    P.append(Provider(
+        "anthropic", "Claude (API)", "anthropic",
+        model="claude-opus-4-8", key=getkey("ANTHROPIC_API_KEY"),
