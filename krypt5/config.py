@@ -196,3 +196,6 @@ def _default_providers() -> list[Provider]:
     # 7. DeepSeek direct — very cheap reasoning.
     P.append(Provider(
         "deepseek", "DeepSeek", "openai",
+        model="deepseek-reasoner",
+        base_url="https://api.deepseek.com",
+        key=getkey("DEEPSEEK_API_KEY"), key_env=("DEEPSEEK_API_KEY",), vision=False,
