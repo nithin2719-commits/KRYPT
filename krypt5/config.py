@@ -187,3 +187,6 @@ def _default_providers() -> list[Provider]:
     P.append(Provider(
         "gemini", "Gemini (free, big ctx)", "openai",
         model="gemini-2.5-flash",
+        base_url="https://generativelanguage.googleapis.com/v1beta/openai",
+        key=getkey("GEMINI_API_KEY", "GOOGLE_API_KEY"),
+        key_env=("GEMINI_API_KEY",), vision=True,
