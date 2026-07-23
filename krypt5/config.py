@@ -199,3 +199,6 @@ def _default_providers() -> list[Provider]:
         model="deepseek-reasoner",
         base_url="https://api.deepseek.com",
         key=getkey("DEEPSEEK_API_KEY"), key_env=("DEEPSEEK_API_KEY",), vision=False,
+        note="key from platform.deepseek.com -> keys.env DEEPSEEK_API_KEY",
+    ))
+
