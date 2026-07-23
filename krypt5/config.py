@@ -184,3 +184,6 @@ def _default_providers() -> list[Provider]:
     ))
 
     # 6. Gemini — free, huge context (good for big forensics blobs). Vision too.
+    P.append(Provider(
+        "gemini", "Gemini (free, big ctx)", "openai",
+        model="gemini-2.5-flash",
