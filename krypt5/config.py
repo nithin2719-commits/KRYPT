@@ -193,3 +193,6 @@ def _default_providers() -> list[Provider]:
         note="free key from aistudio.google.com -> keys.env GEMINI_API_KEY",
     ))
 
+    # 7. DeepSeek direct — very cheap reasoning.
+    P.append(Provider(
+        "deepseek", "DeepSeek", "openai",
