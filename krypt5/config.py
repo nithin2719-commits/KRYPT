@@ -202,3 +202,6 @@ def _default_providers() -> list[Provider]:
         note="key from platform.deepseek.com -> keys.env DEEPSEEK_API_KEY",
     ))
 
+    # GLM / Zhipu — glm-4-flash is free.
+    P.append(Provider(
+        "glm", "GLM-4-Flash (Zhipu)", "openai",
