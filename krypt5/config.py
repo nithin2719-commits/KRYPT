@@ -175,3 +175,6 @@ def _default_providers() -> list[Provider]:
     ))
 
     # 5. Cerebras — free, very fast.
+    P.append(Provider(
+        "cerebras", "Cerebras (free, fast)", "openai",
+        model="gpt-oss-120b",
