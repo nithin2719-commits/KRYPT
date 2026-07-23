@@ -181,3 +181,6 @@ def _default_providers() -> list[Provider]:
         base_url="https://api.cerebras.ai/v1",
         key=getkey("CEREBRAS_API_KEY"), key_env=("CEREBRAS_API_KEY",), vision=False,
         note="free key from cloud.cerebras.ai -> keys.env CEREBRAS_API_KEY",
+    ))
+
+    # 6. Gemini — free, huge context (good for big forensics blobs). Vision too.
