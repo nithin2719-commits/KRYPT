@@ -178,3 +178,6 @@ def _default_providers() -> list[Provider]:
     P.append(Provider(
         "cerebras", "Cerebras (free, fast)", "openai",
         model="gpt-oss-120b",
+        base_url="https://api.cerebras.ai/v1",
+        key=getkey("CEREBRAS_API_KEY"), key_env=("CEREBRAS_API_KEY",), vision=False,
+        note="free key from cloud.cerebras.ai -> keys.env CEREBRAS_API_KEY",
