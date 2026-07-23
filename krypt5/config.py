@@ -190,3 +190,6 @@ def _default_providers() -> list[Provider]:
         base_url="https://generativelanguage.googleapis.com/v1beta/openai",
         key=getkey("GEMINI_API_KEY", "GOOGLE_API_KEY"),
         key_env=("GEMINI_API_KEY",), vision=True,
+        note="free key from aistudio.google.com -> keys.env GEMINI_API_KEY",
+    ))
+
