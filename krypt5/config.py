@@ -214,3 +214,6 @@ def _default_providers() -> list[Provider]:
     # Kimi / Moonshot.
     P.append(Provider(
         "kimi", "Kimi (Moonshot)", "openai",
+        model="moonshot-v1-8k",
+        base_url="https://api.moonshot.ai/v1",
+        key=getkey("MOONSHOT_API_KEY", "KIMI_API_KEY"), key_env=("MOONSHOT_API_KEY",), vision=False,
