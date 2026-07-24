@@ -223,3 +223,6 @@ def _default_providers() -> list[Provider]:
     # 8. OpenRouter — FREE MODELS ONLY (pinned to :free so it never spends credit).
     P.append(Provider(
         "openrouter", "OpenRouter (free only)", "openai",
+        model="nvidia/nemotron-3.5-super-vl:free",
+        base_url="https://openrouter.ai/api/v1",
+        key=getkey("OPENROUTER_API_KEY"), key_env=("OPENROUTER_API_KEY",), vision=False,
