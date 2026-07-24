@@ -208,3 +208,6 @@ def _default_providers() -> list[Provider]:
         model="glm-4.5-flash",
         base_url="https://open.bigmodel.cn/api/paas/v4",
         key=getkey("GLM_API_KEY", "ZHIPU_API_KEY"), key_env=("GLM_API_KEY",), vision=False,
+        note="key from bigmodel.cn -> keys.env GLM_API_KEY",
+    ))
+
