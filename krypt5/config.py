@@ -220,3 +220,6 @@ def _default_providers() -> list[Provider]:
         note="key from platform.moonshot.ai -> keys.env MOONSHOT_API_KEY",
     ))
 
+    # 8. OpenRouter — FREE MODELS ONLY (pinned to :free so it never spends credit).
+    P.append(Provider(
+        "openrouter", "OpenRouter (free only)", "openai",
