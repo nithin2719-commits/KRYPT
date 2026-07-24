@@ -217,3 +217,6 @@ def _default_providers() -> list[Provider]:
         model="moonshot-v1-8k",
         base_url="https://api.moonshot.ai/v1",
         key=getkey("MOONSHOT_API_KEY", "KIMI_API_KEY"), key_env=("MOONSHOT_API_KEY",), vision=False,
+        note="key from platform.moonshot.ai -> keys.env MOONSHOT_API_KEY",
+    ))
+
