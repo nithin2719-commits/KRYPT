@@ -226,3 +226,6 @@ def _default_providers() -> list[Provider]:
         model="nvidia/nemotron-3.5-super-vl:free",
         base_url="https://openrouter.ai/api/v1",
         key=getkey("OPENROUTER_API_KEY"), key_env=("OPENROUTER_API_KEY",), vision=False,
+        note="FREE models only — never spends credit",
+        extra_headers={"HTTP-Referer": "https://localhost/krypt", "X-Title": "KRYPT"},
+    ))
