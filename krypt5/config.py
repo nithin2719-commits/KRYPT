@@ -229,3 +229,6 @@ def _default_providers() -> list[Provider]:
         note="FREE models only — never spends credit",
         extra_headers={"HTTP-Referer": "https://localhost/krypt", "X-Title": "KRYPT"},
     ))
+
+    # agy "Gemini 3.8 Flash" — fast brain, no api key.
+    P.append(Provider(
