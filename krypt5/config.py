@@ -205,3 +205,6 @@ def _default_providers() -> list[Provider]:
     # GLM / Zhipu — glm-4-flash is free.
     P.append(Provider(
         "glm", "GLM-4-Flash (Zhipu)", "openai",
+        model="glm-4.5-flash",
+        base_url="https://open.bigmodel.cn/api/paas/v4",
+        key=getkey("GLM_API_KEY", "ZHIPU_API_KEY"), key_env=("GLM_API_KEY",), vision=False,
