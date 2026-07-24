@@ -235,3 +235,6 @@ def _default_providers() -> list[Provider]:
         "agy-flash", "Gemini 3.8 Flash (agy)", "agy_cli",
         model="Gemini 3.8 Flash (Low)", base_url="agy", vision=False,
         note="needs the `agy` CLI signed in",
+    ))
+
+    # AGX local gateway (Nithin's box) if a token is set.
