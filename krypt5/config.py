@@ -211,3 +211,6 @@ def _default_providers() -> list[Provider]:
         note="key from bigmodel.cn -> keys.env GLM_API_KEY",
     ))
 
+    # Kimi / Moonshot.
+    P.append(Provider(
+        "kimi", "Kimi (Moonshot)", "openai",
