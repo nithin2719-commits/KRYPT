@@ -250,3 +250,6 @@ def _default_providers() -> list[Provider]:
     # LOCAL model has no cloud safety filter: when Gemini/Claude refuse an
     # (authorized) CTF step, the router fails over here and the work just happens.
     P.append(Provider(
+        "ollama-coder", "Ollama qwen2.5-coder:7b", "ollama",
+        model="qwen2.5-coder:7b",
+        base_url="http://127.0.0.1:11434/v1", vision=False,
