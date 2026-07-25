@@ -262,3 +262,6 @@ def _default_providers() -> list[Provider]:
         base_url="http://127.0.0.1:11434/v1", vision=False, uncensored=True,
     ))
     P.append(Provider(
+        "ollama-cyber", "Ollama Qwen-CyberSecurity", "ollama",
+        model="qingmian/Qwen2.5-14B-CyberSecurity:latest",
+        base_url="http://127.0.0.1:11434/v1", vision=False, uncensored=True,
