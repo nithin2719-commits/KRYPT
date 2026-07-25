@@ -268,3 +268,6 @@ def _default_providers() -> list[Provider]:
     ))
     P.append(Provider(
         "ollama-vision", "Ollama vision", "ollama",
+        model="agx-vision:latest",
+        base_url="http://127.0.0.1:11434/v1", vision=True,
+    ))
