@@ -253,3 +253,6 @@ def _default_providers() -> list[Provider]:
         "ollama-coder", "Ollama qwen2.5-coder:7b", "ollama",
         model="qwen2.5-coder:7b",
         base_url="http://127.0.0.1:11434/v1", vision=False,
+    ))
+    # security-tuned, uncensored, GPU-fitting (~4 GB): the filter-proof backstop
+    # for authorized CTF/pentest work — it does the task instead of moralizing.
