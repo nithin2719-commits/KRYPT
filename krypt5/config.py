@@ -259,3 +259,6 @@ def _default_providers() -> list[Provider]:
     P.append(Provider(
         "ollama-wrn", "Ollama WhiteRabbitNeo (uncensored security)", "ollama",
         model="monotykamary/whiterabbitneo-v1.5a:latest",
+        base_url="http://127.0.0.1:11434/v1", vision=False, uncensored=True,
+    ))
+    P.append(Provider(
