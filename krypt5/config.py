@@ -283,3 +283,6 @@ def _apply_overrides(providers: list[Provider]) -> list[Provider]:
     by_name = {p.name: p for p in providers}
     for name, patch in (data.get("providers") or {}).items():
         p = by_name.get(name)
+        if not p:
+            continue
+        for fld in ("model", "base_url", "label", "enabled", "vision"):
