@@ -247,3 +247,6 @@ def _default_providers() -> list[Provider]:
     ))
 
     # 10-13. Local Ollama models — always-on, no key. KRYPT is never dead, and a
+    # LOCAL model has no cloud safety filter: when Gemini/Claude refuse an
+    # (authorized) CTF step, the router fails over here and the work just happens.
+    P.append(Provider(
