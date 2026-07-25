@@ -277,3 +277,6 @@ def _default_providers() -> list[Provider]:
 def _apply_overrides(providers: list[Provider]) -> list[Provider]:
     """Apply ~/.config/krypt/providers.json: {"order":[...], "providers":{name:{...}}}."""
     try:
+        data = json.loads(PROVIDERS_JSON.read_text())
+    except Exception:
+        return providers
