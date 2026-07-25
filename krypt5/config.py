@@ -286,3 +286,6 @@ def _apply_overrides(providers: list[Provider]) -> list[Provider]:
         if not p:
             continue
         for fld in ("model", "base_url", "label", "enabled", "vision"):
+            if fld in patch:
+                setattr(p, fld, patch[fld])
+        if "key_env" in patch:
