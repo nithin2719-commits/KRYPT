@@ -241,3 +241,6 @@ def _default_providers() -> list[Provider]:
     P.append(Provider(
         "agx", "AGX gateway", "openai",
         model="agx-coder",
+        base_url="http://127.0.0.1:8765/v1",
+        key=getkey("AGX_TOKEN", "AGX_API_KEY"), key_env=("AGX_TOKEN",), vision=False,
+        note="set AGX_TOKEN in keys.env to use the local AGX gateway",
