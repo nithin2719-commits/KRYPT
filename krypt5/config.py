@@ -280,3 +280,6 @@ def _apply_overrides(providers: list[Provider]) -> list[Provider]:
         data = json.loads(PROVIDERS_JSON.read_text())
     except Exception:
         return providers
+    by_name = {p.name: p for p in providers}
+    for name, patch in (data.get("providers") or {}).items():
+        p = by_name.get(name)
