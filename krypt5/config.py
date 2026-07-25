@@ -256,3 +256,6 @@ def _default_providers() -> list[Provider]:
     ))
     # security-tuned, uncensored, GPU-fitting (~4 GB): the filter-proof backstop
     # for authorized CTF/pentest work — it does the task instead of moralizing.
+    P.append(Provider(
+        "ollama-wrn", "Ollama WhiteRabbitNeo (uncensored security)", "ollama",
+        model="monotykamary/whiterabbitneo-v1.5a:latest",
