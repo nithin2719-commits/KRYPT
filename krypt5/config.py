@@ -238,3 +238,6 @@ def _default_providers() -> list[Provider]:
     ))
 
     # AGX local gateway (Nithin's box) if a token is set.
+    P.append(Provider(
+        "agx", "AGX gateway", "openai",
+        model="agx-coder",
