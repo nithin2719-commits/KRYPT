@@ -313,3 +313,6 @@ def ensure_config_scaffold() -> None:
                 "#\n"
                 "# NVIDIA NIM (free, strong — build.nvidia.com, no card):\n"
                 "# NVIDIA_API_KEY=nvapi-...\n"
+                "# Groq (free, fastest — console.groq.com):\n"
+                "# GROQ_API_KEY=gsk_...\n"
+                "# Cerebras (free, fast — cloud.cerebras.ai):\n"
