@@ -301,3 +301,6 @@ def _apply_overrides(providers: list[Provider]) -> list[Provider]:
 def load_providers() -> list[Provider]:
     return _apply_overrides(_default_providers())
 
+
+def ensure_config_scaffold() -> None:
+    """Create ~/.config/krypt and a commented keys.env template on first run."""
