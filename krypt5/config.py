@@ -295,3 +295,6 @@ def _apply_overrides(providers: list[Provider]) -> list[Provider]:
         ranked = [by_name[n] for n in order if n in by_name]
         ranked += [p for p in providers if p.name not in order]
         return ranked
+    return providers
+
+
