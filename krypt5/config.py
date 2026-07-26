@@ -307,3 +307,6 @@ def ensure_config_scaffold() -> None:
     try:
         CONFIG_DIR.mkdir(parents=True, exist_ok=True)
         if not KEYS_ENV.exists():
+            KEYS_ENV.write_text(
+                "# KRYPT brain keys — paste the free ones to add fallback muscle.\n"
+                "# All optional; local Ollama runs with none of them.\n"
