@@ -316,3 +316,6 @@ def ensure_config_scaffold() -> None:
                 "# Groq (free, fastest — console.groq.com):\n"
                 "# GROQ_API_KEY=gsk_...\n"
                 "# Cerebras (free, fast — cloud.cerebras.ai):\n"
+                "# CEREBRAS_API_KEY=csk-...\n"
+                "# Gemini (free, huge context — aistudio.google.com):\n"
+                "# GEMINI_API_KEY=...\n"
