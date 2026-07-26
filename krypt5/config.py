@@ -289,3 +289,6 @@ def _apply_overrides(providers: list[Provider]) -> list[Provider]:
             if fld in patch:
                 setattr(p, fld, patch[fld])
         if "key_env" in patch:
+            p.key = getkey(*patch["key_env"]) or p.key
+    order = data.get("order")
+    if order:
