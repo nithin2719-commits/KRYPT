@@ -310,3 +310,6 @@ def ensure_config_scaffold() -> None:
             KEYS_ENV.write_text(
                 "# KRYPT brain keys — paste the free ones to add fallback muscle.\n"
                 "# All optional; local Ollama runs with none of them.\n"
+                "#\n"
+                "# NVIDIA NIM (free, strong — build.nvidia.com, no card):\n"
+                "# NVIDIA_API_KEY=nvapi-...\n"
