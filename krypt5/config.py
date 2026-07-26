@@ -292,3 +292,6 @@ def _apply_overrides(providers: list[Provider]) -> list[Provider]:
             p.key = getkey(*patch["key_env"]) or p.key
     order = data.get("order")
     if order:
+        ranked = [by_name[n] for n in order if n in by_name]
+        ranked += [p for p in providers if p.name not in order]
+        return ranked
