@@ -319,3 +319,6 @@ def ensure_config_scaffold() -> None:
                 "# CEREBRAS_API_KEY=csk-...\n"
                 "# Gemini (free, huge context — aistudio.google.com):\n"
                 "# GEMINI_API_KEY=...\n"
+                "# DeepSeek (cheap reasoning — platform.deepseek.com):\n"
+                "# DEEPSEEK_API_KEY=sk-...\n"
+                "# OpenRouter (aggregator — openrouter.ai/keys):\n"
