@@ -298,3 +298,6 @@ def _apply_overrides(providers: list[Provider]) -> list[Provider]:
     return providers
 
 
+def load_providers() -> list[Provider]:
+    return _apply_overrides(_default_providers())
+
