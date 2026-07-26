@@ -304,3 +304,6 @@ def load_providers() -> list[Provider]:
 
 def ensure_config_scaffold() -> None:
     """Create ~/.config/krypt and a commented keys.env template on first run."""
+    try:
+        CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+        if not KEYS_ENV.exists():
