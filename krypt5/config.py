@@ -325,3 +325,6 @@ def ensure_config_scaffold() -> None:
                 "# OPENROUTER_API_KEY=sk-or-...\n"
                 "# Anthropic (Claude API, independent of the CLI session):\n"
                 "# ANTHROPIC_API_KEY=sk-ant-...\n"
+                "# AGX local gateway token:\n"
+                "# AGX_TOKEN=...\n"
+                "#\n"
