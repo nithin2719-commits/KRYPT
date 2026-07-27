@@ -13,3 +13,6 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+ROCKYOU = next((p for p in ("/usr/share/wordlists/rockyou.txt",
+                            os.path.expanduser("~/wordlists/rockyou.txt"))
+                if os.path.exists(p)), "/usr/share/wordlists/rockyou.txt")
