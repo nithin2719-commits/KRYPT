@@ -328,3 +328,6 @@ def ensure_config_scaffold() -> None:
                 "# AGX local gateway token:\n"
                 "# AGX_TOKEN=...\n"
                 "#\n"
+                "# CTF campaign (krypt campaign <url>) — CTFd URL + API token (Settings→Access Tokens):\n"
+                "# CTFD_URL=https://play.example-ctf.com\n"
+                "# CTFD_TOKEN=ctfd_...\n"
