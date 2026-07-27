@@ -337,3 +337,6 @@ def ensure_config_scaffold() -> None:
             try:
                 KEYS_ENV.chmod(0o600)
             except Exception:
+                pass
+    except Exception:
+        pass
