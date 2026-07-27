@@ -22,3 +22,6 @@ RULES = next((p for p in ("/usr/share/hashcat/rules/best64.rule",
 
 # hash mode detection: (regex, hashcat -m, label). 32-hex is ambiguous md5/NTLM.
 _MODES = [
+    (r"^\$2[aby]\$", 3200, "bcrypt"),
+    (r"^\$6\$", 1800, "sha512crypt"),
+    (r"^\$5\$", 7400, "sha256crypt"),
