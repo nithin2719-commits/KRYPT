@@ -19,3 +19,6 @@ ROCKYOU = next((p for p in ("/usr/share/wordlists/rockyou.txt",
 RULES = next((p for p in ("/usr/share/hashcat/rules/best64.rule",
                           "/usr/share/doc/hashcat/rules/best64.rule")
              if os.path.exists(p)), None)
+
+# hash mode detection: (regex, hashcat -m, label). 32-hex is ambiguous md5/NTLM.
+_MODES = [
