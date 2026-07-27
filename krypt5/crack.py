@@ -7,3 +7,6 @@ a slow mode can't hang the solve.
 """
 from __future__ import annotations
 
+import os
+import re
+import subprocess
