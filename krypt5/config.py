@@ -322,3 +322,6 @@ def ensure_config_scaffold() -> None:
                 "# DeepSeek (cheap reasoning — platform.deepseek.com):\n"
                 "# DEEPSEEK_API_KEY=sk-...\n"
                 "# OpenRouter (aggregator — openrouter.ai/keys):\n"
+                "# OPENROUTER_API_KEY=sk-or-...\n"
+                "# Anthropic (Claude API, independent of the CLI session):\n"
+                "# ANTHROPIC_API_KEY=sk-ant-...\n"
