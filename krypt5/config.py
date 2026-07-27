@@ -334,3 +334,6 @@ def ensure_config_scaffold() -> None:
                 "# or a browser session cookie instead of a token:\n"
                 "# CTF_COOKIE=session=...\n"
             )
+            try:
+                KEYS_ENV.chmod(0o600)
+            except Exception:
