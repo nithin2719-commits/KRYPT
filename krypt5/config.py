@@ -331,3 +331,6 @@ def ensure_config_scaffold() -> None:
                 "# CTF campaign (krypt campaign <url>) — CTFd URL + API token (Settings→Access Tokens):\n"
                 "# CTFD_URL=https://play.example-ctf.com\n"
                 "# CTFD_TOKEN=ctfd_...\n"
+                "# or a browser session cookie instead of a token:\n"
+                "# CTF_COOKIE=session=...\n"
+            )
