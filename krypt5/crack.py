@@ -46,3 +46,6 @@ def detect_modes(h: str) -> list[tuple[int, str]]:
 
 
 def crack_hash(h: str, wordlist: str = ROCKYOU, timeout: int = 180) -> str:
+    """GPU hashcat crack. Returns the plaintext or a status string."""
+    h = h.strip()
+    modes = detect_modes(h)
