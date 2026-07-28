@@ -37,3 +37,6 @@ _MODES = [
 def detect_modes(h: str) -> list[tuple[int, str]]:
     h = h.strip()
     out = []
+    for rx, mode, label in _MODES:
+        if re.match(rx, h):
+            out.append((mode, label))
