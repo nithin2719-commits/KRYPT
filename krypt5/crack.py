@@ -34,3 +34,6 @@ _MODES = [
 ]
 
 
+def detect_modes(h: str) -> list[tuple[int, str]]:
+    h = h.strip()
+    out = []
