@@ -55,3 +55,6 @@ def crack_hash(h: str, wordlist: str = ROCKYOU, timeout: int = 180) -> str:
         return f"[crack: wordlist not found: {wordlist}]"
     hf = tempfile.NamedTemporaryFile("w", suffix=".hash", delete=False)
     hf.write(h + "\n")
+    hf.close()
+    try:
+        for mode, label in modes:
