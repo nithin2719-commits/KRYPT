@@ -43,3 +43,6 @@ def detect_modes(h: str) -> list[tuple[int, str]]:
     if re.match(r"^[0-9a-fA-F]{32}$", h):
         out.append((1000, "ntlm"))  # also try NTLM for 32-hex
     return out
+
+
+def crack_hash(h: str, wordlist: str = ROCKYOU, timeout: int = 180) -> str:
