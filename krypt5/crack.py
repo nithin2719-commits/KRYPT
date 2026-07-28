@@ -58,3 +58,6 @@ def crack_hash(h: str, wordlist: str = ROCKYOU, timeout: int = 180) -> str:
     hf.close()
     try:
         for mode, label in modes:
+            cmd = ["hashcat", "-m", str(mode), "-a", "0", "-O", "-w", "3",
+                   "--potfile-disable", "--quiet", hf.name, wordlist]
+            if RULES:
