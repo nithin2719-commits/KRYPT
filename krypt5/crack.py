@@ -40,3 +40,6 @@ def detect_modes(h: str) -> list[tuple[int, str]]:
     for rx, mode, label in _MODES:
         if re.match(rx, h):
             out.append((mode, label))
+    if re.match(r"^[0-9a-fA-F]{32}$", h):
+        out.append((1000, "ntlm"))  # also try NTLM for 32-hex
+    return out
