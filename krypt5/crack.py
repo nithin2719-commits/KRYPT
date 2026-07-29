@@ -82,3 +82,6 @@ def crack_hash(h: str, wordlist: str = ROCKYOU, timeout: int = 180) -> str:
             if RULES:
                 cmd += ["-r", RULES]
             try:
+                subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+            except subprocess.TimeoutExpired:
+                continue
