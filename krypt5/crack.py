@@ -79,3 +79,6 @@ def crack_hash(h: str, wordlist: str = ROCKYOU, timeout: int = 180) -> str:
         for mode, label in modes:
             cmd = ["hashcat", "-m", str(mode), "-a", "0", "-O", "-w", "3",
                    "--quiet", hf.name, wordlist]
+            if RULES:
+                cmd += ["-r", RULES]
+            try:
