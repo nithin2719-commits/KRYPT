@@ -73,3 +73,6 @@ def crack_hash(h: str, wordlist: str = ROCKYOU, timeout: int = 180) -> str:
             run = subprocess.run(["hashcat", "-m", str(mode), "-a", "0", "-O", "-w", "3",
                                   "--show", hf.name], capture_output=True, text=True, timeout=20)
             for line in (run.stdout + "\n" + show.stdout).splitlines():
+                if ":" in line and line.split(":", 1)[0].strip() == h:
+                    return f"{label}: {line.split(':', 1)[1]}"
+        # fall back: let hashcat keep its potfile so --show works
