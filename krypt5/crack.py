@@ -94,3 +94,6 @@ def crack_hash(h: str, wordlist: str = ROCKYOU, timeout: int = 180) -> str:
     finally:
         try:
             os.unlink(hf.name)
+        except OSError:
+            pass
+
