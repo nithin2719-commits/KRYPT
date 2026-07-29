@@ -88,3 +88,6 @@ def crack_hash(h: str, wordlist: str = ROCKYOU, timeout: int = 180) -> str:
             run = subprocess.run(["hashcat", "-m", str(mode), "--show", hf.name],
                                  capture_output=True, text=True, timeout=20)
             for line in run.stdout.splitlines():
+                if ":" in line:
+                    return f"{label}: {line.split(':', 1)[1]}"
+        return "[crack: not found in rockyou for any detected mode]"
