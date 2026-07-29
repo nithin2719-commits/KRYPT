@@ -76,3 +76,6 @@ def crack_hash(h: str, wordlist: str = ROCKYOU, timeout: int = 180) -> str:
                 if ":" in line and line.split(":", 1)[0].strip() == h:
                     return f"{label}: {line.split(':', 1)[1]}"
         # fall back: let hashcat keep its potfile so --show works
+        for mode, label in modes:
+            cmd = ["hashcat", "-m", str(mode), "-a", "0", "-O", "-w", "3",
+                   "--quiet", hf.name, wordlist]
