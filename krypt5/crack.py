@@ -91,3 +91,6 @@ def crack_hash(h: str, wordlist: str = ROCKYOU, timeout: int = 180) -> str:
                 if ":" in line:
                     return f"{label}: {line.split(':', 1)[1]}"
         return "[crack: not found in rockyou for any detected mode]"
+    finally:
+        try:
+            os.unlink(hf.name)
