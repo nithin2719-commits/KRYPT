@@ -97,3 +97,6 @@ def crack_hash(h: str, wordlist: str = ROCKYOU, timeout: int = 180) -> str:
         except OSError:
             pass
 
+
+_2JOHN = {".zip": "zip2john", ".rar": "rar2john", ".7z": "7z2john",
+          ".pdf": "pdf2john", ".gpg": "gpg2john", ".kdbx": "keepass2john"}
