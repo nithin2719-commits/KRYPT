@@ -70,3 +70,6 @@ def crack_hash(h: str, wordlist: str = ROCKYOU, timeout: int = 180) -> str:
                                    "--potfile-disable", hf.name, wordlist],
                                   capture_output=True, text=True, timeout=30)
             # with potfile disabled, re-show won't have it; parse the crack run instead
+            run = subprocess.run(["hashcat", "-m", str(mode), "-a", "0", "-O", "-w", "3",
+                                  "--show", hf.name], capture_output=True, text=True, timeout=20)
+            for line in (run.stdout + "\n" + show.stdout).splitlines():
