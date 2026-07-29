@@ -103,3 +103,6 @@ _2JOHN = {".zip": "zip2john", ".rar": "rar2john", ".7z": "7z2john",
 
 
 def crack_file(path: str, wordlist: str = ROCKYOU, timeout: int = 240) -> str:
+    """Crack a password-protected archive/file via *2john -> john."""
+    p = Path(path)
+    if not p.exists():
