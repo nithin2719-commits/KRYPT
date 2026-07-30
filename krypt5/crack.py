@@ -133,3 +133,6 @@ def crack_file(path: str, wordlist: str = ROCKYOU, timeout: int = 240) -> str:
             return "[crack: password not in rockyou]"
         return show.stdout.strip()[:300] or "[crack: no result]"
     finally:
+        try:
+            os.unlink(hf.name)
+        except OSError:
