@@ -130,3 +130,6 @@ def crack_file(path: str, wordlist: str = ROCKYOU, timeout: int = 240) -> str:
         if m:
             return f"password: {m.group(1)}"
         if "0 password hashes cracked" in show.stdout:
+            return "[crack: password not in rockyou]"
+        return show.stdout.strip()[:300] or "[crack: no result]"
+    finally:
