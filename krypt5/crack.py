@@ -136,3 +136,6 @@ def crack_file(path: str, wordlist: str = ROCKYOU, timeout: int = 240) -> str:
         try:
             os.unlink(hf.name)
         except OSError:
+            pass
+
+
