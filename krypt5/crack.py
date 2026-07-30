@@ -124,3 +124,6 @@ def crack_file(path: str, wordlist: str = ROCKYOU, timeout: int = 240) -> str:
     hf.close()
     try:
         subprocess.run(["john", f"--wordlist={wordlist}", hf.name],
+                       capture_output=True, text=True, timeout=timeout)
+        show = subprocess.run(["john", "--show", hf.name], capture_output=True, text=True, timeout=30)
+        m = re.search(r":(.+?):", show.stdout) or re.search(r"\S+:(\S+)", show.stdout)
