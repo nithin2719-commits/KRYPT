@@ -139,3 +139,6 @@ def crack_file(path: str, wordlist: str = ROCKYOU, timeout: int = 240) -> str:
             pass
 
 
+def crack(target: str, timeout: int = 180) -> str:
+    """Route a crack request: a path -> file crack, else a hash crack."""
+    t = target.strip().strip("'\"")
