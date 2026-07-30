@@ -106,3 +106,6 @@ def crack_file(path: str, wordlist: str = ROCKYOU, timeout: int = 240) -> str:
     """Crack a password-protected archive/file via *2john -> john."""
     p = Path(path)
     if not p.exists():
+        return f"[crack: no such file {path}]"
+    tool = _2JOHN.get(p.suffix.lower())
+    if not tool:
