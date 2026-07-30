@@ -118,3 +118,6 @@ def crack_file(path: str, wordlist: str = ROCKYOU, timeout: int = 240) -> str:
         return "[crack: extractor timed out]"
     h = ext.stdout.strip()
     if not h:
+        return f"[crack: {tool} produced no hash]"
+    hf = tempfile.NamedTemporaryFile("w", suffix=".john", delete=False)
+    hf.write(h + "\n")
