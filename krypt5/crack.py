@@ -112,3 +112,6 @@ def crack_file(path: str, wordlist: str = ROCKYOU, timeout: int = 240) -> str:
         return f"[crack: no john extractor for {p.suffix}]"
     try:
         ext = subprocess.run([tool, str(p)], capture_output=True, text=True, timeout=60)
+    except FileNotFoundError:
+        return f"[crack: {tool} not installed]"
+    except subprocess.TimeoutExpired:
