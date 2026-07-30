@@ -109,3 +109,6 @@ def crack_file(path: str, wordlist: str = ROCKYOU, timeout: int = 240) -> str:
         return f"[crack: no such file {path}]"
     tool = _2JOHN.get(p.suffix.lower())
     if not tool:
+        return f"[crack: no john extractor for {p.suffix}]"
+    try:
+        ext = subprocess.run([tool, str(p)], capture_output=True, text=True, timeout=60)
