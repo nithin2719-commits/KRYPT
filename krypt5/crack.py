@@ -115,3 +115,6 @@ def crack_file(path: str, wordlist: str = ROCKYOU, timeout: int = 240) -> str:
     except FileNotFoundError:
         return f"[crack: {tool} not installed]"
     except subprocess.TimeoutExpired:
+        return "[crack: extractor timed out]"
+    h = ext.stdout.strip()
+    if not h:
