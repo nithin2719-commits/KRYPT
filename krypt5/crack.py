@@ -142,3 +142,6 @@ def crack_file(path: str, wordlist: str = ROCKYOU, timeout: int = 240) -> str:
 def crack(target: str, timeout: int = 180) -> str:
     """Route a crack request: a path -> file crack, else a hash crack."""
     t = target.strip().strip("'\"")
+    if os.path.exists(os.path.expanduser(t)):
+        return crack_file(os.path.expanduser(t), timeout=timeout)
+    return crack_hash(t, timeout=timeout)
