@@ -121,3 +121,6 @@ def crack_file(path: str, wordlist: str = ROCKYOU, timeout: int = 240) -> str:
         return f"[crack: {tool} produced no hash]"
     hf = tempfile.NamedTemporaryFile("w", suffix=".john", delete=False)
     hf.write(h + "\n")
+    hf.close()
+    try:
+        subprocess.run(["john", f"--wordlist={wordlist}", hf.name],
