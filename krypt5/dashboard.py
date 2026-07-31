@@ -7,3 +7,6 @@ http://127.0.0.1:7979.
 
 Kept to one file. The server lazily builds the Router + MCP hub, runs a solve in a
 background thread, and streams the planner's events into a ring buffer the page polls.
+"""
+from __future__ import annotations
+
