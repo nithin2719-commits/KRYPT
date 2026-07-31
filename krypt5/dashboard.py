@@ -25,3 +25,6 @@ except Exception:
 
 _STATE = {
     "router": None, "hub": None, "mem": None,
+    "events": deque(maxlen=400), "running": False,
+    "current": None, "result": None,
+}
