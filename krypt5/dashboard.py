@@ -16,3 +16,6 @@ import threading
 import time
 from collections import deque
 
+try:
+    from fastapi import FastAPI
+    from fastapi.responses import HTMLResponse, JSONResponse
