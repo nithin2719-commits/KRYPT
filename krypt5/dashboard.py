@@ -28,3 +28,6 @@ _STATE = {
     "events": deque(maxlen=400), "running": False,
     "current": None, "result": None,
 }
+_LOCK = threading.Lock()
+
+
