@@ -19,3 +19,6 @@ from collections import deque
 try:
     from fastapi import FastAPI
     from fastapi.responses import HTMLResponse, JSONResponse
+    _HAVE_FASTAPI = True
+except Exception:
+    _HAVE_FASTAPI = False
