@@ -22,3 +22,6 @@ try:
     _HAVE_FASTAPI = True
 except Exception:
     _HAVE_FASTAPI = False
+
+_STATE = {
+    "router": None, "hub": None, "mem": None,
