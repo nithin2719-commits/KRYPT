@@ -49,3 +49,6 @@ def _push(kind, detail=""):
     _STATE["events"].append({"t": time.time(), "kind": kind, "detail": str(detail)})
 
 
+def _run_solve(path: str, prefix: str, use_mcp: bool):
+    from . import planner
+    from .budget import Budget
