@@ -40,3 +40,6 @@ def _router():
 
 def _mem():
     if _STATE["mem"] is None:
+        from .memory import Memory
+        _STATE["mem"] = Memory()
+    return _STATE["mem"]
