@@ -64,3 +64,6 @@ def _run_solve(path: str, prefix: str, use_mcp: bool):
                 _push("mcp", "connecting hub …")
                 _STATE["hub"] = MCPHub()
             hub = _STATE["hub"]
+        res = planner.run("Recover the flag from these files.", path, _router(),
+                          expect_prefix=prefix, hub=hub, memory=_mem(),
+                          budget=Budget(max_attempts=6, max_seconds=300),
