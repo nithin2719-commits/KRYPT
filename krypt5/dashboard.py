@@ -61,3 +61,6 @@ def _run_solve(path: str, prefix: str, use_mcp: bool):
         if use_mcp:
             if _STATE["hub"] is None:
                 from .mcp_hub import MCPHub
+                _push("mcp", "connecting hub …")
+                _STATE["hub"] = MCPHub()
+            hub = _STATE["hub"]
