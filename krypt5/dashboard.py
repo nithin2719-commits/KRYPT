@@ -76,3 +76,6 @@ def _run_solve(path: str, prefix: str, use_mcp: bool):
         _push("error", str(e))
         _STATE["result"] = {"flag": None, "error": str(e)}
     finally:
+        _STATE["running"] = False
+
+
