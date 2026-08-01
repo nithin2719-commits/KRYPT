@@ -43,3 +43,6 @@ def _mem():
         from .memory import Memory
         _STATE["mem"] = Memory()
     return _STATE["mem"]
+
+
+def _push(kind, detail=""):
