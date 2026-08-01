@@ -52,3 +52,6 @@ def _push(kind, detail=""):
 def _run_solve(path: str, prefix: str, use_mcp: bool):
     from . import planner
     from .budget import Budget
+    _STATE["events"].clear()
+    _STATE["running"] = True
+    _STATE["current"] = path
