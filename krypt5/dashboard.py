@@ -34,3 +34,6 @@ _LOCK = threading.Lock()
 def _router():
     if _STATE["router"] is None:
         from .router import Router
+        _STATE["router"] = Router()
+    return _STATE["router"]
+
