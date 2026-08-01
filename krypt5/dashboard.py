@@ -46,3 +46,6 @@ def _mem():
 
 
 def _push(kind, detail=""):
+    _STATE["events"].append({"t": time.time(), "kind": kind, "detail": str(detail)})
+
+
