@@ -70,3 +70,6 @@ def _run_solve(path: str, prefix: str, use_mcp: bool):
                           on_event=_push)
         _STATE["result"] = {"flag": res.flag, "verified": res.verified,
                             "method": res.method, "attempts": res.attempts,
+                            "brains": res.brains_used}
+        _push("done", res.flag or "no verified flag")
+    except Exception as e:
