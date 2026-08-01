@@ -67,3 +67,6 @@ def _run_solve(path: str, prefix: str, use_mcp: bool):
         res = planner.run("Recover the flag from these files.", path, _router(),
                           expect_prefix=prefix, hub=hub, memory=_mem(),
                           budget=Budget(max_attempts=6, max_seconds=300),
+                          on_event=_push)
+        _STATE["result"] = {"flag": res.flag, "verified": res.verified,
+                            "method": res.method, "attempts": res.attempts,
