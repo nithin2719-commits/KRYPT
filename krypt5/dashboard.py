@@ -73,3 +73,6 @@ def _run_solve(path: str, prefix: str, use_mcp: bool):
                             "brains": res.brains_used}
         _push("done", res.flag or "no verified flag")
     except Exception as e:
+        _push("error", str(e))
+        _STATE["result"] = {"flag": None, "error": str(e)}
+    finally:
