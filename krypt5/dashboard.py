@@ -37,3 +37,6 @@ def _router():
         _STATE["router"] = Router()
     return _STATE["router"]
 
+
+def _mem():
+    if _STATE["mem"] is None:
