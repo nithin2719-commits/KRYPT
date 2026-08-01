@@ -55,3 +55,6 @@ def _run_solve(path: str, prefix: str, use_mcp: bool):
     _STATE["events"].clear()
     _STATE["running"] = True
     _STATE["current"] = path
+    _STATE["result"] = None
+    hub = None
+    try:
