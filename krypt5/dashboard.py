@@ -112,3 +112,6 @@ def build_app():
     if not _HAVE_FASTAPI:
         raise RuntimeError("fastapi/uvicorn not installed")
     app = FastAPI(title="KRYPT SOC")
+
+    @app.get("/", response_class=HTMLResponse)
+    def index():
