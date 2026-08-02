@@ -100,3 +100,6 @@ def _state_snapshot() -> dict:
     solves = []
     try:
         for ln in open(os.path.expanduser("~/.config/krypt/solves.log")).read().splitlines()[-12:]:
+            solves.append(ln)
+    except Exception:
+        pass
