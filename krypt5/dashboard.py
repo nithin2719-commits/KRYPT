@@ -127,3 +127,6 @@ def build_app():
                              "running": _STATE["running"],
                              "result": _STATE["result"]})
 
+    @app.post("/api/solve")
+    def solve(body: dict):
+        path = os.path.expanduser((body or {}).get("path", "").strip())
