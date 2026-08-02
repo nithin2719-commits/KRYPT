@@ -109,3 +109,6 @@ def _state_snapshot() -> dict:
 
 
 def build_app():
+    if not _HAVE_FASTAPI:
+        raise RuntimeError("fastapi/uvicorn not installed")
+    app = FastAPI(title="KRYPT SOC")
