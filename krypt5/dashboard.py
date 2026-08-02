@@ -103,3 +103,6 @@ def _state_snapshot() -> dict:
             solves.append(ln)
     except Exception:
         pass
+    return {"roster": roster, "mcp": mcp, "memory": mstats, "eval": ev,
+            "solves": solves, "running": _STATE["running"],
+            "current": _STATE["current"], "result": _STATE["result"]}
