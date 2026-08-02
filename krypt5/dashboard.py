@@ -115,3 +115,6 @@ def build_app():
 
     @app.get("/", response_class=HTMLResponse)
     def index():
+        return _PAGE
+
+    @app.get("/api/state")
