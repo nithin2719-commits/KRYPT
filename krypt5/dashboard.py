@@ -121,3 +121,6 @@ def build_app():
     def state():
         return JSONResponse(_state_snapshot())
 
+    @app.get("/api/events")
+    def events():
+        return JSONResponse({"events": list(_STATE["events"]),
