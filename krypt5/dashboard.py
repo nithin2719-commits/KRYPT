@@ -88,3 +88,6 @@ def _state_snapshot() -> dict:
         mcp = {s: len(t) for s, t in _STATE["hub"].tool_index().items()}
     try:
         mstats = _mem().stats()
+    except Exception:
+        mstats = {}
+    ev = None
