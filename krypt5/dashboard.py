@@ -94,3 +94,6 @@ def _state_snapshot() -> dict:
     try:
         p = os.path.expanduser("~/.config/krypt/eval/latest.json")
         if os.path.exists(p):
+            ev = json.load(open(p))
+    except Exception:
+        ev = None
