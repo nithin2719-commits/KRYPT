@@ -106,3 +106,6 @@ def _state_snapshot() -> dict:
     return {"roster": roster, "mcp": mcp, "memory": mstats, "eval": ev,
             "solves": solves, "running": _STATE["running"],
             "current": _STATE["current"], "result": _STATE["result"]}
+
+
+def build_app():
