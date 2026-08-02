@@ -130,3 +130,6 @@ def build_app():
     @app.post("/api/solve")
     def solve(body: dict):
         path = os.path.expanduser((body or {}).get("path", "").strip())
+        if not path or not os.path.exists(path):
+            return JSONResponse({"error": f"no such path: {path}"}, status_code=400)
+        if _STATE["running"]:
