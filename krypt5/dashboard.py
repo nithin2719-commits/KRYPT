@@ -85,3 +85,6 @@ def _state_snapshot() -> dict:
               for p, st in r.roster()]
     mcp = {}
     if _STATE["hub"] is not None and _STATE["hub"].active:
+        mcp = {s: len(t) for s, t in _STATE["hub"].tool_index().items()}
+    try:
+        mstats = _mem().stats()
