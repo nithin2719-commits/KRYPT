@@ -118,3 +118,6 @@ def build_app():
         return _PAGE
 
     @app.get("/api/state")
+    def state():
+        return JSONResponse(_state_snapshot())
+
