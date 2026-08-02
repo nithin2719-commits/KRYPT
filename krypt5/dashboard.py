@@ -82,3 +82,6 @@ def _run_solve(path: str, prefix: str, use_mcp: bool):
 def _state_snapshot() -> dict:
     r = _router()
     roster = [{"name": p.name, "status": st, "model": p.model}
+              for p, st in r.roster()]
+    mcp = {}
+    if _STATE["hub"] is not None and _STATE["hub"].active:
