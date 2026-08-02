@@ -124,3 +124,6 @@ def build_app():
     @app.get("/api/events")
     def events():
         return JSONResponse({"events": list(_STATE["events"]),
+                             "running": _STATE["running"],
+                             "result": _STATE["result"]})
+
