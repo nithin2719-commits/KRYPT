@@ -97,3 +97,6 @@ def _state_snapshot() -> dict:
             ev = json.load(open(p))
     except Exception:
         ev = None
+    solves = []
+    try:
+        for ln in open(os.path.expanduser("~/.config/krypt/solves.log")).read().splitlines()[-12:]:
