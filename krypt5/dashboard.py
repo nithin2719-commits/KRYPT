@@ -133,3 +133,6 @@ def build_app():
         if not path or not os.path.exists(path):
             return JSONResponse({"error": f"no such path: {path}"}, status_code=400)
         if _STATE["running"]:
+            return JSONResponse({"error": "a run is already in progress"}, status_code=409)
+        prefix = (body or {}).get("prefix", "")
+        use_mcp = bool((body or {}).get("mcp", True))
