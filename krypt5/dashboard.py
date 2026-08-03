@@ -172,3 +172,6 @@ margin:0 0 .7rem;font-family:var(--mono)}
 .pill{font-family:var(--mono);font-size:.66rem;padding:.15rem .5rem;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
 .pill.ready{color:#06140e;background:var(--green)} .pill.off{color:var(--faint)}
 .pill.cool{color:var(--amber);border-color:rgba(255,178,62,.4)}
+input,button{font:inherit;border-radius:8px;border:1px solid var(--line);background:#0e1015;color:var(--fg);padding:.5rem .7rem}
+button{background:var(--red2);border-color:var(--red);color:#fff;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.15)} button:disabled{opacity:.5;cursor:default}
