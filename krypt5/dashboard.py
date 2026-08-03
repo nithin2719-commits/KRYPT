@@ -139,3 +139,6 @@ def build_app():
         threading.Thread(target=_run_solve, args=(path, prefix, use_mcp), daemon=True).start()
         return {"started": True, "path": path}
 
+    return app
+
+
