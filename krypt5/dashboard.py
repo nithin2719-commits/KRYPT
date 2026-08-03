@@ -148,3 +148,6 @@ def run(host="127.0.0.1", port=7979):
     uvicorn.run(build_app(), host=host, port=port, log_level="warning")
 
 
+_PAGE = r"""<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>KRYPT · SOC</title>
