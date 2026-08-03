@@ -160,3 +160,6 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-sans-serif,s
 header{display:flex;align-items:center;gap:.7rem;padding:.9rem 1.2rem;border-bottom:1px solid var(--line);
 background:radial-gradient(80% 160% at 100% 0,rgba(181,35,46,.25),transparent 60%),var(--bg)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:p 2s infinite}
+@keyframes p{50%{opacity:.4}}
+header h1{font-size:1rem;letter-spacing:.22em;text-transform:uppercase;margin:0;font-family:var(--mono)}
+header .tag{font-family:var(--mono);font-size:.7rem;color:var(--faint);margin-left:auto}
