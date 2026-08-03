@@ -145,3 +145,6 @@ def build_app():
 def run(host="127.0.0.1", port=7979):
     import uvicorn
     print(f"[krypt] SOC dashboard → http://{host}:{port}")
+    uvicorn.run(build_app(), host=host, port=port, log_level="warning")
+
+
