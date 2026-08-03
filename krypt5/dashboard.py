@@ -175,3 +175,6 @@ margin:0 0 .7rem;font-family:var(--mono)}
 input,button{font:inherit;border-radius:8px;border:1px solid var(--line);background:#0e1015;color:var(--fg);padding:.5rem .7rem}
 button{background:var(--red2);border-color:var(--red);color:#fff;cursor:pointer;font-weight:600}
 button:hover{filter:brightness(1.15)} button:disabled{opacity:.5;cursor:default}
+.ctl{display:flex;gap:.5rem;flex-wrap:wrap}.ctl input{flex:1;min-width:140px;font-family:var(--mono)}
+#timeline{font-family:var(--mono);font-size:.78rem;max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:.15rem}
+#timeline .ev{display:flex;gap:.6rem}
