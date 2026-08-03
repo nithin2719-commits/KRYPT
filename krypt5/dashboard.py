@@ -166,3 +166,6 @@ header .tag{font-family:var(--mono);font-size:.7rem;color:var(--faint);margin-le
 .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:1rem;padding:1rem 1.2rem;max-width:1200px;margin:0 auto}
 @media(max-width:820px){.grid{grid-template-columns:1fr}}
 .card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:1rem}
+.card h2{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);
+margin:0 0 .7rem;font-family:var(--mono)}
+.row{display:flex;gap:.5rem;align-items:center;margin:.3rem 0;font-family:var(--mono);font-size:.82rem}
