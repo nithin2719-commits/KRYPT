@@ -169,3 +169,6 @@ header .tag{font-family:var(--mono);font-size:.7rem;color:var(--faint);margin-le
 .card h2{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);
 margin:0 0 .7rem;font-family:var(--mono)}
 .row{display:flex;gap:.5rem;align-items:center;margin:.3rem 0;font-family:var(--mono);font-size:.82rem}
+.pill{font-family:var(--mono);font-size:.66rem;padding:.15rem .5rem;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
+.pill.ready{color:#06140e;background:var(--green)} .pill.off{color:var(--faint)}
+.pill.cool{color:var(--amber);border-color:rgba(255,178,62,.4)}
