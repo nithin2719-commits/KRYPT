@@ -154,3 +154,6 @@ _PAGE = r"""<!doctype html><html lang=en><head><meta charset=utf-8>
 <style>
 :root{--bg:#0a0b0e;--panel:#13151b;--line:#242834;--fg:#e7ebf2;--muted:#8a93a6;
 --faint:#5b6475;--red:#ff4d4d;--red2:#b5232e;--green:#36d399;--amber:#ffb23e;--cyan:#4cc9f0;
+--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-sans-serif,system-ui,sans-serif}
