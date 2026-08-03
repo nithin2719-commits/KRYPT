@@ -178,3 +178,6 @@ button:hover{filter:brightness(1.15)} button:disabled{opacity:.5;cursor:default}
 .ctl{display:flex;gap:.5rem;flex-wrap:wrap}.ctl input{flex:1;min-width:140px;font-family:var(--mono)}
 #timeline{font-family:var(--mono);font-size:.78rem;max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:.15rem}
 #timeline .ev{display:flex;gap:.6rem}
+#timeline .k{color:var(--cyan);min-width:120px}
+#timeline .k.verified,#timeline .k.done,#timeline .k.plan-verified{color:var(--green)}
+#timeline .k.error,#timeline .k.plan-reject,#timeline .k.filtered{color:var(--red)}
