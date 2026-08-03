@@ -136,3 +136,6 @@ def build_app():
             return JSONResponse({"error": "a run is already in progress"}, status_code=409)
         prefix = (body or {}).get("prefix", "")
         use_mcp = bool((body or {}).get("mcp", True))
+        threading.Thread(target=_run_solve, args=(path, prefix, use_mcp), daemon=True).start()
+        return {"started": True, "path": path}
+
