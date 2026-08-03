@@ -181,3 +181,6 @@ button:hover{filter:brightness(1.15)} button:disabled{opacity:.5;cursor:default}
 #timeline .k{color:var(--cyan);min-width:120px}
 #timeline .k.verified,#timeline .k.done,#timeline .k.plan-verified{color:var(--green)}
 #timeline .k.error,#timeline .k.plan-reject,#timeline .k.filtered{color:var(--red)}
+#timeline .k.plan-escalate,#timeline .k.plan-budget,#timeline .k.plan-pivot{color:var(--amber)}
+#timeline .d{color:var(--muted);word-break:break-word}
+.flag{font-family:var(--mono);background:#0e1015;border:1px solid var(--green);border-radius:8px;
