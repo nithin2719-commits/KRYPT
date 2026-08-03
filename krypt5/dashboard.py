@@ -163,3 +163,6 @@ background:radial-gradient(80% 160% at 100% 0,rgba(181,35,46,.25),transparent 60
 @keyframes p{50%{opacity:.4}}
 header h1{font-size:1rem;letter-spacing:.22em;text-transform:uppercase;margin:0;font-family:var(--mono)}
 header .tag{font-family:var(--mono);font-size:.7rem;color:var(--faint);margin-left:auto}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:1rem;padding:1rem 1.2rem;max-width:1200px;margin:0 auto}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:1rem}
