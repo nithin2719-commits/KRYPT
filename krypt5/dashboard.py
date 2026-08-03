@@ -157,3 +157,6 @@ _PAGE = r"""<!doctype html><html lang=en><head><meta charset=utf-8>
 --mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-sans-serif,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:.7rem;padding:.9rem 1.2rem;border-bottom:1px solid var(--line);
+background:radial-gradient(80% 160% at 100% 0,rgba(181,35,46,.25),transparent 60%),var(--bg)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:p 2s infinite}
