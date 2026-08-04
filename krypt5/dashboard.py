@@ -190,3 +190,6 @@ padding:.6rem .8rem;color:var(--green);margin-top:.6rem;display:none}
 table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.76rem}
 td,th{text-align:left;padding:.35rem .4rem;border-bottom:1px solid var(--line)}
 th{color:var(--faint);font-weight:400}
+.muted{color:var(--faint);font-size:.76rem;font-family:var(--mono)}
+</style></head><body>
+<header><span class=dot></span><h1>KRYPT · SOC</h1><span class=tag id=clock></span></header>
