@@ -214,3 +214,6 @@ th{color:var(--faint);font-weight:400}
     <div class=card><h2>Brains</h2><div id=roster></div></div>
     <div class=card><h2>MCP servers</h2><div id=mcp></div></div>
     <div class=card><h2>Memory</h2><div id=mem></div></div>
+    <div class=card><h2>Recent solves</h2><div id=solves class=muted></div></div>
+  </div>
+</div>
