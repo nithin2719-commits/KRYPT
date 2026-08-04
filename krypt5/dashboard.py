@@ -205,3 +205,6 @@ th{color:var(--faint);font-weight:400}
       <div class=flag id=flag></div>
       <div id=timeline style="margin-top:.7rem"><span class=muted>idle — enter a challenge directory and hit Solve</span></div>
     </div>
+    <div class=card>
+      <h2>Evaluation (A–E)</h2>
+      <div id=evalbox><span class=muted>run <code>krypt eval</code> to populate</span></div>
