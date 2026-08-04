@@ -211,3 +211,6 @@ th{color:var(--faint);font-weight:400}
     </div>
   </div>
   <div style="display:flex;flex-direction:column;gap:1rem">
+    <div class=card><h2>Brains</h2><div id=roster></div></div>
+    <div class=card><h2>MCP servers</h2><div id=mcp></div></div>
+    <div class=card><h2>Memory</h2><div id=mem></div></div>
