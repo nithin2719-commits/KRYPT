@@ -220,3 +220,6 @@ th{color:var(--faint);font-weight:400}
 <script>
 const $=s=>document.querySelector(s);
 setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString(),1000);
+async function solve(){
+  const path=$('#path').value.trim(); if(!path)return;
+  $('#go').disabled=true; $('#flag').style.display='none';
