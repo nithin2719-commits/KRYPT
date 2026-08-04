@@ -208,3 +208,6 @@ th{color:var(--faint);font-weight:400}
     <div class=card>
       <h2>Evaluation (A–E)</h2>
       <div id=evalbox><span class=muted>run <code>krypt eval</code> to populate</span></div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:1rem">
