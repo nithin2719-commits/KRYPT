@@ -187,3 +187,6 @@ button:hover{filter:brightness(1.15)} button:disabled{opacity:.5;cursor:default}
 padding:.6rem .8rem;color:var(--green);margin-top:.6rem;display:none}
 .kv{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.82rem;color:var(--muted);padding:.2rem 0}
 .kv b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.76rem}
+td,th{text-align:left;padding:.35rem .4rem;border-bottom:1px solid var(--line)}
+th{color:var(--faint);font-weight:400}
