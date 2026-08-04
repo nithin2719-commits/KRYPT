@@ -184,3 +184,6 @@ button:hover{filter:brightness(1.15)} button:disabled{opacity:.5;cursor:default}
 #timeline .k.plan-escalate,#timeline .k.plan-budget,#timeline .k.plan-pivot{color:var(--amber)}
 #timeline .d{color:var(--muted);word-break:break-word}
 .flag{font-family:var(--mono);background:#0e1015;border:1px solid var(--green);border-radius:8px;
+padding:.6rem .8rem;color:var(--green);margin-top:.6rem;display:none}
+.kv{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.82rem;color:var(--muted);padding:.2rem 0}
+.kv b{color:var(--fg)}
