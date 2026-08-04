@@ -196,3 +196,6 @@ th{color:var(--faint);font-weight:400}
 <div class=grid>
   <div style="display:flex;flex-direction:column;gap:1rem">
     <div class=card>
+      <h2>Active investigation</h2>
+      <div class=ctl>
+        <input id=path placeholder="/path/to/challenge_dir">
