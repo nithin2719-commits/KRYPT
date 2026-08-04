@@ -217,3 +217,6 @@ th{color:var(--faint);font-weight:400}
     <div class=card><h2>Recent solves</h2><div id=solves class=muted></div></div>
   </div>
 </div>
+<script>
+const $=s=>document.querySelector(s);
+setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString(),1000);
