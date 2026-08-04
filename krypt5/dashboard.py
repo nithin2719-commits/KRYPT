@@ -193,3 +193,6 @@ th{color:var(--faint);font-weight:400}
 .muted{color:var(--faint);font-size:.76rem;font-family:var(--mono)}
 </style></head><body>
 <header><span class=dot></span><h1>KRYPT · SOC</h1><span class=tag id=clock></span></header>
+<div class=grid>
+  <div style="display:flex;flex-direction:column;gap:1rem">
+    <div class=card>
