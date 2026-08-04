@@ -202,3 +202,6 @@ th{color:var(--faint);font-weight:400}
         <input id=prefix placeholder="flag" style="max-width:90px;flex:0 0 90px">
         <button id=go onclick=solve()>Solve</button>
       </div>
+      <div class=flag id=flag></div>
+      <div id=timeline style="margin-top:.7rem"><span class=muted>idle — enter a challenge directory and hit Solve</span></div>
+    </div>
