@@ -199,3 +199,6 @@ th{color:var(--faint);font-weight:400}
       <h2>Active investigation</h2>
       <div class=ctl>
         <input id=path placeholder="/path/to/challenge_dir">
+        <input id=prefix placeholder="flag" style="max-width:90px;flex:0 0 90px">
+        <button id=go onclick=solve()>Solve</button>
+      </div>
