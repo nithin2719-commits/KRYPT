@@ -226,3 +226,6 @@ async function solve(){
   const r=await fetch('/api/solve',{method:'POST',headers:{'content-type':'application/json'},
     body:JSON.stringify({path,prefix:$('#prefix').value.trim(),mcp:true})});
   const j=await r.json(); if(j.error){alert(j.error);$('#go').disabled=false;}
+}
+async function poll(){
+  try{
