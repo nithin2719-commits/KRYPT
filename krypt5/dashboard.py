@@ -235,3 +235,6 @@ async function poll(){
       `<div class=ev><span class="k ${e.kind}">${e.kind}</span><span class=d>${esc(e.detail)}</span></div>`).join('');
       tl.scrollTop=tl.scrollHeight;}
     $('#go').disabled=ev.running;
+    if(ev.result&&ev.result.flag){const f=$('#flag');f.style.display='block';
+      f.textContent='✓ '+ev.result.flag+'  ['+(ev.result.method||'')+' · verified='+ev.result.verified+']';}
+  }catch(e){}
