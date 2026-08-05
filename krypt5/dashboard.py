@@ -244,3 +244,6 @@ async function poll(){
       const cls=p.status==='ready'?'ready':(p.status.startsWith('cooldown')?'cool':'off');
       return `<div class=row><span class="pill ${cls}">${p.status}</span><span>${p.name}</span></div>`}).join('');
     $('#mcp').innerHTML=Object.keys(s.mcp).length?Object.entries(s.mcp).map(([k,v])=>
+      `<div class=row><span class="pill ready">${v} tools</span><span>${k}</span></div>`).join('')
+      :'<span class=muted>hub not connected (connects on first solve)</span>';
+    const m=s.memory||{};
