@@ -232,3 +232,6 @@ async function poll(){
     const ev=await (await fetch('/api/events')).json();
     const tl=$('#timeline');
     if(ev.events.length){tl.innerHTML=ev.events.map(e=>
+      `<div class=ev><span class="k ${e.kind}">${e.kind}</span><span class=d>${esc(e.detail)}</span></div>`).join('');
+      tl.scrollTop=tl.scrollHeight;}
+    $('#go').disabled=ev.running;
