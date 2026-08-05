@@ -238,3 +238,6 @@ async function poll(){
     if(ev.result&&ev.result.flag){const f=$('#flag');f.style.display='block';
       f.textContent='✓ '+ev.result.flag+'  ['+(ev.result.method||'')+' · verified='+ev.result.verified+']';}
   }catch(e){}
+  try{
+    const s=await (await fetch('/api/state')).json();
+    $('#roster').innerHTML=s.roster.slice(0,14).map(p=>{
