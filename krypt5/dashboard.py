@@ -229,3 +229,6 @@ async function solve(){
 }
 async function poll(){
   try{
+    const ev=await (await fetch('/api/events')).json();
+    const tl=$('#timeline');
+    if(ev.events.length){tl.innerHTML=ev.events.map(e=>
