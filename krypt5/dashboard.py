@@ -241,3 +241,6 @@ async function poll(){
   try{
     const s=await (await fetch('/api/state')).json();
     $('#roster').innerHTML=s.roster.slice(0,14).map(p=>{
+      const cls=p.status==='ready'?'ready':(p.status.startsWith('cooldown')?'cool':'off');
+      return `<div class=row><span class="pill ${cls}">${p.status}</span><span>${p.name}</span></div>`}).join('');
+    $('#mcp').innerHTML=Object.keys(s.mcp).length?Object.entries(s.mcp).map(([k,v])=>
