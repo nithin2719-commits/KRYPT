@@ -247,3 +247,6 @@ async function poll(){
       `<div class=row><span class="pill ready">${v} tools</span><span>${k}</span></div>`).join('')
       :'<span class=muted>hub not connected (connects on first solve)</span>';
     const m=s.memory||{};
+    $('#mem').innerHTML=`<div class=kv><span>episodic</span><b>${m.episodic||0}</b></div>
+      <div class=kv><span>solved</span><b>${m.solved||0}</b></div>
+      <div class=kv><span>procedural</span><b>${m.procedural||0}</b></div>
