@@ -262,3 +262,6 @@ async function poll(){
       (cold ${e.memory_warm.cold_s.toFixed(1)}s → warm ${e.memory_warm.warm_s.toFixed(2)}s)</div>`;}
   }catch(e){}
 }
+function esc(s){return (s+'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+poll(); setInterval(poll,1500);
+</script></body></html>"""
