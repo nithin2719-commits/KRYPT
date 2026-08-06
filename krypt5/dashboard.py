@@ -259,3 +259,6 @@ async function poll(){
       e.configs.map(c=>`<tr><td>${c.name}</td><td>${c.label}</td><td>${c.solved}/${c.total}</td>
       <td>${c.flags}</td><td>${c.seconds}s</td></tr>`).join('')+`</table>
       <div class=muted style=margin-top:.4rem>memory resume: ${e.memory_warm.resumed} instant
+      (cold ${e.memory_warm.cold_s.toFixed(1)}s → warm ${e.memory_warm.warm_s.toFixed(2)}s)</div>`;}
+  }catch(e){}
+}
