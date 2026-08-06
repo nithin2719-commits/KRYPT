@@ -7,3 +7,6 @@ solve rate plus time/attempts, with leakage guards:
     contaminates another or the real store.
   * The challenge set is SYNTHETIC with known flags, generated fresh each run — it
     cannot be in any model's training data (the leakage problem CTFusion warns about).
+  * A "solve" counts only when the planner/solver returns a flag that VERIFIES and
+    equals the known ground truth. A decoy-only challenge must NOT be "solved".
+
