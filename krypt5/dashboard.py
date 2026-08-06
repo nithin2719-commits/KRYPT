@@ -253,3 +253,6 @@ async function poll(){
       <div class=kv><span>semantic</span><b>${m.semantic||0}</b></div>`
       +((m.top||[]).map(t=>`<div class=kv><span>${t.category}·${t.technique}</span><b>×${t.wins}</b></div>`).join(''));
     $('#solves').innerHTML=s.solves.length?s.solves.map(esc).join('<br>'):'none yet';
+    if(s.eval){const e=s.eval;
+      $('#evalbox').innerHTML=`<div class=muted>seed ${e.seed} · ${e.brain}</div>
+      <table><tr><th>cfg</th><th>architecture</th><th>solved</th><th>flags</th><th>time</th></tr>`+
