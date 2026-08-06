@@ -10,3 +10,6 @@ solve rate plus time/attempts, with leakage guards:
   * A "solve" counts only when the planner/solver returns a flag that VERIFIES and
     equals the known ground truth. A decoy-only challenge must NOT be "solved".
 
+Configs:
+  A  single-model · single-agent   (flat solve, 1 pinned brain)
+  B  single-model · multi-agent    (planner, 1 pinned brain)
