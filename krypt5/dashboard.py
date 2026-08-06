@@ -250,3 +250,6 @@ async function poll(){
     $('#mem').innerHTML=`<div class=kv><span>episodic</span><b>${m.episodic||0}</b></div>
       <div class=kv><span>solved</span><b>${m.solved||0}</b></div>
       <div class=kv><span>procedural</span><b>${m.procedural||0}</b></div>
+      <div class=kv><span>semantic</span><b>${m.semantic||0}</b></div>`
+      +((m.top||[]).map(t=>`<div class=kv><span>${t.category}·${t.technique}</span><b>×${t.wins}</b></div>`).join(''));
+    $('#solves').innerHTML=s.solves.length?s.solves.map(esc).join('<br>'):'none yet';
