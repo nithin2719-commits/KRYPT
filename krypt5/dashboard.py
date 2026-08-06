@@ -256,3 +256,6 @@ async function poll(){
     if(s.eval){const e=s.eval;
       $('#evalbox').innerHTML=`<div class=muted>seed ${e.seed} · ${e.brain}</div>
       <table><tr><th>cfg</th><th>architecture</th><th>solved</th><th>flags</th><th>time</th></tr>`+
+      e.configs.map(c=>`<tr><td>${c.name}</td><td>${c.label}</td><td>${c.solved}/${c.total}</td>
+      <td>${c.flags}</td><td>${c.seconds}s</td></tr>`).join('')+`</table>
+      <div class=muted style=margin-top:.4rem>memory resume: ${e.memory_warm.resumed} instant
