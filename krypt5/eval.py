@@ -4,3 +4,6 @@ Compares the architectures the spec asks for and reports GENUINE (verified-only)
 solve rate plus time/attempts, with leakage guards:
 
   * Each config runs against a FRESH in-memory Memory (":memory:") so no run
+    contaminates another or the real store.
+  * The challenge set is SYNTHETIC with known flags, generated fresh each run — it
+    cannot be in any model's training data (the leakage problem CTFusion warns about).
