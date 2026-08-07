@@ -64,3 +64,6 @@ def make_challenges(seed: int = 0) -> list[Challenge]:
 
     f1 = f"flag{{plain_{rng.randint(1000,9999)}}}"
     out.append(Challenge("flag-in-file", "The flag is in the notes.", "flag", f1,
+                         lambda d, f=f1: _w(d, "notes.txt", f"nothing to see... {f}\n")))
+
+    f2 = f"flag{{ladder_{rng.randint(1000,9999)}}}"
