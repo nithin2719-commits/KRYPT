@@ -19,3 +19,6 @@ Configs:
 
 The deterministic pre-pass (auto-extract / decode-ladder / RSA) solves the textbook
 set without a brain, so the harness runs fast and offline by default; pass real
+brains to exercise the agent loop. E also runs a WARM pass to show memory resume.
+"""
+from __future__ import annotations
