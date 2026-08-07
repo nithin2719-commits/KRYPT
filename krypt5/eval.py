@@ -70,3 +70,6 @@ def make_challenges(seed: int = 0) -> list[Challenge]:
     enc = base64.b64encode(base64.b64encode(f2.encode())).decode()
     out.append(Challenge("decode-ladder", "Decode it.", "flag", f2,
                          lambda d, e=enc: _w(d, "cipher.txt", e)))
+
+    # repeating-key (multi-byte) XOR — deterministic crib recovery from the known prefix
+    f_rx = f"flag{{repeating_key_xor_{rng.randint(1000,9999)}}}"
