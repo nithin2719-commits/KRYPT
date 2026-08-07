@@ -58,3 +58,6 @@ def _w(d, name, data):
 
 def make_challenges(seed: int = 0) -> list[Challenge]:
     import random
+    import sympy
+    rng = random.Random(1000 + seed)
+    out = []
