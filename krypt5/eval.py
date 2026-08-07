@@ -49,3 +49,6 @@ class Challenge:
     flag: str          # ground truth ("" for a decoy-only challenge that must fail)
     build: object      # callable(dir) -> None
 
+
+def _w(d, name, data):
+    mode = "wb" if isinstance(data, bytes) else "w"
