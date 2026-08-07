@@ -13,3 +13,6 @@ solve rate plus time/attempts, with leakage guards:
 Configs:
   A  single-model · single-agent   (flat solve, 1 pinned brain)
   B  single-model · multi-agent    (planner, 1 pinned brain)
+  C  multi-model  · single-agent   (flat solve, full failover)
+  D  multi-model  · multi-agent    (planner, full failover)
+  E  dynamic planner + escalation + memory (planner + persistent memory + budget)
