@@ -46,3 +46,6 @@ class Challenge:
     name: str
     desc: str
     prefix: str
+    flag: str          # ground truth ("" for a decoy-only challenge that must fail)
+    build: object      # callable(dir) -> None
+
