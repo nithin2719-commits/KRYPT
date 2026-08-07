@@ -16,3 +16,6 @@ Configs:
   C  multi-model  · single-agent   (flat solve, full failover)
   D  multi-model  · multi-agent    (planner, full failover)
   E  dynamic planner + escalation + memory (planner + persistent memory + budget)
+
+The deterministic pre-pass (auto-extract / decode-ladder / RSA) solves the textbook
+set without a brain, so the harness runs fast and offline by default; pass real
