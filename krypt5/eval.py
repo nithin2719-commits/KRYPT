@@ -52,3 +52,6 @@ class Challenge:
 
 def _w(d, name, data):
     mode = "wb" if isinstance(data, bytes) else "w"
+    with open(os.path.join(d, name), mode) as f:
+        f.write(data)
+
