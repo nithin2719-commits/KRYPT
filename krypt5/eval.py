@@ -55,3 +55,6 @@ def _w(d, name, data):
     with open(os.path.join(d, name), mode) as f:
         f.write(data)
 
+
+def make_challenges(seed: int = 0) -> list[Challenge]:
+    import random
