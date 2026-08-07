@@ -28,3 +28,6 @@ import json
 import os
 import tempfile
 import time
+from dataclasses import dataclass, field
+
+from Crypto.Util.number import getPrime, bytes_to_long
