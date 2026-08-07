@@ -61,3 +61,6 @@ def make_challenges(seed: int = 0) -> list[Challenge]:
     import sympy
     rng = random.Random(1000 + seed)
     out = []
+
+    f1 = f"flag{{plain_{rng.randint(1000,9999)}}}"
+    out.append(Challenge("flag-in-file", "The flag is in the notes.", "flag", f1,
