@@ -43,3 +43,6 @@ from .router import Router
 # ---------------------------------------------------------------------------
 @dataclass
 class Challenge:
+    name: str
+    desc: str
+    prefix: str
