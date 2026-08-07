@@ -40,3 +40,6 @@ from .router import Router
 
 # ---------------------------------------------------------------------------
 # synthetic challenge set (known flags, generated fresh → leakage-free)
+# ---------------------------------------------------------------------------
+@dataclass
+class Challenge:
