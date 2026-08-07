@@ -67,3 +67,6 @@ def make_challenges(seed: int = 0) -> list[Challenge]:
                          lambda d, f=f1: _w(d, "notes.txt", f"nothing to see... {f}\n")))
 
     f2 = f"flag{{ladder_{rng.randint(1000,9999)}}}"
+    enc = base64.b64encode(base64.b64encode(f2.encode())).decode()
+    out.append(Challenge("decode-ladder", "Decode it.", "flag", f2,
+                         lambda d, e=enc: _w(d, "cipher.txt", e)))
