@@ -37,3 +37,6 @@ from .budget import Budget
 from .memory import Memory
 from .router import Router
 
+
+# ---------------------------------------------------------------------------
+# synthetic challenge set (known flags, generated fresh → leakage-free)
