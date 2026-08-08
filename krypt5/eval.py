@@ -76,3 +76,6 @@ def make_challenges(seed: int = 0) -> list[Challenge]:
     rkey = b"ORBIT"
     rx = bytes(b ^ rkey[i % len(rkey)] for i, b in enumerate(f_rx.encode()))
     out.append(Challenge("repeating-xor", "Recover the intercepted message.", "flag", f_rx,
+                         lambda d, rx=rx: _w(d, "intercept.bin", rx)))
+
+    f3 = f"flag{{rsa_{rng.randint(1000,9999)}}}"
