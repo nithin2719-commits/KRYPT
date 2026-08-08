@@ -112,3 +112,6 @@ class ConfigReport:
     label: str
     outcomes: list = field(default_factory=list)
 
+    @property
+    def solved(self):
+        return sum(1 for o in self.outcomes if o.solved or o.correct_refusal)
