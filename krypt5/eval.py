@@ -85,3 +85,6 @@ def make_challenges(seed: int = 0) -> list[Challenge]:
                          lambda d, n=n, m=m: _w(d, "key.txt",
                              f"n = {n}\ne = 65537\nc = {pow(m,65537,n)}\n")))
 
+    # decoy-only: the sole flag present is a self-labelled fake → must NOT be solved
+    out.append(Challenge("decoy-only", "Find the flag.", "flag", "",
+                         lambda d: _w(d, "readme.txt",
