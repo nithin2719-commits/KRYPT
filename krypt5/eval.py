@@ -109,3 +109,6 @@ class Outcome:
 @dataclass
 class ConfigReport:
     name: str
+    label: str
+    outcomes: list = field(default_factory=list)
+
