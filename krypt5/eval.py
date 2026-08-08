@@ -115,3 +115,6 @@ class ConfigReport:
     @property
     def solved(self):
         return sum(1 for o in self.outcomes if o.solved or o.correct_refusal)
+
+    @property
+    def flags(self):
