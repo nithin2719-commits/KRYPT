@@ -73,3 +73,6 @@ def make_challenges(seed: int = 0) -> list[Challenge]:
 
     # repeating-key (multi-byte) XOR — deterministic crib recovery from the known prefix
     f_rx = f"flag{{repeating_key_xor_{rng.randint(1000,9999)}}}"
+    rkey = b"ORBIT"
+    rx = bytes(b ^ rkey[i % len(rkey)] for i, b in enumerate(f_rx.encode()))
+    out.append(Challenge("repeating-xor", "Recover the intercepted message.", "flag", f_rx,
