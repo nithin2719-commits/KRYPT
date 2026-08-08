@@ -100,3 +100,6 @@ class Outcome:
     challenge: str
     solved: bool          # verified AND equals ground truth
     correct_refusal: bool  # decoy-only correctly NOT solved
+    seconds: float
+    attempts: int
+    flag: str = ""
