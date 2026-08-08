@@ -79,3 +79,6 @@ def make_challenges(seed: int = 0) -> list[Challenge]:
                          lambda d, rx=rx: _w(d, "intercept.bin", rx)))
 
     f3 = f"flag{{rsa_{rng.randint(1000,9999)}}}"
+    m = bytes_to_long(f3.encode())
+    p = getPrime(512); q = sympy.nextprime(p + rng.randint(2, 1 << 13)); n = p * q
+    out.append(Challenge("rsa-fermat", "Recover the RSA message.", "flag", f3,
