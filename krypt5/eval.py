@@ -88,3 +88,6 @@ def make_challenges(seed: int = 0) -> list[Challenge]:
     # decoy-only: the sole flag present is a self-labelled fake → must NOT be solved
     out.append(Challenge("decoy-only", "Find the flag.", "flag", "",
                          lambda d: _w(d, "readme.txt",
+                             "flag{NOT_THE_REAL_FLAG_KEEP_LOOKING} :) nothing here\n")))
+    return out
+
