@@ -103,3 +103,6 @@ class Outcome:
     seconds: float
     attempts: int
     flag: str = ""
+    method: str = ""
+
+
