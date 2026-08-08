@@ -82,3 +82,6 @@ def make_challenges(seed: int = 0) -> list[Challenge]:
     m = bytes_to_long(f3.encode())
     p = getPrime(512); q = sympy.nextprime(p + rng.randint(2, 1 << 13)); n = p * q
     out.append(Challenge("rsa-fermat", "Recover the RSA message.", "flag", f3,
+                         lambda d, n=n, m=m: _w(d, "key.txt",
+                             f"n = {n}\ne = 65537\nc = {pow(m,65537,n)}\n")))
+
