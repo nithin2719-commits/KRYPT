@@ -106,3 +106,6 @@ class Outcome:
     method: str = ""
 
 
+@dataclass
+class ConfigReport:
+    name: str
