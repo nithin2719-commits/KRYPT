@@ -124,3 +124,6 @@ class ConfigReport:
     def total(self):
         return len(self.outcomes)
 
+    @property
+    def seconds(self):
+        return sum(o.seconds for o in self.outcomes)
