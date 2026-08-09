@@ -133,3 +133,6 @@ def _prep(ch: Challenge) -> str:
     d = tempfile.mkdtemp(prefix=f"eval_{ch.name}_")
     ch.build(d)
     return d
+
+
+def _score(ch: Challenge, flag, method, t, attempts) -> Outcome:
