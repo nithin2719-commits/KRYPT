@@ -118,3 +118,6 @@ class ConfigReport:
 
     @property
     def flags(self):
+        return sum(1 for o in self.outcomes if o.solved)
+
+    @property
