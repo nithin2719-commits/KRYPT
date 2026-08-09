@@ -142,3 +142,6 @@ def _score(ch: Challenge, flag, method, t, attempts) -> Outcome:
     ok = (flag is not None and flag == ch.flag)
     return Outcome(ch.name, ok, correct_refusal=False, seconds=t,
                    attempts=attempts, flag=flag or "", method=method)
+
+
+def run_config(name, label, challenges, router, *, use_planner, pin, with_memory,
