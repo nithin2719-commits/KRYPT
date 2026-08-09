@@ -145,3 +145,6 @@ def _score(ch: Challenge, flag, method, t, attempts) -> Outcome:
 
 
 def run_config(name, label, challenges, router, *, use_planner, pin, with_memory,
+               hub=None) -> ConfigReport:
+    rep = ConfigReport(name, label)
+    for ch in challenges:
