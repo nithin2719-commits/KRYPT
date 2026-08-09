@@ -151,3 +151,6 @@ def run_config(name, label, challenges, router, *, use_planner, pin, with_memory
         d = _prep(ch)
         if pin:
             router.pin(pin)
+        t0 = time.time()
+        try:
+            if use_planner:
