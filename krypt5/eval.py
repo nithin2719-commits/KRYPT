@@ -121,3 +121,6 @@ class ConfigReport:
         return sum(1 for o in self.outcomes if o.solved)
 
     @property
+    def total(self):
+        return len(self.outcomes)
+
