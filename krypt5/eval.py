@@ -127,3 +127,6 @@ class ConfigReport:
     @property
     def seconds(self):
         return sum(o.seconds for o in self.outcomes)
+
+
+def _prep(ch: Challenge) -> str:
