@@ -154,3 +154,6 @@ def run_config(name, label, challenges, router, *, use_planner, pin, with_memory
         t0 = time.time()
         try:
             if use_planner:
+                mem = Memory(":memory:") if with_memory else None
+                res = planner.run(ch.desc, d, router, expect_prefix=ch.prefix, hub=hub,
+                                  max_attempts=4, steps_per_attempt=4, memory=mem,
