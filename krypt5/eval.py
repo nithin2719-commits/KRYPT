@@ -178,3 +178,6 @@ class _OfflineRouter:
     deterministic layer (auto-extract / ladder / RSA) runs; anything that would need
     a model simply isn't solved. Pass `offline=False` to exercise the real brains."""
     pinned = None
+    providers = []
+    def chat(self, *a, **k):
+        raise RuntimeError("offline eval: no brain")
