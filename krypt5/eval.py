@@ -184,3 +184,6 @@ class _OfflineRouter:
     def pin(self, *a, **k):
         return False
 
+
+def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -> dict:
+    """Run configs A–E on a fresh synthetic set. Offline (default) uses no brains —
