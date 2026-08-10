@@ -199,3 +199,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
         ("D", "multi-model · multi-agent", dict(use_planner=True, pin=None, with_memory=False)),
         ("E", "dynamic planner + escalation + memory", dict(use_planner=True, pin=None, with_memory=True)),
     ]
+    reports = []
+    for cname, label, kw in configs:
+        rep = run_config(cname, label, challenges, router, hub=hub, **kw)
