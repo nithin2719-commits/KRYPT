@@ -160,3 +160,6 @@ def run_config(name, label, challenges, router, *, use_planner, pin, with_memory
                                   budget=Budget(max_attempts=4, max_seconds=120))
                 flag, method, att = res.flag, res.method, res.attempts
                 if mem:
+                    mem.close()
+            else:
+                r = agent.solve(ch.desc, d, router, expect_prefix=ch.prefix,
