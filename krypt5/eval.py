@@ -187,3 +187,6 @@ class _OfflineRouter:
 
 def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -> dict:
     """Run configs A–E on a fresh synthetic set. Offline (default) uses no brains —
+    fast and reproducible, comparing the deterministic layer + planner verification +
+    memory. `offline=False` uses the live Router to exercise the full agent loop."""
+    challenges = make_challenges(seed)
