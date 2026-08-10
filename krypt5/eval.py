@@ -196,3 +196,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
         ("A", "single-model · single-agent", dict(use_planner=False, pin=pin, with_memory=False)),
         ("B", "single-model · multi-agent", dict(use_planner=True, pin=pin, with_memory=False)),
         ("C", "multi-model · single-agent", dict(use_planner=False, pin=None, with_memory=False)),
+        ("D", "multi-model · multi-agent", dict(use_planner=True, pin=None, with_memory=False)),
+        ("E", "dynamic planner + escalation + memory", dict(use_planner=True, pin=None, with_memory=True)),
+    ]
