@@ -175,3 +175,6 @@ def run_config(name, label, challenges, router, *, use_planner, pin, with_memory
 
 class _OfflineRouter:
     """A no-brain router so the harness is fast and reproducible: only the
+    deterministic layer (auto-extract / ladder / RSA) runs; anything that would need
+    a model simply isn't solved. Pass `offline=False` to exercise the real brains."""
+    pinned = None
