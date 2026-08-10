@@ -163,3 +163,6 @@ def run_config(name, label, challenges, router, *, use_planner, pin, with_memory
                     mem.close()
             else:
                 r = agent.solve(ch.desc, d, router, expect_prefix=ch.prefix,
+                                max_steps=6, hub=hub)
+                flag, method, att = r.flag, r.method, 1
+        except Exception:
