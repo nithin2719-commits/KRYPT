@@ -169,3 +169,6 @@ def run_config(name, label, challenges, router, *, use_planner, pin, with_memory
             flag, method, att = None, "error", 0
         finally:
             router.pin(None)
+        rep.outcomes.append(_score(ch, flag, method, time.time() - t0, att))
+    return rep
+
