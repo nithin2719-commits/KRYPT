@@ -172,3 +172,6 @@ def run_config(name, label, challenges, router, *, use_planner, pin, with_memory
         rep.outcomes.append(_score(ch, flag, method, time.time() - t0, att))
     return rep
 
+
+class _OfflineRouter:
+    """A no-brain router so the harness is fast and reproducible: only the
