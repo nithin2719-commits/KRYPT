@@ -181,3 +181,6 @@ class _OfflineRouter:
     providers = []
     def chat(self, *a, **k):
         raise RuntimeError("offline eval: no brain")
+    def pin(self, *a, **k):
+        return False
+
