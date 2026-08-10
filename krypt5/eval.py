@@ -190,3 +190,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
     fast and reproducible, comparing the deterministic layer + planner verification +
     memory. `offline=False` uses the live Router to exercise the full agent loop."""
     challenges = make_challenges(seed)
+    router = _OfflineRouter() if offline else Router()
+    pin = None if offline else brain
+    configs = [
