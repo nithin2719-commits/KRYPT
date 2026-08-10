@@ -166,3 +166,6 @@ def run_config(name, label, challenges, router, *, use_planner, pin, with_memory
                                 max_steps=6, hub=hub)
                 flag, method, att = r.flag, r.method, 1
         except Exception:
+            flag, method, att = None, "error", 0
+        finally:
+            router.pin(None)
