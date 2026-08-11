@@ -238,3 +238,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
              "outcomes": [vars(o) for o in r.outcomes]}
             for r in reports],
         "memory_warm": warm,
+    }
+    # persist for the dashboard
+    try:
