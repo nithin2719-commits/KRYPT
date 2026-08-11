@@ -214,3 +214,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
         d = _prep(ch)
         t = time.time()
         planner.run(ch.desc, d, router, expect_prefix=ch.prefix, hub=hub,
+                    max_attempts=3, steps_per_attempt=3, memory=mem,
+                    budget=Budget(max_attempts=3))
+        warm["cold_s"] += time.time() - t
