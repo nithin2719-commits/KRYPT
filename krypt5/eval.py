@@ -235,3 +235,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
         "configs": [
             {"name": r.name, "label": r.label, "solved": r.solved, "flags": r.flags,
              "total": r.total, "seconds": round(r.seconds, 2),
+             "outcomes": [vars(o) for o in r.outcomes]}
+            for r in reports],
+        "memory_warm": warm,
