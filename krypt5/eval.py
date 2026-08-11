@@ -208,3 +208,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
     # same challenges — they must resume instantly (demonstrates memory benefit).
     warm = {"cold_s": 0.0, "warm_s": 0.0, "resumed": 0}
     mem = Memory(":memory:")
+    for ch in challenges:
+        if ch.flag == "":
+            continue
