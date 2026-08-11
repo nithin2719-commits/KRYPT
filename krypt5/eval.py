@@ -211,3 +211,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
     for ch in challenges:
         if ch.flag == "":
             continue
+        d = _prep(ch)
+        t = time.time()
+        planner.run(ch.desc, d, router, expect_prefix=ch.prefix, hub=hub,
