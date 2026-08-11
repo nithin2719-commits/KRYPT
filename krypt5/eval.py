@@ -223,3 +223,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
                          max_attempts=3, steps_per_attempt=3, memory=mem,
                          budget=Budget(max_attempts=3))
         warm["warm_s"] += time.time() - t
+        if r2.method == "memory":
+            warm["resumed"] += 1
+    mem.close()
