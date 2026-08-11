@@ -202,3 +202,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
     reports = []
     for cname, label, kw in configs:
         rep = run_config(cname, label, challenges, router, hub=hub, **kw)
+        reports.append(rep)
+
+    # memory WARM pass for E: solve once (cold) into a shared store, then resolve the
