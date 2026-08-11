@@ -232,3 +232,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
         "seed": seed,
         "brain": brain or "(deterministic/failover)",
         "challenges": [c.name for c in challenges],
+        "configs": [
+            {"name": r.name, "label": r.label, "solved": r.solved, "flags": r.flags,
+             "total": r.total, "seconds": round(r.seconds, 2),
