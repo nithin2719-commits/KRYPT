@@ -205,3 +205,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
         reports.append(rep)
 
     # memory WARM pass for E: solve once (cold) into a shared store, then resolve the
+    # same challenges — they must resume instantly (demonstrates memory benefit).
+    warm = {"cold_s": 0.0, "warm_s": 0.0, "resumed": 0}
+    mem = Memory(":memory:")
