@@ -247,3 +247,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
             json.dump(report, f, indent=2)
     except Exception:
         pass
+    return report
+
+
