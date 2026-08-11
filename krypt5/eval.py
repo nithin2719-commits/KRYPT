@@ -229,3 +229,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
 
     report = {
         "ts": time.time(),
+        "seed": seed,
+        "brain": brain or "(deterministic/failover)",
+        "challenges": [c.name for c in challenges],
