@@ -226,3 +226,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
         if r2.method == "memory":
             warm["resumed"] += 1
     mem.close()
+
+    report = {
+        "ts": time.time(),
