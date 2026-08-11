@@ -244,3 +244,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
         out = os.path.expanduser("~/.config/krypt/eval")
         os.makedirs(out, exist_ok=True)
         with open(os.path.join(out, "latest.json"), "w") as f:
+            json.dump(report, f, indent=2)
+    except Exception:
+        pass
