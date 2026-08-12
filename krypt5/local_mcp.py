@@ -13,3 +13,6 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+
+from mcp.server.fastmcp import FastMCP
+
