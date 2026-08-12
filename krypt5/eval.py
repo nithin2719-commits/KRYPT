@@ -259,3 +259,6 @@ def format_report(report: dict) -> str:
         L.append(f"{c['name']:3} {c['label']:38} {c['solved']}/{c['total']:<6} "
                  f"{c['flags']:>5} {c['seconds']:>6.1f}s")
     w = report["memory_warm"]
+    L.append("")
+    L.append(f"memory resume: {w['resumed']} challenges resumed instantly "
+             f"(cold {w['cold_s']:.1f}s → warm {w['warm_s']:.2f}s)")
