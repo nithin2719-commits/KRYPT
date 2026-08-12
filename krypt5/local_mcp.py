@@ -22,3 +22,6 @@ MAX = 8000
 
 def _path(p: str):
     p = os.path.expanduser((p or "").strip().strip("'\""))
+    if not p or not os.path.exists(p):
+        return None
+    return p
