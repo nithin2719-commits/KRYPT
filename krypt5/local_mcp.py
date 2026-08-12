@@ -7,3 +7,6 @@ MCP server. It's our own code (no untrusted repo), commands run with argument
 lists (no shell), paths are validated, and every call is time-bounded.
 
 Run as a stdio MCP server:  python3 local_mcp.py
+"""
+from __future__ import annotations
+
