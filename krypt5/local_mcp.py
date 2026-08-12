@@ -19,3 +19,6 @@ from mcp.server.fastmcp import FastMCP
 mcp = FastMCP("krypt-local")
 MAX = 8000
 
+
+def _path(p: str):
+    p = os.path.expanduser((p or "").strip().strip("'\""))
