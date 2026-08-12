@@ -262,3 +262,4 @@ def format_report(report: dict) -> str:
     L.append("")
     L.append(f"memory resume: {w['resumed']} challenges resumed instantly "
              f"(cold {w['cold_s']:.1f}s → warm {w['warm_s']:.2f}s)")
+    return "\n".join(L)
