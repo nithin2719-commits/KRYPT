@@ -4,3 +4,6 @@
 Wraps CTF tools already installed on the box (strings, file, binwalk, exiftool,
 steghide, zsteg, foremost, xxd) as MCP tools, so KRYPT does not depend on a single
 MCP server. It's our own code (no untrusted repo), commands run with argument
+lists (no shell), paths are validated, and every call is time-bounded.
+
+Run as a stdio MCP server:  python3 local_mcp.py
