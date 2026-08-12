@@ -1,3 +1,6 @@
 #!/usr/bin/env python3
 """KRYPT local-tools MCP server — a trusted, first-party second MCP.
 
+Wraps CTF tools already installed on the box (strings, file, binwalk, exiftool,
+steghide, zsteg, foremost, xxd) as MCP tools, so KRYPT does not depend on a single
+MCP server. It's our own code (no untrusted repo), commands run with argument
