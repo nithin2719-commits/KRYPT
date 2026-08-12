@@ -256,3 +256,6 @@ def format_report(report: dict) -> str:
     L.append(f"{'cfg':3} {'architecture':38} {'solved':>8} {'flags':>6} {'time':>7}")
     L.append("-" * 66)
     for c in report["configs"]:
+        L.append(f"{c['name']:3} {c['label']:38} {c['solved']}/{c['total']:<6} "
+                 f"{c['flags']:>5} {c['seconds']:>6.1f}s")
+    w = report["memory_warm"]
