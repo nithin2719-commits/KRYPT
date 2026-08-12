@@ -253,3 +253,6 @@ def run_eval(brain: str = None, hub=None, seed: int = 0, offline: bool = True) -
 def format_report(report: dict) -> str:
     L = [f"KRYPT eval · seed={report['seed']} · brain={report['brain']}",
          f"challenges: {', '.join(report['challenges'])}", ""]
+    L.append(f"{'cfg':3} {'architecture':38} {'solved':>8} {'flags':>6} {'time':>7}")
+    L.append("-" * 66)
+    for c in report["configs"]:
