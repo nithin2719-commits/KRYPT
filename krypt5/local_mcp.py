@@ -16,3 +16,6 @@ import subprocess
 
 from mcp.server.fastmcp import FastMCP
 
+mcp = FastMCP("krypt-local")
+MAX = 8000
+
