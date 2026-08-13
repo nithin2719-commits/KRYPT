@@ -25,3 +25,6 @@ def _path(p: str):
     if not p or not os.path.exists(p):
         return None
     return p
+
+
+def _run(cmd: list[str], timeout: int = 90) -> str:
