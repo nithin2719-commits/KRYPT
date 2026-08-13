@@ -28,3 +28,6 @@ def _path(p: str):
 
 
 def _run(cmd: list[str], timeout: int = 90) -> str:
+    if not shutil.which(cmd[0]):
+        return f"[{cmd[0]} not installed]"
+    try:
