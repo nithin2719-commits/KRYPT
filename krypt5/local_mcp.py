@@ -52,3 +52,6 @@ def strings_scan(file_path: str, min_len: int = 4) -> str:
 def file_type(file_path: str) -> str:
     """Identify a file's type (`file`)."""
     p = _path(file_path)
+    return _run(["file", "-b", p]) if p else f"no such file: {file_path}"
+
+
