@@ -37,3 +37,6 @@ def _run(cmd: list[str], timeout: int = 90) -> str:
     except Exception as e:
         return f"[error: {e}]"
     out = (r.stdout or "") + (("\n[stderr]\n" + r.stderr) if r.stderr.strip() else "")
+    out = out.strip() or f"[exit {r.returncode}, no output]"
+    return out[:MAX]
+
