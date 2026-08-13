@@ -34,3 +34,6 @@ def _run(cmd: list[str], timeout: int = 90) -> str:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, errors="replace")
     except subprocess.TimeoutExpired:
         return f"[timeout after {timeout}s]"
+    except Exception as e:
+        return f"[error: {e}]"
+    out = (r.stdout or "") + (("\n[stderr]\n" + r.stderr) if r.stderr.strip() else "")
