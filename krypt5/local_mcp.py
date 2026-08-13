@@ -43,3 +43,6 @@ def _run(cmd: list[str], timeout: int = 90) -> str:
 
 @mcp.tool()
 def strings_scan(file_path: str, min_len: int = 4) -> str:
+    """Printable strings in a file (like `strings -n <min_len>`)."""
+    p = _path(file_path)
+    return _run(["strings", "-n", str(max(1, min_len)), p]) if p else f"no such file: {file_path}"
