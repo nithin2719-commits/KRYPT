@@ -61,3 +61,6 @@ def hexdump(file_path: str, length: int = 512) -> str:
     p = _path(file_path)
     return _run(["xxd", "-l", str(max(16, length)), p]) if p else f"no such file: {file_path}"
 
+
+@mcp.tool()
+def binwalk_scan(file_path: str) -> str:
