@@ -31,3 +31,6 @@ def _run(cmd: list[str], timeout: int = 90) -> str:
     if not shutil.which(cmd[0]):
         return f"[{cmd[0]} not installed]"
     try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, errors="replace")
+    except subprocess.TimeoutExpired:
+        return f"[timeout after {timeout}s]"
