@@ -40,3 +40,6 @@ def _run(cmd: list[str], timeout: int = 90) -> str:
     out = out.strip() or f"[exit {r.returncode}, no output]"
     return out[:MAX]
 
+
+@mcp.tool()
+def strings_scan(file_path: str, min_len: int = 4) -> str:
