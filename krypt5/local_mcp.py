@@ -58,3 +58,6 @@ def file_type(file_path: str) -> str:
 @mcp.tool()
 def hexdump(file_path: str, length: int = 512) -> str:
     """Hex + ASCII dump of the first <length> bytes (`xxd`)."""
+    p = _path(file_path)
+    return _run(["xxd", "-l", str(max(16, length)), p]) if p else f"no such file: {file_path}"
+
