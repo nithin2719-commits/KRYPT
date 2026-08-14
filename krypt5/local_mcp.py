@@ -79,3 +79,6 @@ def exif(file_path: str) -> str:
 @mcp.tool()
 def zsteg_scan(file_path: str) -> str:
     """LSB stego scan for PNG/BMP (`zsteg -a`)."""
+    p = _path(file_path)
+    return _run(["zsteg", "-a", p]) if p else f"no such file: {file_path}"
+
