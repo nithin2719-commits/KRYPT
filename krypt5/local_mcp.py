@@ -82,3 +82,6 @@ def zsteg_scan(file_path: str) -> str:
     p = _path(file_path)
     return _run(["zsteg", "-a", p]) if p else f"no such file: {file_path}"
 
+
+@mcp.tool()
+def steghide_extract(file_path: str, passphrase: str = "") -> str:
