@@ -73,3 +73,6 @@ def binwalk_scan(file_path: str) -> str:
 def exif(file_path: str) -> str:
     """Read metadata (`exiftool`) — useful for stego/forensics."""
     p = _path(file_path)
+    return _run(["exiftool", p]) if p else f"no such file: {file_path}"
+
+
