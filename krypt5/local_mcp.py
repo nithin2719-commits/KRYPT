@@ -70,3 +70,6 @@ def binwalk_scan(file_path: str) -> str:
 
 
 @mcp.tool()
+def exif(file_path: str) -> str:
+    """Read metadata (`exiftool`) — useful for stego/forensics."""
+    p = _path(file_path)
