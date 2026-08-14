@@ -88,3 +88,6 @@ def steghide_extract(file_path: str, passphrase: str = "") -> str:
     """Try to extract hidden data with steghide (empty passphrase by default)."""
     p = _path(file_path)
     if not p:
+        return f"no such file: {file_path}"
+    out = f"{p}.steghide_out"
+    r = _run(["steghide", "extract", "-sf", p, "-p", passphrase, "-xf", out, "-f"])
