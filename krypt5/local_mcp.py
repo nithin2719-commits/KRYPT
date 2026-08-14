@@ -85,3 +85,6 @@ def zsteg_scan(file_path: str) -> str:
 
 @mcp.tool()
 def steghide_extract(file_path: str, passphrase: str = "") -> str:
+    """Try to extract hidden data with steghide (empty passphrase by default)."""
+    p = _path(file_path)
+    if not p:
