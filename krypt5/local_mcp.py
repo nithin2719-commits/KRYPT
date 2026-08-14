@@ -67,3 +67,6 @@ def binwalk_scan(file_path: str) -> str:
     """Scan for embedded files/signatures (`binwalk`)."""
     p = _path(file_path)
     return _run(["binwalk", p]) if p else f"no such file: {file_path}"
+
+
+@mcp.tool()
