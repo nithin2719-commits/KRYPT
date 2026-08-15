@@ -127,3 +127,6 @@ def file_metadata(file_path: str) -> str:
             pr = cnt / len(data)
             ent -= pr * math.log2(pr)
     ft = _run(["file", "-b", p])
+    return (f"path: {p}\nsize: {len(data)} bytes\ntype: {ft}\n"
+            f"md5:    {hashlib.md5(data).hexdigest()}\n"
+            f"sha1:   {hashlib.sha1(data).hexdigest()}\n"
