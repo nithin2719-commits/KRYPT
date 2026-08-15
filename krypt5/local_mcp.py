@@ -124,3 +124,6 @@ def file_metadata(file_path: str) -> str:
     ent = 0.0
     for cnt in counts:
         if cnt:
+            pr = cnt / len(data)
+            ent -= pr * math.log2(pr)
+    ft = _run(["file", "-b", p])
