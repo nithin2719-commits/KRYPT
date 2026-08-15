@@ -121,3 +121,6 @@ def file_metadata(file_path: str) -> str:
     counts = [0] * 256
     for b in data:
         counts[b] += 1
+    ent = 0.0
+    for cnt in counts:
+        if cnt:
