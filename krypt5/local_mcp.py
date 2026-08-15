@@ -112,3 +112,6 @@ def carve(file_path: str) -> str:
 def file_metadata(file_path: str) -> str:
     """Size, type, md5/sha1/sha256 and Shannon entropy (entropy ~8.0 ⇒ encrypted/
     compressed/packed). One call for the 'what is this file' question."""
+    import hashlib
+    import math
+    p = _path(file_path)
