@@ -106,3 +106,6 @@ def carve(file_path: str) -> str:
     p = _path(file_path)
     return _run(["binwalk", "-e", "--run-as=root", p], timeout=120) if p else f"no such file: {file_path}"
 
+
+# --- file / forensics evidence tools (typed, validated, bounded) ------------
+@mcp.tool()
