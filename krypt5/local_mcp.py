@@ -103,3 +103,6 @@ def steghide_extract(file_path: str, passphrase: str = "") -> str:
 @mcp.tool()
 def carve(file_path: str) -> str:
     """Carve embedded files out (`binwalk -e`); returns the extraction summary."""
+    p = _path(file_path)
+    return _run(["binwalk", "-e", "--run-as=root", p], timeout=120) if p else f"no such file: {file_path}"
+
