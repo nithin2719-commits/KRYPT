@@ -97,3 +97,6 @@ def steghide_extract(file_path: str, passphrase: str = "") -> str:
             return f"extracted {len(data)} bytes to {out}:\n" + data.decode("utf-8", "replace")
         except Exception as e:
             return f"extracted to {out} ({e})"
+    return r
+
+
