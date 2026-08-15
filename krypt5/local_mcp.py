@@ -115,3 +115,6 @@ def file_metadata(file_path: str) -> str:
     import hashlib
     import math
     p = _path(file_path)
+    if not p:
+        return f"no such file: {file_path}"
+    data = open(p, "rb").read()
