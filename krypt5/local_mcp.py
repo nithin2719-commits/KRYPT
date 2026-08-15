@@ -118,3 +118,6 @@ def file_metadata(file_path: str) -> str:
     if not p:
         return f"no such file: {file_path}"
     data = open(p, "rb").read()
+    counts = [0] * 256
+    for b in data:
+        counts[b] += 1
