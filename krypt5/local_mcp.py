@@ -130,3 +130,6 @@ def file_metadata(file_path: str) -> str:
     return (f"path: {p}\nsize: {len(data)} bytes\ntype: {ft}\n"
             f"md5:    {hashlib.md5(data).hexdigest()}\n"
             f"sha1:   {hashlib.sha1(data).hexdigest()}\n"
+            f"sha256: {hashlib.sha256(data).hexdigest()}\n"
+            f"entropy: {ent:.3f} / 8.0"
+            + ("  (high — likely encrypted/compressed)" if ent > 7.5 else ""))
