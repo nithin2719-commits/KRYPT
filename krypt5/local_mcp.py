@@ -154,3 +154,6 @@ def http_analyze(file_path: str) -> str:
         params += parse_qsl(urlparse(m[1]).query)
     body_i = None
     for i, ln in enumerate(lines[1:], 1):
+        if ln == "":
+            body_i = i + 1
+            break
