@@ -151,3 +151,6 @@ def http_analyze(file_path: str) -> str:
     from urllib.parse import urlparse, parse_qsl
     m = lines[0].split()
     if len(m) >= 2 and m[0].isupper():
+        params += parse_qsl(urlparse(m[1]).query)
+    body_i = None
+    for i, ln in enumerate(lines[1:], 1):
