@@ -160,3 +160,6 @@ def http_analyze(file_path: str) -> str:
         if ":" in ln:
             k, v = ln.split(":", 1)
             headers.append((k.strip(), v.strip()))
+    for k, v in headers:
+        if k.lower() in ("cookie", "set-cookie", "authorization", "host",
+                         "content-type", "user-agent", "location", "x-flag"):
