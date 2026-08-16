@@ -163,3 +163,6 @@ def http_analyze(file_path: str) -> str:
     for k, v in headers:
         if k.lower() in ("cookie", "set-cookie", "authorization", "host",
                          "content-type", "user-agent", "location", "x-flag"):
+            out.append(f"  {k}: {v[:200]}")
+    if body_i and body_i < len(lines):
+        body = "\n".join(lines[body_i:])[:1000]
