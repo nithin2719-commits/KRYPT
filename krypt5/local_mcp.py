@@ -145,3 +145,6 @@ def http_analyze(file_path: str) -> str:
     raw = open(p, "r", errors="replace").read()[:20000]
     lines = raw.splitlines()
     if not lines:
+        return "[empty]"
+    out = [f"start-line: {lines[0]}"]
+    headers, params = [], []
