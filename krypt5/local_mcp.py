@@ -139,3 +139,6 @@ def file_metadata(file_path: str) -> str:
 def http_analyze(file_path: str) -> str:
     """Parse a SAVED HTTP request or response (a .http/.txt dump): method/status,
     headers, cookies, and query/body parameters — web-evidence triage without a net."""
+    p = _path(file_path)
+    if not p:
+        return f"no such file: {file_path}"
