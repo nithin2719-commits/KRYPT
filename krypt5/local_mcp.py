@@ -142,3 +142,6 @@ def http_analyze(file_path: str) -> str:
     p = _path(file_path)
     if not p:
         return f"no such file: {file_path}"
+    raw = open(p, "r", errors="replace").read()[:20000]
+    lines = raw.splitlines()
+    if not lines:
