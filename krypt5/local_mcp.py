@@ -166,3 +166,6 @@ def http_analyze(file_path: str) -> str:
             out.append(f"  {k}: {v[:200]}")
     if body_i and body_i < len(lines):
         body = "\n".join(lines[body_i:])[:1000]
+        params += parse_qsl(body)
+        if body.strip().startswith(("{", "[")):
+            out.append(f"body(json): {body[:400]}")
