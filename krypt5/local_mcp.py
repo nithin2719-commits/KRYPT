@@ -133,3 +133,6 @@ def file_metadata(file_path: str) -> str:
             f"sha256: {hashlib.sha256(data).hexdigest()}\n"
             f"entropy: {ent:.3f} / 8.0"
             + ("  (high — likely encrypted/compressed)" if ent > 7.5 else ""))
+
+
+@mcp.tool()
