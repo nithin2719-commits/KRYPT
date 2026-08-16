@@ -157,3 +157,6 @@ def http_analyze(file_path: str) -> str:
         if ln == "":
             body_i = i + 1
             break
+        if ":" in ln:
+            k, v = ln.split(":", 1)
+            headers.append((k.strip(), v.strip()))
