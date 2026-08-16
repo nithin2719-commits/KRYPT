@@ -148,3 +148,6 @@ def http_analyze(file_path: str) -> str:
         return "[empty]"
     out = [f"start-line: {lines[0]}"]
     headers, params = [], []
+    from urllib.parse import urlparse, parse_qsl
+    m = lines[0].split()
+    if len(m) >= 2 and m[0].isupper():
