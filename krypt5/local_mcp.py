@@ -181,3 +181,6 @@ def pcap_summary(file_path: str) -> str:
     p = _path(file_path)
     if not p:
         return f"no such file: {file_path}"
+    if shutil.which("tshark"):
+        hier = _run(["tshark", "-r", p, "-q", "-z", "io,phs"], timeout=60)
+        convs = _run(["tshark", "-r", p, "-q", "-z", "conv,tcp"], timeout=60)
