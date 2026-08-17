@@ -178,3 +178,6 @@ def http_analyze(file_path: str) -> str:
 def pcap_summary(file_path: str) -> str:
     """Summarise a packet capture: protocol hierarchy + top conversations
     (`tshark`/`capinfos`), so the agent sees the shape before extracting streams."""
+    p = _path(file_path)
+    if not p:
+        return f"no such file: {file_path}"
