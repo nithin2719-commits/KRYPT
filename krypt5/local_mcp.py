@@ -205,3 +205,6 @@ def disasm_info(file_path: str) -> str:
     return f"type: {ft}\n[rabin2/readelf not installed]"
 
 
+@mcp.tool()
+def timeline(dir_path: str) -> str:
+    """Chronological file-modification timeline of a directory — the backbone of a
