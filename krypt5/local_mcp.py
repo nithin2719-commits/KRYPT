@@ -175,3 +175,6 @@ def http_analyze(file_path: str) -> str:
 
 
 @mcp.tool()
+def pcap_summary(file_path: str) -> str:
+    """Summarise a packet capture: protocol hierarchy + top conversations
+    (`tshark`/`capinfos`), so the agent sees the shape before extracting streams."""
