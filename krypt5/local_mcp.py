@@ -184,3 +184,6 @@ def pcap_summary(file_path: str) -> str:
     if shutil.which("tshark"):
         hier = _run(["tshark", "-r", p, "-q", "-z", "io,phs"], timeout=60)
         convs = _run(["tshark", "-r", p, "-q", "-z", "conv,tcp"], timeout=60)
+        return f"=== protocol hierarchy ===\n{hier}\n=== tcp conversations ===\n{convs[:3000]}"
+    return _run(["capinfos", p]) if shutil.which("capinfos") else "[tshark/capinfos not installed]"
+
