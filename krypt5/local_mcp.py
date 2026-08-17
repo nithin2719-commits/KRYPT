@@ -196,3 +196,6 @@ def disasm_info(file_path: str) -> str:
     if not p:
         return f"no such file: {file_path}"
     ft = _run(["file", "-b", p])
+    if shutil.which("rabin2"):
+        info = _run(["rabin2", "-I", p])
+        syms = _run(["rabin2", "-qs", p])[:2000]
