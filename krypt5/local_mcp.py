@@ -190,3 +190,6 @@ def pcap_summary(file_path: str) -> str:
 
 @mcp.tool()
 def disasm_info(file_path: str) -> str:
+    """Static binary metadata: ELF/PE header, sections, symbols and security
+    mitigations (`file` + `readelf`/`rabin2`) — RE triage before full decompilation."""
+    p = _path(file_path)
