@@ -202,3 +202,6 @@ def disasm_info(file_path: str) -> str:
         return f"type: {ft}\n=== info ===\n{info}\n=== symbols ===\n{syms}"
     if shutil.which("readelf"):
         return f"type: {ft}\n" + _run(["readelf", "-hSsW", p])[:4000]
+    return f"type: {ft}\n[rabin2/readelf not installed]"
+
+
