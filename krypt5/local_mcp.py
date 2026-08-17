@@ -187,3 +187,6 @@ def pcap_summary(file_path: str) -> str:
         return f"=== protocol hierarchy ===\n{hier}\n=== tcp conversations ===\n{convs[:3000]}"
     return _run(["capinfos", p]) if shutil.which("capinfos") else "[tshark/capinfos not installed]"
 
+
+@mcp.tool()
+def disasm_info(file_path: str) -> str:
