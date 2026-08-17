@@ -172,3 +172,6 @@ def http_analyze(file_path: str) -> str:
     if params:
         out.append("params: " + ", ".join(f"{k}={v[:60]}" for k, v in params[:20]))
     return "\n".join(out)
+
+
+@mcp.tool()
