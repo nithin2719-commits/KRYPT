@@ -229,3 +229,6 @@ def timeline(dir_path: str) -> str:
 
 
 @mcp.tool()
+def knowledge_search(query: str) -> str:
+    """Search KRYPT's own procedural + semantic memory for techniques that worked on
+    similar challenges (the Knowledge-MCP of the spec, backed by memory.py)."""
