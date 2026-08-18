@@ -238,3 +238,6 @@ def knowledge_search(query: str) -> str:
         try:
             from memory import Memory
         except Exception as e:
+            return f"[memory unavailable: {e}]"
+    try:
+        hits = Memory().search(query)
