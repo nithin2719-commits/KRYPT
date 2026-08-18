@@ -226,3 +226,6 @@ def timeline(dir_path: str) -> str:
     out = [f"{datetime.datetime.fromtimestamp(t):%Y-%m-%d %H:%M:%S}  {rel}  ({sz}b)"
            for t, rel, sz in rows[:200]]
     return "\n".join(out) or "[no files]"
+
+
+@mcp.tool()
