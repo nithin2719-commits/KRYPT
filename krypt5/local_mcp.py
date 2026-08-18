@@ -244,3 +244,6 @@ def knowledge_search(query: str) -> str:
         return "\n".join(f"• {h}" for h in hits) or "[no matching knowledge yet]"
     except Exception as e:
         return f"[knowledge search error: {e}]"
+
+
+if __name__ == "__main__":
