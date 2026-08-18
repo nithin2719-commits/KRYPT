@@ -220,3 +220,6 @@ def timeline(dir_path: str) -> str:
             try:
                 st = os.stat(fp)
             except OSError:
+                continue
+            rows.append((st.st_mtime, os.path.relpath(fp, p), st.st_size))
+    rows.sort()
