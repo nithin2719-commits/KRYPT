@@ -217,3 +217,6 @@ def timeline(dir_path: str) -> str:
     for root, _dirs, files in os.walk(p):
         for f in files:
             fp = os.path.join(root, f)
+            try:
+                st = os.stat(fp)
+            except OSError:
