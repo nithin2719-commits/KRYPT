@@ -214,3 +214,6 @@ def timeline(dir_path: str) -> str:
         return f"not a directory: {dir_path}"
     import datetime
     rows = []
+    for root, _dirs, files in os.walk(p):
+        for f in files:
+            fp = os.path.join(root, f)
