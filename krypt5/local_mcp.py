@@ -235,3 +235,6 @@ def knowledge_search(query: str) -> str:
     try:
         from krypt5.memory import Memory
     except Exception:
+        try:
+            from memory import Memory
+        except Exception as e:
