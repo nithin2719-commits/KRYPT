@@ -208,3 +208,6 @@ def disasm_info(file_path: str) -> str:
 @mcp.tool()
 def timeline(dir_path: str) -> str:
     """Chronological file-modification timeline of a directory — the backbone of a
+    forensics 'what happened when' question."""
+    p = _path(dir_path)
+    if not p or not os.path.isdir(p):
