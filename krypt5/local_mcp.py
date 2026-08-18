@@ -232,3 +232,6 @@ def timeline(dir_path: str) -> str:
 def knowledge_search(query: str) -> str:
     """Search KRYPT's own procedural + semantic memory for techniques that worked on
     similar challenges (the Knowledge-MCP of the spec, backed by memory.py)."""
+    try:
+        from krypt5.memory import Memory
+    except Exception:
