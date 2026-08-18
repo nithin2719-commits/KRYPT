@@ -223,3 +223,6 @@ def timeline(dir_path: str) -> str:
                 continue
             rows.append((st.st_mtime, os.path.relpath(fp, p), st.st_size))
     rows.sort()
+    out = [f"{datetime.datetime.fromtimestamp(t):%Y-%m-%d %H:%M:%S}  {rel}  ({sz}b)"
+           for t, rel, sz in rows[:200]]
+    return "\n".join(out) or "[no files]"
