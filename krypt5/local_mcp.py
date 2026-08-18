@@ -241,3 +241,6 @@ def knowledge_search(query: str) -> str:
             return f"[memory unavailable: {e}]"
     try:
         hits = Memory().search(query)
+        return "\n".join(f"• {h}" for h in hits) or "[no matching knowledge yet]"
+    except Exception as e:
+        return f"[knowledge search error: {e}]"
