@@ -211,3 +211,6 @@ def timeline(dir_path: str) -> str:
     forensics 'what happened when' question."""
     p = _path(dir_path)
     if not p or not os.path.isdir(p):
+        return f"not a directory: {dir_path}"
+    import datetime
+    rows = []
