@@ -10,3 +10,6 @@ without it. A broken server (e.g. ghidra needing a loaded project) is skipped,
 never fatal.
 """
 from __future__ import annotations
+
+import asyncio
+import json
