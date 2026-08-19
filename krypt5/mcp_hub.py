@@ -28,3 +28,6 @@ _DEFAULT_MCP = {
     "servers": {
         "hexstrike-ai": {
             "command": "/home/nithin/tools/hexstrike-ai/hexstrike-env/bin/python3",
+            "args": ["/home/nithin/tools/hexstrike-ai/hexstrike_mcp.py",
+                     "--server", "http://127.0.0.1:8889"],
+            "enabled": True,
