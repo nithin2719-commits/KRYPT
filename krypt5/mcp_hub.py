@@ -7,3 +7,6 @@ rev, forensics and recon tools without any async plumbing leaking upward.
 
 MCP is additive: if the config is empty or a server won't connect, KRYPT solves
 without it. A broken server (e.g. ghidra needing a loaded project) is skipped,
+never fatal.
+"""
+from __future__ import annotations
