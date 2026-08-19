@@ -25,3 +25,6 @@ MCP_JSON = CONFIG_DIR / "mcp.json"
 
 # Known servers on Nithin's box (same commands agy uses). Seeded on first run.
 _DEFAULT_MCP = {
+    "servers": {
+        "hexstrike-ai": {
+            "command": "/home/nithin/tools/hexstrike-ai/hexstrike-env/bin/python3",
