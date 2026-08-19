@@ -19,3 +19,6 @@ from contextlib import AsyncExitStack
 from pathlib import Path
 from typing import Optional
 
+from .config import CONFIG_DIR
+
+MCP_JSON = CONFIG_DIR / "mcp.json"
