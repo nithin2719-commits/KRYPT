@@ -22,3 +22,6 @@ from typing import Optional
 from .config import CONFIG_DIR
 
 MCP_JSON = CONFIG_DIR / "mcp.json"
+
+# Known servers on Nithin's box (same commands agy uses). Seeded on first run.
+_DEFAULT_MCP = {
