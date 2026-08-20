@@ -43,3 +43,6 @@ _DEFAULT_MCP = {
             "command": "/home/nithin/tools/ghidra-mcp-env/bin/pyghidra-mcp",
             "args": ["-t", "stdio"],
             "enabled": False,
+            "note": "reverse engineering (needs a loaded project; enable when used)",
+        },
+    }
