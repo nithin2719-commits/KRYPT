@@ -40,3 +40,6 @@ _DEFAULT_MCP = {
             "note": "first-party trusted local CTF tools",
         },
         "ghidra": {
+            "command": "/home/nithin/tools/ghidra-mcp-env/bin/pyghidra-mcp",
+            "args": ["-t", "stdio"],
+            "enabled": False,
