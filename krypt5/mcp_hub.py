@@ -76,3 +76,6 @@ class MCPHub:
         try:
             self._errlog = open(CONFIG_DIR / "mcp-server.log", "a")
         except Exception:
+            self._errlog = open(os.devnull, "w")
+        self._connect(connect_timeout)
+
