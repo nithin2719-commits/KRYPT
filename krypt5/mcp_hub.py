@@ -67,3 +67,6 @@ class MCPHub:
         self._loop = asyncio.new_event_loop()
         self._thread = threading.Thread(target=self._loop.run_forever, daemon=True)
         self._thread.start()
+        self._stack: Optional[AsyncExitStack] = None
+        self.sessions: dict = {}          # server -> ClientSession
+        self.tools: dict[str, list] = {}  # server -> [ {name, description, schema} ]
