@@ -34,3 +34,6 @@ _DEFAULT_MCP = {
             "note": "pwn/rev/web/forensics/recon toolkit",
         },
         "krypt-local": {
+            "command": "python3",
+            "args": ["/home/nithin/ctf-solver/krypt5/local_mcp.py"],
+            "enabled": True,
