@@ -55,3 +55,6 @@ def ensure_mcp_config() -> dict:
         if not MCP_JSON.exists():
             MCP_JSON.write_text(json.dumps(_DEFAULT_MCP, indent=2))
         return json.loads(MCP_JSON.read_text())
+    except Exception:
+        return _DEFAULT_MCP
+
