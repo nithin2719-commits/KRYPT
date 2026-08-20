@@ -46,3 +46,6 @@ _DEFAULT_MCP = {
             "note": "reverse engineering (needs a loaded project; enable when used)",
         },
     }
+}
+
+
