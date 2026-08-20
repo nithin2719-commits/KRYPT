@@ -61,3 +61,6 @@ def ensure_mcp_config() -> dict:
 
 class MCPHub:
     """Persistent sync facade over async MCP stdio sessions."""
+
+    def __init__(self, config: Optional[dict] = None, connect_timeout: float = 40.0):
+        self.config = config or ensure_mcp_config()
