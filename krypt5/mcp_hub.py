@@ -64,3 +64,6 @@ class MCPHub:
 
     def __init__(self, config: Optional[dict] = None, connect_timeout: float = 40.0):
         self.config = config or ensure_mcp_config()
+        self._loop = asyncio.new_event_loop()
+        self._thread = threading.Thread(target=self._loop.run_forever, daemon=True)
+        self._thread.start()
