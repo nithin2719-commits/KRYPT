@@ -58,3 +58,6 @@ def ensure_mcp_config() -> dict:
     except Exception:
         return _DEFAULT_MCP
 
+
+class MCPHub:
+    """Persistent sync facade over async MCP stdio sessions."""
