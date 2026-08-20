@@ -52,3 +52,6 @@ _DEFAULT_MCP = {
 def ensure_mcp_config() -> dict:
     try:
         CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+        if not MCP_JSON.exists():
+            MCP_JSON.write_text(json.dumps(_DEFAULT_MCP, indent=2))
+        return json.loads(MCP_JSON.read_text())
