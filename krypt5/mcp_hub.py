@@ -37,3 +37,6 @@ _DEFAULT_MCP = {
             "command": "python3",
             "args": ["/home/nithin/ctf-solver/krypt5/local_mcp.py"],
             "enabled": True,
+            "note": "first-party trusted local CTF tools",
+        },
+        "ghidra": {
