@@ -70,3 +70,6 @@ class MCPHub:
         self._stack: Optional[AsyncExitStack] = None
         self.sessions: dict = {}          # server -> ClientSession
         self.tools: dict[str, list] = {}  # server -> [ {name, description, schema} ]
+        self.errors: dict[str, str] = {}  # server -> why it didn't connect
+        # MCP servers are chatty on stderr; send it to a log file, NOT the
+        # terminal, or it corrupts the full-screen TUI.
