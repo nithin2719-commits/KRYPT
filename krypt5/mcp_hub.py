@@ -49,3 +49,6 @@ _DEFAULT_MCP = {
 }
 
 
+def ensure_mcp_config() -> dict:
+    try:
+        CONFIG_DIR.mkdir(parents=True, exist_ok=True)
