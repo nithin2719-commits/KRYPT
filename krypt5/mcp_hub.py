@@ -73,3 +73,6 @@ class MCPHub:
         self.errors: dict[str, str] = {}  # server -> why it didn't connect
         # MCP servers are chatty on stderr; send it to a log file, NOT the
         # terminal, or it corrupts the full-screen TUI.
+        try:
+            self._errlog = open(CONFIG_DIR / "mcp-server.log", "a")
+        except Exception:
