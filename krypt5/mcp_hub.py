@@ -31,3 +31,6 @@ _DEFAULT_MCP = {
             "args": ["/home/nithin/tools/hexstrike-ai/hexstrike_mcp.py",
                      "--server", "http://127.0.0.1:8889"],
             "enabled": True,
+            "note": "pwn/rev/web/forensics/recon toolkit",
+        },
+        "krypt-local": {
