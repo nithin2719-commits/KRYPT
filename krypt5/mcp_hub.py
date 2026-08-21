@@ -97,3 +97,6 @@ class MCPHub:
         for name, spec in (self.config.get("servers") or {}).items():
             if not spec.get("enabled"):
                 continue
+            try:
+                params = StdioServerParameters(
+                    command=spec["command"], args=spec.get("args", []),
