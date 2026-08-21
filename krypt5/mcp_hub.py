@@ -91,3 +91,6 @@ class MCPHub:
             self.errors["_hub"] = f"connect failed: {e}"
 
     async def _connect_all(self):
+        from mcp import ClientSession, StdioServerParameters
+        from mcp.client.stdio import stdio_client
+        self._stack = AsyncExitStack()
