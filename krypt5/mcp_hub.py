@@ -100,3 +100,6 @@ class MCPHub:
             try:
                 params = StdioServerParameters(
                     command=spec["command"], args=spec.get("args", []),
+                    env={**os.environ, **(spec.get("env") or {})})
+                read, write = await self._stack.enter_async_context(
+                    stdio_client(params, errlog=self._errlog))
