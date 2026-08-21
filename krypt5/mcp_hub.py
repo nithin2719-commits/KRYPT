@@ -85,3 +85,6 @@ class MCPHub:
         return fut.result(timeout=timeout)
 
     def _connect(self, timeout: float):
+        try:
+            self._run(self._connect_all(), timeout=timeout)
+        except Exception as e:
