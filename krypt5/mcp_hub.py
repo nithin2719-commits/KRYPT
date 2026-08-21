@@ -79,3 +79,6 @@ class MCPHub:
             self._errlog = open(os.devnull, "w")
         self._connect(connect_timeout)
 
+    # -- internals ---------------------------------------------------------
+    def _run(self, coro, timeout=None):
+        fut = asyncio.run_coroutine_threadsafe(coro, self._loop)
