@@ -103,3 +103,6 @@ class MCPHub:
                     env={**os.environ, **(spec.get("env") or {})})
                 read, write = await self._stack.enter_async_context(
                     stdio_client(params, errlog=self._errlog))
+                session = await self._stack.enter_async_context(ClientSession(read, write))
+                await asyncio.wait_for(session.initialize(), timeout=25)
+                listed = await asyncio.wait_for(session.list_tools(), timeout=25)
