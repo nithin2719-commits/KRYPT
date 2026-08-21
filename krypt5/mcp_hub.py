@@ -94,3 +94,6 @@ class MCPHub:
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
         self._stack = AsyncExitStack()
+        for name, spec in (self.config.get("servers") or {}).items():
+            if not spec.get("enabled"):
+                continue
