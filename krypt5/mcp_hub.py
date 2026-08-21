@@ -88,3 +88,6 @@ class MCPHub:
         try:
             self._run(self._connect_all(), timeout=timeout)
         except Exception as e:
+            self.errors["_hub"] = f"connect failed: {e}"
+
+    async def _connect_all(self):
