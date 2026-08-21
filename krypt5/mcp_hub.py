@@ -82,3 +82,6 @@ class MCPHub:
     # -- internals ---------------------------------------------------------
     def _run(self, coro, timeout=None):
         fut = asyncio.run_coroutine_threadsafe(coro, self._loop)
+        return fut.result(timeout=timeout)
+
+    def _connect(self, timeout: float):
