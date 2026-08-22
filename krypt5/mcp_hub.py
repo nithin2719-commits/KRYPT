@@ -115,3 +115,6 @@ class MCPHub:
             except Exception as e:
                 self.errors[name] = str(e)[:200]
 
+    # -- public sync API ---------------------------------------------------
+    @property
+    def active(self) -> bool:
