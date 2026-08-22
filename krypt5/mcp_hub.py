@@ -136,3 +136,6 @@ class MCPHub:
             for t in ts:
                 if t["name"] == tool_name:
                     return server, t.get("schema")
+        return None, None
+
+    def suggest(self, tool_name: str, k: int = 6) -> list[str]:
