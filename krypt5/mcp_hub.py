@@ -112,3 +112,6 @@ class MCPHub:
                      "schema": getattr(t, "inputSchema", None)}
                     for t in listed.tools
                 ]
+            except Exception as e:
+                self.errors[name] = str(e)[:200]
+
