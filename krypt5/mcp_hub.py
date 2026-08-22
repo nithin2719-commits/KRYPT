@@ -127,3 +127,6 @@ class MCPHub:
         for server, ts in self.tools.items():
             if any(t["name"] == tool_name for t in ts):
                 return server
+        return None
+
+    def schema_for(self, tool_name: str):
