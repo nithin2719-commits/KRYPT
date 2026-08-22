@@ -109,3 +109,6 @@ class MCPHub:
                 self.sessions[name] = session
                 self.tools[name] = [
                     {"name": t.name, "description": (t.description or "")[:200],
+                     "schema": getattr(t, "inputSchema", None)}
+                    for t in listed.tools
+                ]
