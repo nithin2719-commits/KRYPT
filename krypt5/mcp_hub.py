@@ -124,3 +124,6 @@ class MCPHub:
         return {s: [t["name"] for t in ts] for s, ts in self.tools.items()}
 
     def find(self, tool_name: str) -> Optional[str]:
+        for server, ts in self.tools.items():
+            if any(t["name"] == tool_name for t in ts):
+                return server
