@@ -139,3 +139,6 @@ class MCPHub:
         return None, None
 
     def suggest(self, tool_name: str, k: int = 6) -> list[str]:
+        """Closest real tool names for a bad call (substring, then fuzzy)."""
+        import difflib
+        allnames = [t["name"] for ts in self.tools.values() for t in ts]
