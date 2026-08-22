@@ -106,3 +106,6 @@ class MCPHub:
                 session = await self._stack.enter_async_context(ClientSession(read, write))
                 await asyncio.wait_for(session.initialize(), timeout=25)
                 listed = await asyncio.wait_for(session.list_tools(), timeout=25)
+                self.sessions[name] = session
+                self.tools[name] = [
+                    {"name": t.name, "description": (t.description or "")[:200],
