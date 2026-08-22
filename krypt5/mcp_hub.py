@@ -130,3 +130,6 @@ class MCPHub:
         return None
 
     def schema_for(self, tool_name: str):
+        """(server, inputSchema|None) for a tool, or (None, None). Powers the
+        protocol-layer validation that rejects malformed calls before they run."""
+        for server, ts in self.tools.items():
