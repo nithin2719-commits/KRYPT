@@ -142,3 +142,6 @@ class MCPHub:
         """Closest real tool names for a bad call (substring, then fuzzy)."""
         import difflib
         allnames = [t["name"] for ts in self.tools.values() for t in ts]
+        low = (tool_name or "").lower()
+        hits = [n for n in allnames if low and (low in n.lower() or n.lower() in low)]
+        if len(hits) < k:
