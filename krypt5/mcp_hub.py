@@ -133,3 +133,6 @@ class MCPHub:
         """(server, inputSchema|None) for a tool, or (None, None). Powers the
         protocol-layer validation that rejects malformed calls before they run."""
         for server, ts in self.tools.items():
+            for t in ts:
+                if t["name"] == tool_name:
+                    return server, t.get("schema")
