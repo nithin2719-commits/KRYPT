@@ -118,3 +118,6 @@ class MCPHub:
     # -- public sync API ---------------------------------------------------
     @property
     def active(self) -> bool:
+        return bool(self.sessions)
+
+    def tool_index(self) -> dict[str, list[str]]:
