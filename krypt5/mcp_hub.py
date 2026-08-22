@@ -121,3 +121,6 @@ class MCPHub:
         return bool(self.sessions)
 
     def tool_index(self) -> dict[str, list[str]]:
+        return {s: [t["name"] for t in ts] for s, ts in self.tools.items()}
+
+    def find(self, tool_name: str) -> Optional[str]:
