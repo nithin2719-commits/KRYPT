@@ -172,3 +172,6 @@ class MCPHub:
         text = "\n".join(out).strip() or "[no output]"
         return text[:8000]
 
+    def shutdown(self):
+        try:
+            if self._stack:
