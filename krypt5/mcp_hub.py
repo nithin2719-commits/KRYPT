@@ -154,3 +154,6 @@ class MCPHub:
 
     def call(self, tool: str, args: dict, server: Optional[str] = None,
              timeout: float = 180.0) -> str:
+        server = server or self.find(tool)
+        if not server or server not in self.sessions:
+            return f"[mcp error: no server has tool '{tool}']"
