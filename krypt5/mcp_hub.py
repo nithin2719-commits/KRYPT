@@ -148,3 +148,6 @@ class MCPHub:
             hits += difflib.get_close_matches(tool_name, allnames, n=k, cutoff=0.5)
         seen, out = set(), []
         for n in hits:
+            if n not in seen:
+                seen.add(n); out.append(n)
+        return out[:k]
