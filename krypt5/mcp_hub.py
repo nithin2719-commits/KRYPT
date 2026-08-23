@@ -145,3 +145,6 @@ class MCPHub:
         low = (tool_name or "").lower()
         hits = [n for n in allnames if low and (low in n.lower() or n.lower() in low)]
         if len(hits) < k:
+            hits += difflib.get_close_matches(tool_name, allnames, n=k, cutoff=0.5)
+        seen, out = set(), []
+        for n in hits:
