@@ -166,3 +166,6 @@ class MCPHub:
         for block in getattr(res, "content", []) or []:
             txt = getattr(block, "text", None)
             if txt:
+                out.append(txt)
+            elif getattr(block, "type", "") == "image":
+                out.append("[image result]")
