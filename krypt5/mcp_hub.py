@@ -163,3 +163,6 @@ class MCPHub:
         except Exception as e:
             return f"[mcp error calling {server}.{tool}: {e}]"
         out = []
+        for block in getattr(res, "content", []) or []:
+            txt = getattr(block, "text", None)
+            if txt:
