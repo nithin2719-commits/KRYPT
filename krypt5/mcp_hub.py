@@ -175,3 +175,6 @@ class MCPHub:
     def shutdown(self):
         try:
             if self._stack:
+                self._run(self._stack.aclose(), timeout=10)
+        except Exception:
+            pass
