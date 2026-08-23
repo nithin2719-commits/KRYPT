@@ -169,3 +169,6 @@ class MCPHub:
                 out.append(txt)
             elif getattr(block, "type", "") == "image":
                 out.append("[image result]")
+        text = "\n".join(out).strip() or "[no output]"
+        return text[:8000]
+
