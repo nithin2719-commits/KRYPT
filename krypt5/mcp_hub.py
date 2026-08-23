@@ -151,3 +151,6 @@ class MCPHub:
             if n not in seen:
                 seen.add(n); out.append(n)
         return out[:k]
+
+    def call(self, tool: str, args: dict, server: Optional[str] = None,
+             timeout: float = 180.0) -> str:
