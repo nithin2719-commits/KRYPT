@@ -160,3 +160,6 @@ class MCPHub:
         try:
             res = self._run(self.sessions[server].call_tool(tool, arguments=args or {}),
                             timeout=timeout)
+        except Exception as e:
+            return f"[mcp error calling {server}.{tool}: {e}]"
+        out = []
