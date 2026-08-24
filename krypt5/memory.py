@@ -7,3 +7,6 @@ Layers (Part 5 of the spec):
   working   — held in the planner's PlannerState (not here; it's per-run).
   episodic  — every past attempt: category, tools, findings, flag, verified, method.
   procedural— distilled "what WORKED": a technique keyed by category, with a win/loss
+              count, promoted from verified solves.
+  semantic  — general CTF facts (seeded; extensible).
+
