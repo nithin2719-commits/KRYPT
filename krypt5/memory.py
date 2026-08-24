@@ -31,3 +31,6 @@ from typing import Optional
 DEFAULT_DB = os.path.expanduser(
     os.environ.get("KRYPT_MEMORY_DB", "~/.config/krypt/memory.db"))
 
+_WORD = re.compile(r"[a-z0-9_]{3,}")
+
+_SEMANTIC_SEED = [
