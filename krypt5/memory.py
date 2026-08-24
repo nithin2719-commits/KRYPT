@@ -28,3 +28,6 @@ import time
 from dataclasses import dataclass, field
 from typing import Optional
 
+DEFAULT_DB = os.path.expanduser(
+    os.environ.get("KRYPT_MEMORY_DB", "~/.config/krypt/memory.db"))
+
