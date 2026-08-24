@@ -178,3 +178,4 @@ class MCPHub:
                 self._run(self._stack.aclose(), timeout=10)
         except Exception:
             pass
+        self._loop.call_soon_threadsafe(self._loop.stop)
