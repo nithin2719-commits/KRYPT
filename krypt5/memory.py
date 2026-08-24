@@ -16,3 +16,6 @@ only for the *same* challenge id (a resume). Procedural rows never store a flag.
 Provenance (verified?/source) is tracked so an unverified guess never hardens into a
 "fact". Point `KRYPT_MEMORY_DB` elsewhere (or use `Memory(":memory:")`) to keep an
 evaluation run from contaminating the real store.
+"""
+from __future__ import annotations
+
