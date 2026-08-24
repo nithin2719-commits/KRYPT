@@ -13,3 +13,6 @@ Layers (Part 5 of the spec):
 LEAKAGE GUARD (Part 5/9, non-negotiable): cross-challenge recall returns TECHNIQUES
 and tool names only — never a flag value from another challenge. A flag is handed back
 only for the *same* challenge id (a resume). Procedural rows never store a flag.
+Provenance (verified?/source) is tracked so an unverified guess never hardens into a
+"fact". Point `KRYPT_MEMORY_DB` elsewhere (or use `Memory(":memory:")`) to keep an
+evaluation run from contaminating the real store.
