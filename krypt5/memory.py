@@ -58,3 +58,6 @@ def _toks(s: str) -> set:
 
 def _overlap(a: set, b: set) -> float:
     if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
