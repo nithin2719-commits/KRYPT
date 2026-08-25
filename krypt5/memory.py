@@ -46,3 +46,6 @@ _SEMANTIC_SEED = [
     ("misc", "Run the magic decode-ladder first (nested base64/hex/gzip/rot13/xor); a plaintext flag is usually a decoy."),
 ]
 
+
+def chal_id(challenge: str, manifest: str = "") -> str:
+    h = hashlib.sha256((challenge.strip() + "\n" + manifest.strip()).encode()).hexdigest()
