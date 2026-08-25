@@ -40,3 +40,6 @@ _SEMANTIC_SEED = [
     ("crypto", "XOR with a repeating key: crib-drag or key-length by Hamming distance, then single-byte per column."),
     ("rev", "Start with file/checksec/strings; decompile in Ghidra or radare2; look for the comparison that gates the flag."),
     ("pwn", "checksec first; no canary + overflow → ret2win/ROP; leak libc then one_gadget or system('/bin/sh')."),
+    ("forensics", "pcap → follow TCP streams / export objects; memory image → volatility3 pslist/filescan/dumpfiles."),
+    ("stego", "Image: exiftool, binwalk, zsteg (PNG/BMP LSB), steghide (JPG/BMP/WAV, needs a passphrase)."),
+    ("web", "Map params with arjun; test SQLi with sqlmap; scan with nuclei; brute paths with ffuf/gobuster."),
