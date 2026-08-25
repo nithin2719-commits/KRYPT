@@ -61,3 +61,6 @@ def _overlap(a: set, b: set) -> float:
         return 0.0
     return len(a & b) / len(a | b)
 
+
+@dataclass
+class RecallResult:
