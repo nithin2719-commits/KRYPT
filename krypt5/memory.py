@@ -43,3 +43,6 @@ _SEMANTIC_SEED = [
     ("forensics", "pcap → follow TCP streams / export objects; memory image → volatility3 pslist/filescan/dumpfiles."),
     ("stego", "Image: exiftool, binwalk, zsteg (PNG/BMP LSB), steghide (JPG/BMP/WAV, needs a passphrase)."),
     ("web", "Map params with arjun; test SQLi with sqlmap; scan with nuclei; brute paths with ffuf/gobuster."),
+    ("misc", "Run the magic decode-ladder first (nested base64/hex/gzip/rot13/xor); a plaintext flag is usually a decoy."),
+]
+
