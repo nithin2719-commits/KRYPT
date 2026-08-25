@@ -52,3 +52,6 @@ def chal_id(challenge: str, manifest: str = "") -> str:
     return h[:16]
 
 
+def _toks(s: str) -> set:
+    return set(_WORD.findall((s or "").lower()))
+
