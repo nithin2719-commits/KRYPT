@@ -49,3 +49,6 @@ _SEMANTIC_SEED = [
 
 def chal_id(challenge: str, manifest: str = "") -> str:
     h = hashlib.sha256((challenge.strip() + "\n" + manifest.strip()).encode()).hexdigest()
+    return h[:16]
+
+
