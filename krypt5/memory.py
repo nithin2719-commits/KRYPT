@@ -67,3 +67,6 @@ class RecallResult:
     procedural: list = field(default_factory=list)   # [(technique, detail, wins)]
     episodic_hints: list = field(default_factory=list)  # [(tools, method, similarity)]
     semantic: list = field(default_factory=list)     # [note]
+    resume_flag: Optional[str] = None                # ONLY for the same challenge id
+
+    def render(self) -> str:
