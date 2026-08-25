@@ -37,3 +37,6 @@ _SEMANTIC_SEED = [
     ("crypto", "RSA small e (3): if m^e < n the ciphertext is a perfect e-th root — just iroot it."),
     ("crypto", "RSA close primes → Fermat factorisation; smooth p-1 → Pollard p-1; reused prime across moduli → gcd."),
     ("crypto", "Vigenère key length by index of coincidence; each column by chi-squared vs English."),
+    ("crypto", "XOR with a repeating key: crib-drag or key-length by Hamming distance, then single-byte per column."),
+    ("rev", "Start with file/checksec/strings; decompile in Ghidra or radare2; look for the comparison that gates the flag."),
+    ("pwn", "checksec first; no canary + overflow → ret2win/ROP; leak libc then one_gadget or system('/bin/sh')."),
