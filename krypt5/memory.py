@@ -64,3 +64,6 @@ def _overlap(a: set, b: set) -> float:
 
 @dataclass
 class RecallResult:
+    procedural: list = field(default_factory=list)   # [(technique, detail, wins)]
+    episodic_hints: list = field(default_factory=list)  # [(tools, method, similarity)]
+    semantic: list = field(default_factory=list)     # [note]
