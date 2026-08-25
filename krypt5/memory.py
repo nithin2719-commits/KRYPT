@@ -55,3 +55,6 @@ def chal_id(challenge: str, manifest: str = "") -> str:
 def _toks(s: str) -> set:
     return set(_WORD.findall((s or "").lower()))
 
+
+def _overlap(a: set, b: set) -> float:
+    if not a or not b:
