@@ -34,3 +34,6 @@ DEFAULT_DB = os.path.expanduser(
 _WORD = re.compile(r"[a-z0-9_]{3,}")
 
 _SEMANTIC_SEED = [
+    ("crypto", "RSA small e (3): if m^e < n the ciphertext is a perfect e-th root — just iroot it."),
+    ("crypto", "RSA close primes → Fermat factorisation; smooth p-1 → Pollard p-1; reused prime across moduli → gcd."),
+    ("crypto", "Vigenère key length by index of coincidence; each column by chi-squared vs English."),
