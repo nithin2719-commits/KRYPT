@@ -97,3 +97,6 @@ class Memory:
         c.executescript("""
         CREATE TABLE IF NOT EXISTS episodic(
           id INTEGER PRIMARY KEY, ts REAL, chal_id TEXT, category TEXT,
+          brains TEXT, tools TEXT, findings TEXT, flag TEXT, prefix TEXT,
+          verified INTEGER, method TEXT, steps INTEGER);
+        CREATE TABLE IF NOT EXISTS procedural(
