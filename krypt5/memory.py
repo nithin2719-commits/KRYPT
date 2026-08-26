@@ -73,3 +73,6 @@ class RecallResult:
         if not (self.procedural or self.episodic_hints or self.semantic):
             return ""
         L = ["PRIOR KNOWLEDGE (techniques that worked on similar challenges — not answers):"]
+        for tech, detail, wins in self.procedural[:5]:
+            L.append(f"  • [{tech} ×{wins}] {detail}")
+        for note in self.semantic[:4]:
