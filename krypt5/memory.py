@@ -94,3 +94,6 @@ class Memory:
 
     def _init(self):
         c = self.db
+        c.executescript("""
+        CREATE TABLE IF NOT EXISTS episodic(
+          id INTEGER PRIMARY KEY, ts REAL, chal_id TEXT, category TEXT,
