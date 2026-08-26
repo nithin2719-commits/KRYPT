@@ -70,3 +70,6 @@ class RecallResult:
     resume_flag: Optional[str] = None                # ONLY for the same challenge id
 
     def render(self) -> str:
+        if not (self.procedural or self.episodic_hints or self.semantic):
+            return ""
+        L = ["PRIOR KNOWLEDGE (techniques that worked on similar challenges — not answers):"]
