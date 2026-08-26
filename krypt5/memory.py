@@ -76,3 +76,6 @@ class RecallResult:
         for tech, detail, wins in self.procedural[:5]:
             L.append(f"  • [{tech} ×{wins}] {detail}")
         for note in self.semantic[:4]:
+            L.append(f"  • {note}")
+        for tools, method, sim in self.episodic_hints[:3]:
+            if tools:
