@@ -88,3 +88,6 @@ class Memory:
         self.path = db_path
         if db_path not in (":memory:",):
             os.makedirs(os.path.dirname(db_path), exist_ok=True)
+        self.db = sqlite3.connect(db_path, check_same_thread=False)
+        self.db.row_factory = sqlite3.Row
+        self._init()
