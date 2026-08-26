@@ -85,3 +85,6 @@ class RecallResult:
 
 class Memory:
     def __init__(self, db_path: str = DEFAULT_DB):
+        self.path = db_path
+        if db_path not in (":memory:",):
+            os.makedirs(os.path.dirname(db_path), exist_ok=True)
