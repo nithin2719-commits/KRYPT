@@ -82,3 +82,6 @@ class RecallResult:
                 L.append(f"  • a similar challenge was solved via {method} using: {', '.join(tools[:6])}")
         return "\n".join(L)
 
+
+class Memory:
+    def __init__(self, db_path: str = DEFAULT_DB):
