@@ -91,3 +91,6 @@ class Memory:
         self.db = sqlite3.connect(db_path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self._init()
+
+    def _init(self):
+        c = self.db
