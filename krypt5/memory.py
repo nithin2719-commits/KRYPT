@@ -79,3 +79,6 @@ class RecallResult:
             L.append(f"  • {note}")
         for tools, method, sim in self.episodic_hints[:3]:
             if tools:
+                L.append(f"  • a similar challenge was solved via {method} using: {', '.join(tools[:6])}")
+        return "\n".join(L)
+
