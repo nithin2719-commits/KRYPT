@@ -103,3 +103,6 @@ class Memory:
           id INTEGER PRIMARY KEY, category TEXT, technique TEXT, detail TEXT,
           wins INTEGER DEFAULT 0, losses INTEGER DEFAULT 0, last_ts REAL,
           UNIQUE(category, technique));
+        CREATE TABLE IF NOT EXISTS semantic(
+          id INTEGER PRIMARY KEY, category TEXT, note TEXT, source TEXT,
+          UNIQUE(note));
