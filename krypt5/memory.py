@@ -139,3 +139,6 @@ class Memory:
         if verified and method:
             tech = method if method in ("auto", "ladder", "rsa", "crack") else "agent-chain"
             detail = (f"{category}: solved by {method}"
+                      + (f" using {', '.join(tools[:5])}" if tools else ""))
+            self._promote(category, tech, detail, win=True)
+            for t in tools[:4]:
