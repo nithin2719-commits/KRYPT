@@ -124,3 +124,6 @@ class Memory:
     # -- write ------------------------------------------------------------
     def remember(self, cid: str, category: str, *, brains=None, tools=None,
                  findings=None, flag=None, prefix="", verified=False,
+                 method="", steps=0):
+        tools = list(tools or []); findings = list(findings or [])
+        cur = self.db.execute(
