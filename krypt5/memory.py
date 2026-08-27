@@ -118,3 +118,6 @@ class Memory:
         if not c.execute("SELECT 1 FROM semantic LIMIT 1").fetchone():
             for cat, note in _SEMANTIC_SEED:
                 c.execute("INSERT OR IGNORE INTO semantic(category,note,source) VALUES(?,?,?)",
+                          (cat, note, "seed"))
+        c.commit()
+
