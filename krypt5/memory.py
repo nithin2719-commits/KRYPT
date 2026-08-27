@@ -121,3 +121,6 @@ class Memory:
                           (cat, note, "seed"))
         c.commit()
 
+    # -- write ------------------------------------------------------------
+    def remember(self, cid: str, category: str, *, brains=None, tools=None,
+                 findings=None, flag=None, prefix="", verified=False,
