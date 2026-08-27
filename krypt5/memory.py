@@ -133,3 +133,6 @@ class Memory:
              json.dumps(findings), flag if verified else None, prefix,
              int(bool(verified)), method, steps))
         if self._fts:
+            self.db.execute("INSERT INTO epi_fts(rowid,findings) VALUES(?,?)",
+                            (cur.lastrowid, " ".join(findings)))
+        # promote procedural technique ONLY from a verified solve (never store the flag)
