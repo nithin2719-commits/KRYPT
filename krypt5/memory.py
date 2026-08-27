@@ -109,3 +109,6 @@ class Memory:
         """)
         try:
             c.executescript("""
+            CREATE VIRTUAL TABLE IF NOT EXISTS proc_fts USING fts5(detail, content='procedural', content_rowid='id');
+            CREATE VIRTUAL TABLE IF NOT EXISTS epi_fts USING fts5(findings, content='episodic', content_rowid='id');
+            """)
