@@ -106,3 +106,6 @@ class Memory:
         CREATE TABLE IF NOT EXISTS semantic(
           id INTEGER PRIMARY KEY, category TEXT, note TEXT, source TEXT,
           UNIQUE(note));
+        """)
+        try:
+            c.executescript("""
