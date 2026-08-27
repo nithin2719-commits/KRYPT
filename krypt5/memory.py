@@ -127,3 +127,6 @@ class Memory:
                  method="", steps=0):
         tools = list(tools or []); findings = list(findings or [])
         cur = self.db.execute(
+            "INSERT INTO episodic(ts,chal_id,category,brains,tools,findings,flag,prefix,"
+            "verified,method,steps) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+            (time.time(), cid, category, json.dumps(brains or []), json.dumps(tools),
