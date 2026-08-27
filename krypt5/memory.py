@@ -142,3 +142,6 @@ class Memory:
                       + (f" using {', '.join(tools[:5])}" if tools else ""))
             self._promote(category, tech, detail, win=True)
             for t in tools[:4]:
+                base = t.split(":")[0]
+                self._promote(category, f"tool:{base}", f"{category}: {base} advanced the solve", win=True)
+        self.db.commit()
