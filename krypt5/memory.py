@@ -130,3 +130,6 @@ class Memory:
             "INSERT INTO episodic(ts,chal_id,category,brains,tools,findings,flag,prefix,"
             "verified,method,steps) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
             (time.time(), cid, category, json.dumps(brains or []), json.dumps(tools),
+             json.dumps(findings), flag if verified else None, prefix,
+             int(bool(verified)), method, steps))
+        if self._fts:
