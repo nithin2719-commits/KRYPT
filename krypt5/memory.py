@@ -172,3 +172,6 @@ class Memory:
         # procedural: category rows first, scored by wins + keyword overlap
         rows = c.execute("SELECT technique,detail,wins,category FROM procedural "
                          "ORDER BY wins DESC LIMIT 200").fetchall()
+        scored = []
+        for r in rows:
+            sim = _overlap(q, _toks(r["detail"]))
