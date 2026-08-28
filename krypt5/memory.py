@@ -166,3 +166,6 @@ class Memory:
     def recall(self, category: str, challenge_text: str, k: int = 5) -> RecallResult:
         q = _toks(challenge_text)
         res = RecallResult()
+        c = self.db
+        # same-challenge resume (allowed to surface the flag)
+        cid = None
