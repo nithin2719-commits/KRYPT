@@ -169,3 +169,6 @@ class Memory:
         c = self.db
         # same-challenge resume (allowed to surface the flag)
         cid = None
+        # procedural: category rows first, scored by wins + keyword overlap
+        rows = c.execute("SELECT technique,detail,wins,category FROM procedural "
+                         "ORDER BY wins DESC LIMIT 200").fetchall()
