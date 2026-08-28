@@ -145,3 +145,6 @@ class Memory:
                 base = t.split(":")[0]
                 self._promote(category, f"tool:{base}", f"{category}: {base} advanced the solve", win=True)
         self.db.commit()
+
+    def _promote(self, category: str, technique: str, detail: str, win: bool):
+        c = self.db
