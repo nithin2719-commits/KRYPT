@@ -163,3 +163,6 @@ class Memory:
                 c.execute("INSERT INTO proc_fts(rowid,detail) VALUES(?,?)", (pid, detail))
 
     # -- read (hybrid: FTS keyword + token-overlap rerank) ----------------
+    def recall(self, category: str, challenge_text: str, k: int = 5) -> RecallResult:
+        q = _toks(challenge_text)
+        res = RecallResult()
