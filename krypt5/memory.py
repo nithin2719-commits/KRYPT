@@ -175,3 +175,6 @@ class Memory:
         scored = []
         for r in rows:
             sim = _overlap(q, _toks(r["detail"]))
+            boost = 0.4 if r["category"] == category else 0.0
+            scored.append((r["wins"] * 0.1 + sim + boost, r["technique"], r["detail"], r["wins"]))
+        scored.sort(reverse=True)
