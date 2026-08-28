@@ -160,3 +160,6 @@ class Memory:
                             (category, technique, detail, 1 if win else 0, 0 if win else 1, time.time()))
             pid = cur.lastrowid
             if self._fts:
+                c.execute("INSERT INTO proc_fts(rowid,detail) VALUES(?,?)", (pid, detail))
+
+    # -- read (hybrid: FTS keyword + token-overlap rerank) ----------------
