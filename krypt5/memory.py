@@ -148,3 +148,6 @@ class Memory:
 
     def _promote(self, category: str, technique: str, detail: str, win: bool):
         c = self.db
+        row = c.execute("SELECT id,wins,losses FROM procedural WHERE category=? AND technique=?",
+                        (category, technique)).fetchone()
+        if row:
