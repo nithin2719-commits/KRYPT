@@ -154,3 +154,6 @@ class Memory:
             c.execute("UPDATE procedural SET wins=wins+?,losses=losses+?,detail=?,last_ts=? WHERE id=?",
                       (1 if win else 0, 0 if win else 1, detail, time.time(), row["id"]))
             pid = row["id"]
+        else:
+            cur = c.execute("INSERT INTO procedural(category,technique,detail,wins,losses,last_ts)"
+                            " VALUES(?,?,?,?,?,?)",
