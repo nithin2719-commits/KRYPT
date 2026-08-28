@@ -151,3 +151,6 @@ class Memory:
         row = c.execute("SELECT id,wins,losses FROM procedural WHERE category=? AND technique=?",
                         (category, technique)).fetchone()
         if row:
+            c.execute("UPDATE procedural SET wins=wins+?,losses=losses+?,detail=?,last_ts=? WHERE id=?",
+                      (1 if win else 0, 0 if win else 1, detail, time.time(), row["id"]))
+            pid = row["id"]
