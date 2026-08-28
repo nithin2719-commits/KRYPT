@@ -157,3 +157,6 @@ class Memory:
         else:
             cur = c.execute("INSERT INTO procedural(category,technique,detail,wins,losses,last_ts)"
                             " VALUES(?,?,?,?,?,?)",
+                            (category, technique, detail, 1 if win else 0, 0 if win else 1, time.time()))
+            pid = cur.lastrowid
+            if self._fts:
