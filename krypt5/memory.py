@@ -190,3 +190,6 @@ class Memory:
         eh = []
         for r in epis:
             text = (r["findings"] or "") + " " + (r["category"] or "")
+            sim = _overlap(q, _toks(text)) + (0.3 if r["category"] == category else 0)
+            if sim > 0.1:
+                eh.append((sim, json.loads(r["tools"] or "[]"), r["method"]))
