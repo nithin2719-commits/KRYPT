@@ -181,3 +181,6 @@ class Memory:
         res.procedural = [(t, d, w) for _, t, d, w in scored[:k] if _ > 0.05]
         # semantic: category + keyword
         for r in c.execute("SELECT note,category FROM semantic").fetchall():
+            if r["category"] == category or _overlap(q, _toks(r["note"])) > 0.08:
+                res.semantic.append(r["note"])
+        res.semantic = res.semantic[:4]
