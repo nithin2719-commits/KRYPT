@@ -205,3 +205,6 @@ class Memory:
 
     def search(self, query: str, k: int = 8) -> list:
         """Knowledge-MCP backend: free-text search over procedural + semantic."""
+        q = _toks(query)
+        out = []
+        for r in self.db.execute("SELECT technique,detail,wins FROM procedural").fetchall():
