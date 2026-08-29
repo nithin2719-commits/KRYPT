@@ -196,3 +196,6 @@ class Memory:
         eh.sort(reverse=True)
         res.episodic_hints = [(tools, m, s) for s, tools, m in eh[:3]]
         return res
+
+    def resume(self, cid: str) -> Optional[str]:
+        """Flag from a PRIOR verified solve of the SAME challenge id (resume only)."""
