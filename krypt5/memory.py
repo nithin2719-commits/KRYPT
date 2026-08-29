@@ -199,3 +199,6 @@ class Memory:
 
     def resume(self, cid: str) -> Optional[str]:
         """Flag from a PRIOR verified solve of the SAME challenge id (resume only)."""
+        r = self.db.execute("SELECT flag FROM episodic WHERE chal_id=? AND verified=1 "
+                            "AND flag IS NOT NULL ORDER BY ts DESC LIMIT 1", (cid,)).fetchone()
+        return r["flag"] if r else None
