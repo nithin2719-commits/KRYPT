@@ -193,3 +193,6 @@ class Memory:
             sim = _overlap(q, _toks(text)) + (0.3 if r["category"] == category else 0)
             if sim > 0.1:
                 eh.append((sim, json.loads(r["tools"] or "[]"), r["method"]))
+        eh.sort(reverse=True)
+        res.episodic_hints = [(tools, m, s) for s, tools, m in eh[:3]]
+        return res
