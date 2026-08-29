@@ -202,3 +202,6 @@ class Memory:
         r = self.db.execute("SELECT flag FROM episodic WHERE chal_id=? AND verified=1 "
                             "AND flag IS NOT NULL ORDER BY ts DESC LIMIT 1", (cid,)).fetchone()
         return r["flag"] if r else None
+
+    def search(self, query: str, k: int = 8) -> list:
+        """Knowledge-MCP backend: free-text search over procedural + semantic."""
