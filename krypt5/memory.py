@@ -178,3 +178,6 @@ class Memory:
             boost = 0.4 if r["category"] == category else 0.0
             scored.append((r["wins"] * 0.1 + sim + boost, r["technique"], r["detail"], r["wins"]))
         scored.sort(reverse=True)
+        res.procedural = [(t, d, w) for _, t, d, w in scored[:k] if _ > 0.05]
+        # semantic: category + keyword
+        for r in c.execute("SELECT note,category FROM semantic").fetchall():
