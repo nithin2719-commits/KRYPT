@@ -187,3 +187,6 @@ class Memory:
         # episodic hints: similar past challenges (tools/method only — NO flags)
         epis = c.execute("SELECT tools,method,findings,category,verified FROM episodic "
                          "WHERE verified=1 ORDER BY ts DESC LIMIT 200").fetchall()
+        eh = []
+        for r in epis:
+            text = (r["findings"] or "") + " " + (r["category"] or "")
