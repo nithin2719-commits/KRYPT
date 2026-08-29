@@ -208,3 +208,6 @@ class Memory:
         q = _toks(query)
         out = []
         for r in self.db.execute("SELECT technique,detail,wins FROM procedural").fetchall():
+            s = _overlap(q, _toks(r["detail"]))
+            if s > 0.05:
+                out.append((s + r["wins"] * 0.05, f"[{r['technique']} ×{r['wins']}] {r['detail']}"))
