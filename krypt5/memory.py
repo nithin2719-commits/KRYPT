@@ -184,3 +184,6 @@ class Memory:
             if r["category"] == category or _overlap(q, _toks(r["note"])) > 0.08:
                 res.semantic.append(r["note"])
         res.semantic = res.semantic[:4]
+        # episodic hints: similar past challenges (tools/method only — NO flags)
+        epis = c.execute("SELECT tools,method,findings,category,verified FROM episodic "
+                         "WHERE verified=1 ORDER BY ts DESC LIMIT 200").fetchall()
