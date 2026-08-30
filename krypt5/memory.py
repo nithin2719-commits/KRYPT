@@ -223,3 +223,6 @@ class Memory:
         return {
             "episodic": c.execute("SELECT COUNT(*) n FROM episodic").fetchone()["n"],
             "solved": c.execute("SELECT COUNT(*) n FROM episodic WHERE verified=1").fetchone()["n"],
+            "procedural": c.execute("SELECT COUNT(*) n FROM procedural").fetchone()["n"],
+            "semantic": c.execute("SELECT COUNT(*) n FROM semantic").fetchone()["n"],
+            "top": [dict(r) for r in c.execute(
