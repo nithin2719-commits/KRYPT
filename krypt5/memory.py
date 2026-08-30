@@ -217,3 +217,6 @@ class Memory:
                 out.append((s, r["note"]))
         out.sort(reverse=True)
         return [t for _, t in out[:k]]
+
+    def stats(self) -> dict:
+        c = self.db
