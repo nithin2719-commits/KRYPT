@@ -232,3 +232,5 @@ class Memory:
     def close(self):
         try:
             self.db.close()
+        except Exception:
+            pass
