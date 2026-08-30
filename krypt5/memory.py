@@ -229,3 +229,6 @@ class Memory:
                 "SELECT category,technique,wins FROM procedural ORDER BY wins DESC LIMIT 6").fetchall()],
         }
 
+    def close(self):
+        try:
+            self.db.close()
