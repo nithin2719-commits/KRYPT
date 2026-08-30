@@ -7,3 +7,6 @@ actually moves solve rate:
     *transient specialist Executors* and revises on their feedback. Ablating the
     Planner drops the solve rate 19% -> 14%: the planner is the load-bearing part.
   * EnIGMA (arXiv:2409.16165) — context management (compact summaries) beats piling
+    on agents.
+  * STRIATUM-CTF (arXiv:2603.22577) — structured, typed tool feedback over free text.
+
