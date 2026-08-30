@@ -214,3 +214,6 @@ class Memory:
         for r in self.db.execute("SELECT note FROM semantic").fetchall():
             s = _overlap(q, _toks(r["note"]))
             if s > 0.05:
+                out.append((s, r["note"]))
+        out.sort(reverse=True)
+        return [t for _, t in out[:k]]
