@@ -226,3 +226,6 @@ class Memory:
             "procedural": c.execute("SELECT COUNT(*) n FROM procedural").fetchone()["n"],
             "semantic": c.execute("SELECT COUNT(*) n FROM semantic").fetchone()["n"],
             "top": [dict(r) for r in c.execute(
+                "SELECT category,technique,wins FROM procedural ORDER BY wins DESC LIMIT 6").fetchall()],
+        }
+
