@@ -220,3 +220,6 @@ class Memory:
 
     def stats(self) -> dict:
         c = self.db
+        return {
+            "episodic": c.execute("SELECT COUNT(*) n FROM episodic").fetchone()["n"],
+            "solved": c.execute("SELECT COUNT(*) n FROM episodic WHERE verified=1").fetchone()["n"],
