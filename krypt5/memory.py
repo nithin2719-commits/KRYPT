@@ -211,3 +211,6 @@ class Memory:
             s = _overlap(q, _toks(r["detail"]))
             if s > 0.05:
                 out.append((s + r["wins"] * 0.05, f"[{r['technique']} ×{r['wins']}] {r['detail']}"))
+        for r in self.db.execute("SELECT note FROM semantic").fetchall():
+            s = _overlap(q, _toks(r["note"]))
+            if s > 0.05:
