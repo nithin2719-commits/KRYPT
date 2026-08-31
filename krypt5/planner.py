@@ -10,3 +10,6 @@ actually moves solve rate:
     on agents.
   * STRIATUM-CTF (arXiv:2603.22577) — structured, typed tool feedback over free text.
 
+KRYPT already has the pieces a flat agent needs (router + failover, MCP hub,
+decode-ladder, RSA-lab, GPU crack, injection/decoy defence). What it lacked was the
+*planner*. This module adds exactly that and nothing more:
