@@ -19,3 +19,6 @@ decode-ladder, RSA-lab, GPU crack, injection/decoy defence). What it lacked was 
 The Planner runs the existing `agent.solve()` as its Executor. Its value over a
 single flat solve() is real and measurable on multi-step challenges (the L3m0n
 class Nithin lost on):
+  1. carries a compact EVIDENCE LOG between attempts, so attempt N+1 builds on N;
+  2. escalates to a stronger brain when attempts STAGNATE (no new findings);
+  3. pivots the specialist category when one domain dead-ends;
