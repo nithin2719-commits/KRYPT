@@ -25,3 +25,6 @@ class Nithin lost on):
   4. VERIFIES a candidate flag was *derived from evidence* before accepting it
      (never counts a guessed/announced flag as solved).
 
+Deliberately small — the orchestration backbone is deterministic and unit-testable
+with a stub router; brains are only consulted for the actual solving work.
+"""
