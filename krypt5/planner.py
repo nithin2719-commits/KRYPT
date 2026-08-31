@@ -31,3 +31,6 @@ with a stub router; brains are only consulted for the actual solving work.
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass, field
+from typing import Callable, Optional
+
