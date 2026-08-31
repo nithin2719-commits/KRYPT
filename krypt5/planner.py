@@ -22,3 +22,6 @@ class Nithin lost on):
   1. carries a compact EVIDENCE LOG between attempts, so attempt N+1 builds on N;
   2. escalates to a stronger brain when attempts STAGNATE (no new findings);
   3. pivots the specialist category when one domain dead-ends;
+  4. VERIFIES a candidate flag was *derived from evidence* before accepting it
+     (never counts a guessed/announced flag as solved).
+
