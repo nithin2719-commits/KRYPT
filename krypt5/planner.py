@@ -28,3 +28,6 @@ class Nithin lost on):
 Deliberately small — the orchestration backbone is deterministic and unit-testable
 with a stub router; brains are only consulted for the actual solving work.
 """
+from __future__ import annotations
+
+import re
