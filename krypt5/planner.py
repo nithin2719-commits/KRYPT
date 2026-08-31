@@ -13,3 +13,6 @@ actually moves solve rate:
 KRYPT already has the pieces a flat agent needs (router + failover, MCP hub,
 decode-ladder, RSA-lab, GPU crack, injection/decoy defence). What it lacked was the
 *planner*. This module adds exactly that and nothing more:
+
+  OBSERVE -> CLASSIFY -> PLAN -> DELEGATE -> ANALYZE -> VERIFY -> UPDATE
+
