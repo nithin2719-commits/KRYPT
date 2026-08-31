@@ -16,3 +16,6 @@ decode-ladder, RSA-lab, GPU crack, injection/decoy defence). What it lacked was 
 
   OBSERVE -> CLASSIFY -> PLAN -> DELEGATE -> ANALYZE -> VERIFY -> UPDATE
 
+The Planner runs the existing `agent.solve()` as its Executor. Its value over a
+single flat solve() is real and measurable on multi-step challenges (the L3m0n
+class Nithin lost on):
