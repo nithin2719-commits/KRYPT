@@ -34,3 +34,6 @@ import re
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
+from . import agent, categories
+from .tools import (DEFAULT_FLAG_RE, is_placeholder_flag, is_self_labeled_decoy)
+from .recipes import plausible_flag
