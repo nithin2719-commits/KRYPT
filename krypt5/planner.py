@@ -40,3 +40,6 @@ from .recipes import plausible_flag
 from .budget import Budget, progress_score
 
 OnEvent = Optional[Callable[[str, str], None]]
+
+
+# --- escalation ladder: progressively stronger brains floated via `prefer=` ----
