@@ -64,3 +64,6 @@ _PIVOTS = {
 @dataclass
 class EvidenceCard:
     """The compact, structured report every specialist attempt returns (STRIATUM
+    typed-feedback / D-CIPHER task-summary). Kept small on purpose — this is what
+    gets carried into the next attempt's context, not the whole transcript."""
+    task: str
