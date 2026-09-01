@@ -55,3 +55,6 @@ _PIVOTS = {
     "pwn": ["rev", "misc"],
     "web": ["misc", "crypto"],
     "forensics": ["stego", "misc"],
+    "stego": ["forensics", "misc"],
+    "osint": ["misc", "web"],
+    "misc": ["crypto", "forensics"],
