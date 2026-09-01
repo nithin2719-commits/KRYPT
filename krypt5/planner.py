@@ -67,3 +67,6 @@ class EvidenceCard:
     typed-feedback / D-CIPHER task-summary). Kept small on purpose — this is what
     gets carried into the next attempt's context, not the whole transcript."""
     task: str
+    category: str
+    brain: str
+    tools_used: list[str] = field(default_factory=list)
