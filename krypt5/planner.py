@@ -52,3 +52,6 @@ _ESCALATION = [None, "nvidia", "agy-hydrogen", "anthropic", "claude-cli"]
 _PIVOTS = {
     "crypto": ["misc", "rev"],
     "rev": ["pwn", "misc"],
+    "pwn": ["rev", "misc"],
+    "web": ["misc", "crypto"],
+    "forensics": ["stego", "misc"],
