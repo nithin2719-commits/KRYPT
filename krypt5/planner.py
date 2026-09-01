@@ -58,3 +58,6 @@ _PIVOTS = {
     "stego": ["forensics", "misc"],
     "osint": ["misc", "web"],
     "misc": ["crypto", "forensics"],
+}
+
+
