@@ -49,3 +49,6 @@ OnEvent = Optional[Callable[[str, str], None]]
 _ESCALATION = [None, "nvidia", "agy-hydrogen", "anthropic", "claude-cli"]
 
 # adjacent categories to pivot to when a domain dead-ends (cheap breadth)
+_PIVOTS = {
+    "crypto": ["misc", "rev"],
+    "rev": ["pwn", "misc"],
