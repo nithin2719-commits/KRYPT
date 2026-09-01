@@ -61,3 +61,6 @@ _PIVOTS = {
 }
 
 
+@dataclass
+class EvidenceCard:
+    """The compact, structured report every specialist attempt returns (STRIATUM
