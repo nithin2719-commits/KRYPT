@@ -46,3 +46,6 @@ OnEvent = Optional[Callable[[str, str], None]]
 # None = the category's default (fast completion brains first). Each later tier
 # floats a stronger brain to the front WITHOUT disabling failover to the rest, so a
 # dead brain (e.g. agy quota) is simply skipped — the ladder stays robust.
+_ESCALATION = [None, "nvidia", "agy-hydrogen", "anthropic", "claude-cli"]
+
+# adjacent categories to pivot to when a domain dead-ends (cheap breadth)
