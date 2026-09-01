@@ -43,3 +43,6 @@ OnEvent = Optional[Callable[[str, str], None]]
 
 
 # --- escalation ladder: progressively stronger brains floated via `prefer=` ----
+# None = the category's default (fast completion brains first). Each later tier
+# floats a stronger brain to the front WITHOUT disabling failover to the rest, so a
+# dead brain (e.g. agy quota) is simply skipped — the ladder stays robust.
