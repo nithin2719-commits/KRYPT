@@ -70,3 +70,6 @@ class EvidenceCard:
     category: str
     brain: str
     tools_used: list[str] = field(default_factory=list)
+    findings: list[str] = field(default_factory=list)
+    open_questions: list[str] = field(default_factory=list)
+    flag_candidate: Optional[str] = None
