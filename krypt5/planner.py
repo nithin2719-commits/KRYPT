@@ -76,3 +76,6 @@ class EvidenceCard:
     verified: bool = False
     method: str = ""
     steps: int = 0
+
+    def render(self) -> str:
+        L = [f"[{self.category} via {self.brain}, {self.steps} steps] {self.task}"]
