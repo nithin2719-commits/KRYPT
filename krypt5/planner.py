@@ -88,3 +88,6 @@ class EvidenceCard:
         if self.flag_candidate:
             tag = "VERIFIED" if self.verified else "unverified"
             L.append(f"  candidate flag ({tag}): {self.flag_candidate}")
+        return "\n".join(L)
+
+
