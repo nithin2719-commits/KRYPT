@@ -94,3 +94,6 @@ class EvidenceCard:
 @dataclass
 class PlannerState:
     objective: str
+    category: str
+    cards: list[EvidenceCard] = field(default_factory=list)
+    tier: int = 0                     # index into _ESCALATION
