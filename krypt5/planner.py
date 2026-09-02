@@ -91,3 +91,6 @@ class EvidenceCard:
         return "\n".join(L)
 
 
+@dataclass
+class PlannerState:
+    objective: str
