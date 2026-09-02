@@ -73,3 +73,6 @@ class EvidenceCard:
     findings: list[str] = field(default_factory=list)
     open_questions: list[str] = field(default_factory=list)
     flag_candidate: Optional[str] = None
+    verified: bool = False
+    method: str = ""
+    steps: int = 0
