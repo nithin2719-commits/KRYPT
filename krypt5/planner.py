@@ -82,3 +82,6 @@ class EvidenceCard:
         if self.tools_used:
             L.append("  tools: " + ", ".join(self.tools_used[:8]))
         for f in self.findings[:6]:
+            L.append("  • " + f)
+        if self.open_questions:
+            L.append("  open: " + "; ".join(self.open_questions[:3]))
