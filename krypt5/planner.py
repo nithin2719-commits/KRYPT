@@ -85,3 +85,6 @@ class EvidenceCard:
             L.append("  • " + f)
         if self.open_questions:
             L.append("  open: " + "; ".join(self.open_questions[:3]))
+        if self.flag_candidate:
+            tag = "VERIFIED" if self.verified else "unverified"
+            L.append(f"  candidate flag ({tag}): {self.flag_candidate}")
