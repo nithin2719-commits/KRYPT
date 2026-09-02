@@ -79,3 +79,6 @@ class EvidenceCard:
 
     def render(self) -> str:
         L = [f"[{self.category} via {self.brain}, {self.steps} steps] {self.task}"]
+        if self.tools_used:
+            L.append("  tools: " + ", ".join(self.tools_used[:8]))
+        for f in self.findings[:6]:
