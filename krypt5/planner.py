@@ -121,3 +121,6 @@ class PlanResult:
     state: PlannerState
     method: str = ""
 
+    @property
+    def solved(self) -> bool:
+        return self.flag is not None
