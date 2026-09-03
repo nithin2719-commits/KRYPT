@@ -106,3 +106,6 @@ class PlannerState:
     def context(self) -> str:
         parts = []
         if self.prior:
+            parts.append(self.prior)
+        if self.cards:
+            parts.append("EVIDENCE LOG (what earlier attempts established):\n" +
