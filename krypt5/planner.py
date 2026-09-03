@@ -100,3 +100,6 @@ class PlannerState:
     stagnation: int = 0               # consecutive attempts with no new evidence
     tried: set = field(default_factory=set)   # (category, tier) pairs already run
     seen_tools: set = field(default_factory=set)
+    seen_findings: set = field(default_factory=set)
+    prior: str = ""                   # recalled knowledge from persistent memory
+
