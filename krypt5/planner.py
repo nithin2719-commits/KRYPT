@@ -124,3 +124,6 @@ class PlanResult:
     @property
     def solved(self) -> bool:
         return self.flag is not None
+
+    @property
+    def brains_used(self) -> list:
