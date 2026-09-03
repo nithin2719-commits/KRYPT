@@ -130,3 +130,6 @@ class PlanResult:
         seen, out = set(), []
         for c in self.state.cards:
             if c.brain and c.brain not in seen and c.brain != "—":
+                seen.add(c.brain); out.append(c.brain)
+        return out
+
