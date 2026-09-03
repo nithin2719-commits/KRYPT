@@ -103,3 +103,6 @@ class PlannerState:
     seen_findings: set = field(default_factory=set)
     prior: str = ""                   # recalled knowledge from persistent memory
 
+    def context(self) -> str:
+        parts = []
+        if self.prior:
