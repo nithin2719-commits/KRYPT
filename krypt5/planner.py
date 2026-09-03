@@ -115,3 +115,6 @@ class PlannerState:
 
 @dataclass
 class PlanResult:
+    flag: Optional[str]
+    verified: bool
+    attempts: int
