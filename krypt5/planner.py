@@ -97,3 +97,6 @@ class PlannerState:
     category: str
     cards: list[EvidenceCard] = field(default_factory=list)
     tier: int = 0                     # index into _ESCALATION
+    stagnation: int = 0               # consecutive attempts with no new evidence
+    tried: set = field(default_factory=set)   # (category, tier) pairs already run
+    seen_tools: set = field(default_factory=set)
