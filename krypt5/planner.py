@@ -112,3 +112,6 @@ class PlannerState:
                          "\n".join(c.render() for c in self.cards[-6:]))
         return "\n\n".join(parts)
 
+
+@dataclass
+class PlanResult:
