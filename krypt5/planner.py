@@ -109,3 +109,6 @@ class PlannerState:
             parts.append(self.prior)
         if self.cards:
             parts.append("EVIDENCE LOG (what earlier attempts established):\n" +
+                         "\n".join(c.render() for c in self.cards[-6:]))
+        return "\n\n".join(parts)
+
