@@ -118,3 +118,6 @@ class PlanResult:
     flag: Optional[str]
     verified: bool
     attempts: int
+    state: PlannerState
+    method: str = ""
+
