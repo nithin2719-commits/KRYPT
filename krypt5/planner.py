@@ -127,3 +127,6 @@ class PlanResult:
 
     @property
     def brains_used(self) -> list:
+        seen, out = set(), []
+        for c in self.state.cards:
+            if c.brain and c.brain not in seen and c.brain != "—":
