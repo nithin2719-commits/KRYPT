@@ -154,3 +154,6 @@ def card_from_result(task: str, cat: str, res: "agent.SolveResult") -> EvidenceC
             kind, cmd = m.group(1), m.group(2)
             tools.append(f"{kind}:{cmd.split(chr(10))[0][:48]}")
         # pull a short note from the observation tail
+        if "-> " in line:
+            obs = line.split("-> ", 1)[1].strip()
+            if obs and "flag{" not in obs.lower() and len(obs) > 8:
