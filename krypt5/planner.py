@@ -151,3 +151,6 @@ def card_from_result(task: str, cat: str, res: "agent.SolveResult") -> EvidenceC
     for line in res.log:
         m = _TOOL_RE.match(line)
         if m:
+            kind, cmd = m.group(1), m.group(2)
+            tools.append(f"{kind}:{cmd.split(chr(10))[0][:48]}")
+        # pull a short note from the observation tail
