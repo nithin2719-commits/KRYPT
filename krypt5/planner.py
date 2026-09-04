@@ -139,3 +139,6 @@ class PlanResult:
 
 
 # ---------------------------------------------------------------------------
+# evidence extraction + verification (deterministic — no brain needed)
+# ---------------------------------------------------------------------------
+_TOOL_RE = re.compile(r"step \d+ \[(\w+)\]\s*(.+)")
