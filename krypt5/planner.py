@@ -142,3 +142,6 @@ class PlanResult:
 # evidence extraction + verification (deterministic — no brain needed)
 # ---------------------------------------------------------------------------
 _TOOL_RE = re.compile(r"step \d+ \[(\w+)\]\s*(.+)")
+
+
+def card_from_result(task: str, cat: str, res: "agent.SolveResult") -> EvidenceCard:
