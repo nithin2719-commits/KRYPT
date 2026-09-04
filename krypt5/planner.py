@@ -133,3 +133,6 @@ class PlanResult:
                 seen.add(c.brain); out.append(c.brain)
         return out
 
+    @property
+    def steps(self) -> int:
+        return sum(c.steps for c in self.state.cards)
