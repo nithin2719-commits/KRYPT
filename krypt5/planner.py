@@ -148,3 +148,6 @@ def card_from_result(task: str, cat: str, res: "agent.SolveResult") -> EvidenceC
     """Summarise a solve() attempt into a compact evidence card, heuristically —
     which tools ran, what intermediate (non-flag) outputs appeared, open questions."""
     tools, findings = [], []
+    for line in res.log:
+        m = _TOOL_RE.match(line)
+        if m:
