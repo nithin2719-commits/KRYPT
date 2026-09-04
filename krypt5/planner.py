@@ -136,3 +136,6 @@ class PlanResult:
     @property
     def steps(self) -> int:
         return sum(c.steps for c in self.state.cards)
+
+
+# ---------------------------------------------------------------------------
