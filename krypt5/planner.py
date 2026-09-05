@@ -175,3 +175,6 @@ def verify_flag(flag: Optional[str], res: "agent.SolveResult",
     recipe, not merely asserted by a model. Deterministic solvers (auto/ladder/rsa)
     are evidence by construction."""
     if not flag:
+        return False, "no candidate"
+    if not plausible_flag(flag) and "{" in flag:
+        # deterministic methods may yield a legitimately odd inner; only reject a
