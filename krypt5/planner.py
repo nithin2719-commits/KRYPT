@@ -163,3 +163,6 @@ def card_from_result(task: str, cat: str, res: "agent.SolveResult") -> EvidenceC
                                 "transform/tool or a stronger brain"]
     return EvidenceCard(task=task, category=cat, brain=brain,
                         tools_used=tools[:8], findings=findings[:6],
+                        open_questions=oq, flag_candidate=res.flag,
+                        method=res.method, steps=res.steps)
+
