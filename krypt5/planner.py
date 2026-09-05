@@ -181,3 +181,6 @@ def verify_flag(flag: Optional[str], res: "agent.SolveResult",
         # malformed brace-flag from the agent path
         if res.method == "agent":
             return False, "implausible flag shape"
+    if is_placeholder_flag(flag):
+        return False, "template placeholder (e.g. L3m0n{...} sample)"
+    if is_self_labeled_decoy(flag):
