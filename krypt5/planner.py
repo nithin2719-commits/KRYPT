@@ -169,3 +169,6 @@ def card_from_result(task: str, cat: str, res: "agent.SolveResult") -> EvidenceC
 
 def verify_flag(flag: Optional[str], res: "agent.SolveResult",
                 expect_prefix: str = "") -> tuple[bool, str]:
+    """Independent verification gate (Part 7). A flag is accepted only when it is
+    well-formed, not a known decoy/placeholder, matches the expected format, AND was
+    DERIVED FROM EVIDENCE — i.e. it appears in the attempt's own tool output or
