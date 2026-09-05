@@ -157,3 +157,6 @@ def card_from_result(task: str, cat: str, res: "agent.SolveResult") -> EvidenceC
         if "-> " in line:
             obs = line.split("-> ", 1)[1].strip()
             if obs and "flag{" not in obs.lower() and len(obs) > 8:
+                findings.append(obs[:120])
+    brain = res.brains_used[-1] if res.brains_used else "—"
+    oq = [] if res.solved else ["not solved at this tier — needs a different "
