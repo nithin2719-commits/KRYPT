@@ -178,3 +178,6 @@ def verify_flag(flag: Optional[str], res: "agent.SolveResult",
         return False, "no candidate"
     if not plausible_flag(flag) and "{" in flag:
         # deterministic methods may yield a legitimately odd inner; only reject a
+        # malformed brace-flag from the agent path
+        if res.method == "agent":
+            return False, "implausible flag shape"
