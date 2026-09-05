@@ -166,3 +166,6 @@ def card_from_result(task: str, cat: str, res: "agent.SolveResult") -> EvidenceC
                         open_questions=oq, flag_candidate=res.flag,
                         method=res.method, steps=res.steps)
 
+
+def verify_flag(flag: Optional[str], res: "agent.SolveResult",
+                expect_prefix: str = "") -> tuple[bool, str]:
