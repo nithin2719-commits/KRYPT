@@ -226,3 +226,6 @@ def run(challenge: str, workdir: str, router, *,
             on_event(kind, detail)
 
     # OBSERVE + CLASSIFY
+    cat = categories.detect(challenge, workdir)
+    state = PlannerState(objective=challenge.strip() or "(work from the files)",
+                         category=cat)
