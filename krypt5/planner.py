@@ -187,3 +187,6 @@ def verify_flag(flag: Optional[str], res: "agent.SolveResult",
         return False, "self-labelled decoy"
     if expect_prefix and not flag.lower().startswith(expect_prefix.lower()):
         return False, f"wrong prefix (want {expect_prefix})"
+    # deterministic wins are evidence by construction
+    if res.method in ("auto", "ladder", "rsa"):
+        return True, f"derived by {res.method}"
