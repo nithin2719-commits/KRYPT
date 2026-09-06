@@ -220,3 +220,6 @@ def run(challenge: str, workdir: str, router, *,
         step_timeout: int = 40, on_event: OnEvent = None,
         memory=None, budget: Budget = None) -> PlanResult:
     """Persistent planner over transient specialist executors, with optional
+    persistent memory (prior-knowledge recall + resume) and a budget ceiling."""
+    def emit(kind, detail=""):
+        if on_event:
