@@ -229,3 +229,6 @@ def run(challenge: str, workdir: str, router, *,
     cat = categories.detect(challenge, workdir)
     state = PlannerState(objective=challenge.strip() or "(work from the files)",
                          category=cat)
+    emit("plan-classify", cat)
+
+    # MEMORY: resume an exact prior solve instantly; recall techniques for similar ones
