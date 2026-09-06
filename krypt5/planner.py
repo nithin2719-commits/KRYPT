@@ -202,3 +202,6 @@ def verify_flag(flag: Optional[str], res: "agent.SolveResult",
 
 def _store(memory, cid, category, card, res, prefix, verified):
     """Record an attempt into persistent memory (best-effort, never fatal)."""
+    try:
+        memory.remember(cid, category, brains=res.brains_used,
+                        tools=card.tools_used, findings=card.findings,
