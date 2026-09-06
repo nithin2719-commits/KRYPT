@@ -238,3 +238,6 @@ def run(challenge: str, workdir: str, router, *,
         manifest = agent._manifest(workdir)
         cid = _chal_id(challenge, manifest)
         rflag = memory.resume(cid)
+        if rflag and (not expect_prefix or rflag.lower().startswith(expect_prefix.lower())):
+            emit("plan-resume", f"{rflag} (verified in a previous run)")
+            card = EvidenceCard(task="memory resume", category=cat, brain="memory",
