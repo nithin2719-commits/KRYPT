@@ -235,3 +235,6 @@ def run(challenge: str, workdir: str, router, *,
     cid = None
     if memory is not None:
         from .memory import chal_id as _chal_id
+        manifest = agent._manifest(workdir)
+        cid = _chal_id(challenge, manifest)
+        rflag = memory.resume(cid)
