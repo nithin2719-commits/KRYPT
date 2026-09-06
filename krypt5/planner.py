@@ -205,3 +205,6 @@ def _store(memory, cid, category, card, res, prefix, verified):
     try:
         memory.remember(cid, category, brains=res.brains_used,
                         tools=card.tools_used, findings=card.findings,
+                        flag=res.flag, prefix=prefix, verified=verified,
+                        method=res.method, steps=res.steps)
+    except Exception:
