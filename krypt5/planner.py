@@ -190,3 +190,6 @@ def verify_flag(flag: Optional[str], res: "agent.SolveResult",
     # deterministic wins are evidence by construction
     if res.method in ("auto", "ladder", "rsa"):
         return True, f"derived by {res.method}"
+    # agent win: the flag must actually appear in a tool observation / transcript,
+    # not be a bare unsupported assertion.
+    blob = "\n".join(res.log) + "\n" + "\n".join(
