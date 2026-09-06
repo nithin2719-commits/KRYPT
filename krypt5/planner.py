@@ -223,3 +223,6 @@ def run(challenge: str, workdir: str, router, *,
     persistent memory (prior-knowledge recall + resume) and a budget ceiling."""
     def emit(kind, detail=""):
         if on_event:
+            on_event(kind, detail)
+
+    # OBSERVE + CLASSIFY
