@@ -232,3 +232,6 @@ def run(challenge: str, workdir: str, router, *,
     emit("plan-classify", cat)
 
     # MEMORY: resume an exact prior solve instantly; recall techniques for similar ones
+    cid = None
+    if memory is not None:
+        from .memory import chal_id as _chal_id
