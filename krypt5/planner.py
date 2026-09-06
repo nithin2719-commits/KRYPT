@@ -196,3 +196,6 @@ def verify_flag(flag: Optional[str], res: "agent.SolveResult",
         t.get("content", "") for t in res.transcript)
     if flag in blob:
         return True, "appears in derived tool output"
+    # it only showed up in the model's prose with no supporting observation
+    return False, "asserted by model but not supported by any tool output"
+
