@@ -199,3 +199,6 @@ def verify_flag(flag: Optional[str], res: "agent.SolveResult",
     # it only showed up in the model's prose with no supporting observation
     return False, "asserted by model but not supported by any tool output"
 
+
+def _store(memory, cid, category, card, res, prefix, verified):
+    """Record an attempt into persistent memory (best-effort, never fatal)."""
