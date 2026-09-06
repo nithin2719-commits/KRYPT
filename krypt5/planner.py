@@ -184,3 +184,6 @@ def verify_flag(flag: Optional[str], res: "agent.SolveResult",
     if is_placeholder_flag(flag):
         return False, "template placeholder (e.g. L3m0n{...} sample)"
     if is_self_labeled_decoy(flag):
+        return False, "self-labelled decoy"
+    if expect_prefix and not flag.lower().startswith(expect_prefix.lower()):
+        return False, f"wrong prefix (want {expect_prefix})"
