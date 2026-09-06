@@ -208,3 +208,6 @@ def _store(memory, cid, category, card, res, prefix, verified):
                         flag=res.flag, prefix=prefix, verified=verified,
                         method=res.method, steps=res.steps)
     except Exception:
+        pass
+
+
