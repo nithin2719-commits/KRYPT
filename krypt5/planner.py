@@ -214,3 +214,6 @@ def _store(memory, cid, category, card, res, prefix, verified):
 # ---------------------------------------------------------------------------
 # the Planner
 # ---------------------------------------------------------------------------
+def run(challenge: str, workdir: str, router, *,
+        flag_pattern: str = DEFAULT_FLAG_RE, expect_prefix: str = "",
+        hub=None, max_attempts: int = 6, steps_per_attempt: int = 8,
