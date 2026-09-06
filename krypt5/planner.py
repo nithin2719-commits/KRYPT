@@ -193,3 +193,6 @@ def verify_flag(flag: Optional[str], res: "agent.SolveResult",
     # agent win: the flag must actually appear in a tool observation / transcript,
     # not be a bare unsupported assertion.
     blob = "\n".join(res.log) + "\n" + "\n".join(
+        t.get("content", "") for t in res.transcript)
+    if flag in blob:
+        return True, "appears in derived tool output"
