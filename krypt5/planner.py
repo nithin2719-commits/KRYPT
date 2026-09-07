@@ -265,3 +265,6 @@ def run(challenge: str, workdir: str, router, *,
             emit("plan-budget", f"stopping: {why}")
             break
         budget.tick_attempt()
+        # PLAN — choose (category, brain tier) for this attempt
+        cur_cat = state.category
+        tier_name = _ESCALATION[min(state.tier, len(_ESCALATION) - 1)]
