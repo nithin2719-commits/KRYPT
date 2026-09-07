@@ -250,3 +250,6 @@ def run(challenge: str, workdir: str, router, *,
             state.prior = recall.render()
             if state.prior:
                 emit("plan-recall", f"{len(recall.procedural)} techniques, "
+                                    f"{len(recall.semantic)} facts")
+        except Exception:
+            pass
