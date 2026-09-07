@@ -262,3 +262,6 @@ def run(challenge: str, workdir: str, router, *,
     for attempt in range(1, max_attempts + 1):
         done, why = budget.exhausted()
         if done:
+            emit("plan-budget", f"stopping: {why}")
+            break
+        budget.tick_attempt()
