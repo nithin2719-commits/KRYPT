@@ -268,3 +268,6 @@ def run(challenge: str, workdir: str, router, *,
         # PLAN — choose (category, brain tier) for this attempt
         cur_cat = state.category
         tier_name = _ESCALATION[min(state.tier, len(_ESCALATION) - 1)]
+        # skip an escalation brain that isn't configured/available
+        while tier_name and available and tier_name not in available \
+                and state.tier < len(_ESCALATION) - 1:
