@@ -244,3 +244,6 @@ def run(challenge: str, workdir: str, router, *,
                                 flag_candidate=rflag, verified=True, method="memory")
             state.cards.append(card)
             return PlanResult(flag=rflag, verified=True, attempts=0, state=state,
+                              method="memory")
+        try:
+            recall = memory.recall(cat, challenge)
