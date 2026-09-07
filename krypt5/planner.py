@@ -277,3 +277,6 @@ def run(challenge: str, workdir: str, router, *,
         key = (cur_cat, state.tier)
         emit("plan-attempt", f"#{attempt} {cur_cat} tier={state.tier}"
                              f"{' prefer=' + prefer if prefer else ''}")
+
+        # DELEGATE — run the specialist executor (reuses the full solve pipeline:
+        # deterministic pre-pass + ReAct), seeded with the evidence log so far.
