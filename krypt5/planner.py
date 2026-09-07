@@ -256,3 +256,6 @@ def run(challenge: str, workdir: str, router, *,
 
     available = {p.name for p in getattr(router, "providers", []) if p.available()} \
         if hasattr(router, "providers") else set()
+    budget = budget or Budget(max_attempts=max_attempts)
+    budget.start()
+
