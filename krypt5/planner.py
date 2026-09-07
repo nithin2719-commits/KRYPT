@@ -259,3 +259,6 @@ def run(challenge: str, workdir: str, router, *,
     budget = budget or Budget(max_attempts=max_attempts)
     budget.start()
 
+    for attempt in range(1, max_attempts + 1):
+        done, why = budget.exhausted()
+        if done:
