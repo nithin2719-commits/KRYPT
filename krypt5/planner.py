@@ -271,3 +271,6 @@ def run(challenge: str, workdir: str, router, *,
         # skip an escalation brain that isn't configured/available
         while tier_name and available and tier_name not in available \
                 and state.tier < len(_ESCALATION) - 1:
+            state.tier += 1
+            tier_name = _ESCALATION[min(state.tier, len(_ESCALATION) - 1)]
+        prefer = tier_name or categories.preferred_brain(cur_cat)
