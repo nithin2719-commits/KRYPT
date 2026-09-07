@@ -253,3 +253,6 @@ def run(challenge: str, workdir: str, router, *,
                                     f"{len(recall.semantic)} facts")
         except Exception:
             pass
+
+    available = {p.name for p in getattr(router, "providers", []) if p.available()} \
+        if hasattr(router, "providers") else set()
