@@ -274,3 +274,6 @@ def run(challenge: str, workdir: str, router, *,
             state.tier += 1
             tier_name = _ESCALATION[min(state.tier, len(_ESCALATION) - 1)]
         prefer = tier_name or categories.preferred_brain(cur_cat)
+        key = (cur_cat, state.tier)
+        emit("plan-attempt", f"#{attempt} {cur_cat} tier={state.tier}"
+                             f"{' prefer=' + prefer if prefer else ''}")
