@@ -247,3 +247,6 @@ def run(challenge: str, workdir: str, router, *,
                               method="memory")
         try:
             recall = memory.recall(cat, challenge)
+            state.prior = recall.render()
+            if state.prior:
+                emit("plan-recall", f"{len(recall.procedural)} techniques, "
