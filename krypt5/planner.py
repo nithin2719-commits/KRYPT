@@ -307,3 +307,6 @@ def run(challenge: str, workdir: str, router, *,
             emit("plan-reject", f"{res.flag} rejected: {why}")
             card.findings.insert(0, f"candidate {res.flag} REJECTED: {why}")
             card.flag_candidate = None   # don't carry a rejected flag forward
+
+        state.cards.append(card)
+        state.tried.add(key)
