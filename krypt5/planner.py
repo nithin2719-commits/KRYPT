@@ -298,3 +298,6 @@ def run(challenge: str, workdir: str, router, *,
             card.verified = ok
             if ok:
                 card.findings.insert(0, f"flag verified: {why}")
+                state.cards.append(card)
+                if memory is not None and cid:
+                    _store(memory, cid, cur_cat, card, res, expect_prefix, verified=True)
