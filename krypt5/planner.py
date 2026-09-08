@@ -295,3 +295,6 @@ def run(challenge: str, workdir: str, router, *,
         # VERIFY before accepting (Part 7)
         if res.flag:
             ok, why = verify_flag(res.flag, res, expect_prefix)
+            card.verified = ok
+            if ok:
+                card.findings.insert(0, f"flag verified: {why}")
