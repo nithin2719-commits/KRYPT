@@ -292,3 +292,6 @@ def run(challenge: str, workdir: str, router, *,
         task = f"solve as {cur_cat}" + (f" (tier {state.tier})" if state.tier else "")
         card = card_from_result(task, cur_cat, res)
 
+        # VERIFY before accepting (Part 7)
+        if res.flag:
+            ok, why = verify_flag(res.flag, res, expect_prefix)
