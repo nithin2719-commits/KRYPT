@@ -280,3 +280,6 @@ def run(challenge: str, workdir: str, router, *,
 
         # DELEGATE — run the specialist executor (reuses the full solve pipeline:
         # deterministic pre-pass + ReAct), seeded with the evidence log so far.
+        ctx = state.context()
+        res = agent.solve(challenge, workdir, router,
+                          flag_pattern=flag_pattern, expect_prefix=expect_prefix,
