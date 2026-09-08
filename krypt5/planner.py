@@ -286,3 +286,6 @@ def run(challenge: str, workdir: str, router, *,
                           max_steps=steps_per_attempt, step_timeout=step_timeout,
                           hub=hub, prefer=prefer, context=ctx,
                           on_event=lambda k, d="": emit(f"exec:{k}", d))
+        budget.add_text(ctx, challenge, *res.log)   # rough token accounting
+
+        # ANALYZE — compact evidence card
