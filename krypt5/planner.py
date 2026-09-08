@@ -289,3 +289,6 @@ def run(challenge: str, workdir: str, router, *,
         budget.add_text(ctx, challenge, *res.log)   # rough token accounting
 
         # ANALYZE — compact evidence card
+        task = f"solve as {cur_cat}" + (f" (tier {state.tier})" if state.tier else "")
+        card = card_from_result(task, cur_cat, res)
+
