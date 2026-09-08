@@ -283,3 +283,6 @@ def run(challenge: str, workdir: str, router, *,
         ctx = state.context()
         res = agent.solve(challenge, workdir, router,
                           flag_pattern=flag_pattern, expect_prefix=expect_prefix,
+                          max_steps=steps_per_attempt, step_timeout=step_timeout,
+                          hub=hub, prefer=prefer, context=ctx,
+                          on_event=lambda k, d="": emit(f"exec:{k}", d))
