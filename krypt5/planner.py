@@ -310,3 +310,6 @@ def run(challenge: str, workdir: str, router, *,
 
         state.cards.append(card)
         state.tried.add(key)
+        if memory is not None and cid:
+            _store(memory, cid, cur_cat, card, res, expect_prefix, verified=False)
+
