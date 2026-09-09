@@ -325,3 +325,6 @@ def run(challenge: str, workdir: str, router, *,
              f"(+{len(new_tools)} tools, +{len(new_find)} findings) · {budget.summary()}")
 
         # decide the next move: escalate the brain on stagnation; once the ladder is
+        # exhausted at this category, pivot to an adjacent category and reset the tier.
+        if not progressed or res.method == "none":
+            if state.tier < len(_ESCALATION) - 1:
