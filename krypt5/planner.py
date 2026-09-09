@@ -322,3 +322,6 @@ def run(challenge: str, workdir: str, router, *,
         progressed = score >= 1.0
         state.stagnation = 0 if progressed else state.stagnation + 1
         emit("plan-update", f"attempt #{attempt}: progress={score:.1f} "
+             f"(+{len(new_tools)} tools, +{len(new_find)} findings) · {budget.summary()}")
+
+        # decide the next move: escalate the brain on stagnation; once the ladder is
