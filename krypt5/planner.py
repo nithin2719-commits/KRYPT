@@ -319,3 +319,6 @@ def run(challenge: str, workdir: str, router, *,
         state.seen_tools |= set(card.tools_used)
         state.seen_findings |= set(card.findings)
         score = progress_score(new_tools, new_find, bool(card.flag_candidate))
+        progressed = score >= 1.0
+        state.stagnation = 0 if progressed else state.stagnation + 1
+        emit("plan-update", f"attempt #{attempt}: progress={score:.1f} "
