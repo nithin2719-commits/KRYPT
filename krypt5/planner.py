@@ -313,3 +313,6 @@ def run(challenge: str, workdir: str, router, *,
         if memory is not None and cid:
             _store(memory, cid, cur_cat, card, res, expect_prefix, verified=False)
 
+        # UPDATE — progress SCORE (not just a repeat check): new tools/findings/candidate
+        new_tools = set(card.tools_used) - state.seen_tools
+        new_find = set(card.findings) - state.seen_findings
