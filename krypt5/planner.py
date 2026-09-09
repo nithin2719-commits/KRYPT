@@ -328,3 +328,6 @@ def run(challenge: str, workdir: str, router, *,
         # exhausted at this category, pivot to an adjacent category and reset the tier.
         if not progressed or res.method == "none":
             if state.tier < len(_ESCALATION) - 1:
+                state.tier += 1
+                emit("plan-escalate", f"-> tier {state.tier} "
+                     f"({_ESCALATION[min(state.tier, len(_ESCALATION)-1)] or 'default'})")
