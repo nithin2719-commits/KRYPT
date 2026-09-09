@@ -316,3 +316,6 @@ def run(challenge: str, workdir: str, router, *,
         # UPDATE — progress SCORE (not just a repeat check): new tools/findings/candidate
         new_tools = set(card.tools_used) - state.seen_tools
         new_find = set(card.findings) - state.seen_findings
+        state.seen_tools |= set(card.tools_used)
+        state.seen_findings |= set(card.findings)
+        score = progress_score(new_tools, new_find, bool(card.flag_candidate))
