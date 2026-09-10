@@ -4,3 +4,6 @@ Hard-enforced: every outbound campaign request passes through assert_fairplay(),
 which refuses any hint-read or unlock endpoint. Challenge details are scrubbed of
 hint text before they reach a brain, so KRYPT can't even see a hint to use it.
 Nithin was emphatic about this across versions — never weaken it.
+"""
+from __future__ import annotations
+
