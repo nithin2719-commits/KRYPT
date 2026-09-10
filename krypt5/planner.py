@@ -343,3 +343,5 @@ def run(challenge: str, workdir: str, router, *,
                     break
 
     emit("plan-giveup", f"{len(state.cards)} attempts, no verified flag")
+    return PlanResult(flag=None, verified=False,
+                      attempts=len(state.cards), state=state, method="none")
