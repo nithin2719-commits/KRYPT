@@ -331,3 +331,6 @@ def run(challenge: str, workdir: str, router, *,
                 state.tier += 1
                 emit("plan-escalate", f"-> tier {state.tier} "
                      f"({_ESCALATION[min(state.tier, len(_ESCALATION)-1)] or 'default'})")
+            else:
+                pivots = [c for c in _PIVOTS.get(cur_cat, ["misc"])
+                          if (c, 0) not in state.tried]
