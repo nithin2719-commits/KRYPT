@@ -334,3 +334,6 @@ def run(challenge: str, workdir: str, router, *,
             else:
                 pivots = [c for c in _PIVOTS.get(cur_cat, ["misc"])
                           if (c, 0) not in state.tried]
+                if pivots:
+                    state.category = pivots[0]
+                    state.tier = 0
