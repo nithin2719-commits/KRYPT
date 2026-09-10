@@ -337,3 +337,6 @@ def run(challenge: str, workdir: str, router, *,
                 if pivots:
                     state.category = pivots[0]
                     state.tier = 0
+                    emit("plan-pivot", f"{cur_cat} -> {state.category}")
+                else:
+                    emit("plan-exhausted", "ladder + pivots exhausted")
