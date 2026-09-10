@@ -340,3 +340,6 @@ def run(challenge: str, workdir: str, router, *,
                     emit("plan-pivot", f"{cur_cat} -> {state.category}")
                 else:
                     emit("plan-exhausted", "ladder + pivots exhausted")
+                    break
+
+    emit("plan-giveup", f"{len(state.cards)} attempts, no verified flag")
