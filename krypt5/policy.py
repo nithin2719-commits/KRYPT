@@ -31,3 +31,4 @@ def scrub_detail(detail: dict) -> dict:
     d = dict(detail)
     for k in ("hints", "hint", "hints_html"):
         d.pop(k, None)
+    return d
