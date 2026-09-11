@@ -16,3 +16,6 @@ class HintPolicyViolation(Exception):
     pass
 
 
+def assert_fairplay(url: str, method: str = "GET") -> None:
+    if not NO_HINTS:
+        return
