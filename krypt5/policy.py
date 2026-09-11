@@ -25,3 +25,6 @@ def assert_fairplay(url: str, method: str = "GET") -> None:
 
 
 def scrub_detail(detail: dict) -> dict:
+    """Strip hint text/fields from a challenge detail so a brain never sees them."""
+    if not isinstance(detail, dict):
+        return detail
