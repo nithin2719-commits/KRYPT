@@ -22,3 +22,6 @@ def assert_fairplay(url: str, method: str = "GET") -> None:
     u = (url or "").lower()
     if any(m in u for m in _HINT_MARKERS):
         raise HintPolicyViolation(f"fair-play: refusing hint/unlock request to {url}")
+
+
+def scrub_detail(detail: dict) -> dict:
