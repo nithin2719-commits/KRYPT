@@ -13,3 +13,6 @@ with a *kind* so the router knows what to do:
 Messages are OpenAI-format. `content` may be a string or a list of blocks
 (text / image_url) for vision. The router owns the transcript, so every brain
 sees the identical messages and context carries over losslessly on failover.
+"""
+from __future__ import annotations
+
