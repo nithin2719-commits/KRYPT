@@ -13,3 +13,6 @@ _HINT_MARKERS = ("/api/v1/hints", "/api/v1/unlocks", "/hints/", "/unlock", "unlo
 
 
 class HintPolicyViolation(Exception):
+    pass
+
+
