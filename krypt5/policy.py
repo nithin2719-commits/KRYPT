@@ -10,3 +10,6 @@ from __future__ import annotations
 NO_HINTS = True
 
 _HINT_MARKERS = ("/api/v1/hints", "/api/v1/unlocks", "/hints/", "/unlock", "unlock_hint")
+
+
+class HintPolicyViolation(Exception):
