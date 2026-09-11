@@ -10,3 +10,6 @@ with a *kind* so the router knows what to do:
   transient  -> network/5xx/timeout: brief cooldown, try the next brain
   bad        -> malformed request/response: skip, try the next brain
 
+Messages are OpenAI-format. `content` may be a string or a list of blocks
+(text / image_url) for vision. The router owns the transcript, so every brain
+sees the identical messages and context carries over losslessly on failover.
