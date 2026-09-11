@@ -16,3 +16,6 @@ sees the identical messages and context carries over losslessly on failover.
 """
 from __future__ import annotations
 
+import json
+import re
+import subprocess
