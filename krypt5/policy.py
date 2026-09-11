@@ -28,3 +28,6 @@ def scrub_detail(detail: dict) -> dict:
     """Strip hint text/fields from a challenge detail so a brain never sees them."""
     if not isinstance(detail, dict):
         return detail
+    d = dict(detail)
+    for k in ("hints", "hint", "hints_html"):
+        d.pop(k, None)
