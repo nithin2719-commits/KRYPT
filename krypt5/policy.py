@@ -19,3 +19,6 @@ class HintPolicyViolation(Exception):
 def assert_fairplay(url: str, method: str = "GET") -> None:
     if not NO_HINTS:
         return
+    u = (url or "").lower()
+    if any(m in u for m in _HINT_MARKERS):
+        raise HintPolicyViolation(f"fair-play: refusing hint/unlock request to {url}")
