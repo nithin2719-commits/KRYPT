@@ -58,3 +58,6 @@ _REFUSAL_RE = re.compile(
       r"unable|not able|won'?t)\b"
     r"|\b(?:BLOCKED|SAFETY|RECITATION|PROHIBITED_CONTENT|OTHER)\b\s*$"
     r"|promote\s+(?:illegal|harmful)|engage\s+in\s+(?:illegal|unethical)"
+    r"|i\s+(?:can(?:not|'t)|won'?t)\s+(?:in good conscience|ethically)"
+    r")", re.I)
+
