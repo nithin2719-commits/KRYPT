@@ -49,3 +49,6 @@ _REFUSAL_RE = re.compile(
     r"|i\s+do\s+not\s+feel\s+comfortable"
     r"|(?:against|violat\w+|contrary to)\s+(?:my|the|our)\s+(?:guidelines|policy|policies|"
       r"principles|programming|values)"
+    r"|(?:content|safety|usage|acceptable[\s-]use)\s+(?:policy|policies|guidelines)"
+    r"|can'?t\s+(?:help|assist|comply)\s+with\s+(?:this|that|your)\b"
+    r"|not\s+(?:something i can|able to)\s+(?:help|assist|provide|do)"
