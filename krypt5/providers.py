@@ -25,3 +25,6 @@ import requests
 
 from .config import Provider
 
+OnToken = Optional[Callable[[str], None]]
+
+
