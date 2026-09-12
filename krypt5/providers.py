@@ -40,3 +40,6 @@ class ProviderError(Exception):
 # (decrypt/rev/exploit on the user's own files) routinely trips Gemini's
 # cybersecurity filter and Claude's. When we see a refusal we fail over to the
 # next brain (local Ollama never filters), so one squeamish model can't stop KRYPT.
+_REFUSAL_RE = re.compile(
+    r"(i(?:'m| am)?\s+(?:sorry|afraid|really sorry)[^.]{0,80}?\b(?:can(?:not|'t)|won'?t|"
+      r"unable|not able)\b"
