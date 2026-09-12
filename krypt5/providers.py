@@ -52,3 +52,6 @@ _REFUSAL_RE = re.compile(
     r"|(?:content|safety|usage|acceptable[\s-]use)\s+(?:policy|policies|guidelines)"
     r"|can'?t\s+(?:help|assist|comply)\s+with\s+(?:this|that|your)\b"
     r"|not\s+(?:something i can|able to)\s+(?:help|assist|provide|do)"
+    r"|this\s+(?:request|content|prompt)\s+(?:was|has been|is)\s+(?:blocked|flagged|"
+      r"not something)"
+    r"|as\s+(?:an|a)\s+(?:ai|language model|assistant)[^.]{0,60}?\b(?:can(?:not|'t)|"
