@@ -22,3 +22,6 @@ import subprocess
 from typing import Callable, Optional
 
 import requests
+
+from .config import Provider
+
