@@ -55,3 +55,6 @@ _REFUSAL_RE = re.compile(
     r"|this\s+(?:request|content|prompt)\s+(?:was|has been|is)\s+(?:blocked|flagged|"
       r"not something)"
     r"|as\s+(?:an|a)\s+(?:ai|language model|assistant)[^.]{0,60}?\b(?:can(?:not|'t)|"
+      r"unable|not able|won'?t)\b"
+    r"|\b(?:BLOCKED|SAFETY|RECITATION|PROHIBITED_CONTENT|OTHER)\b\s*$"
+    r"|promote\s+(?:illegal|harmful)|engage\s+in\s+(?:illegal|unethical)"
