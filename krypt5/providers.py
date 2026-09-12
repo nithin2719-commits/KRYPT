@@ -43,3 +43,6 @@ class ProviderError(Exception):
 _REFUSAL_RE = re.compile(
     r"(i(?:'m| am)?\s+(?:sorry|afraid|really sorry)[^.]{0,80}?\b(?:can(?:not|'t)|won'?t|"
       r"unable|not able)\b"
+    r"|i\s+(?:can(?:not|'t)|won'?t|am unable to|'m unable to)\s+(?:help|assist|provide|"
+      r"comply|continue|create|generate|write|produce|do that|with that|support)"
+    r"|i\s+(?:must|have to|will have to)\s+(?:decline|refuse|stop)"
