@@ -28,3 +28,6 @@ from .config import Provider
 OnToken = Optional[Callable[[str], None]]
 
 
+class ProviderError(Exception):
+    def __init__(self, kind: str, msg: str):
+        super().__init__(msg)
