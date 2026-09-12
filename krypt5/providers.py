@@ -37,3 +37,6 @@ class ProviderError(Exception):
 
 # A cloud brain that hits a safety filter answers with a normal 200-OK *refusal*,
 # not an error — so it slips past the router unless we catch it here. CTF work
+# (decrypt/rev/exploit on the user's own files) routinely trips Gemini's
+# cybersecurity filter and Claude's. When we see a refusal we fail over to the
+# next brain (local Ollama never filters), so one squeamish model can't stop KRYPT.
