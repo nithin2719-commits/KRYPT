@@ -34,3 +34,6 @@ class ProviderError(Exception):
         self.kind = kind
         self.msg = msg
 
+
+# A cloud brain that hits a safety filter answers with a normal 200-OK *refusal*,
+# not an error — so it slips past the router unless we catch it here. CTF work
