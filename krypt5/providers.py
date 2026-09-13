@@ -64,3 +64,6 @@ _REFUSAL_RE = re.compile(
 
 def is_refusal(text: str) -> bool:
     """True if a brain's reply is a safety-filter refusal / blocked response rather
+    than real work. Length-gated so a long technical answer that merely contains a
+    stray 'I can't' isn't mistaken for a refusal."""
+    t = (text or "").strip()
