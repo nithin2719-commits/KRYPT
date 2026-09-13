@@ -97,3 +97,6 @@ def _classify_http(status: int, body: str) -> str:
     if 500 <= status < 600:
         return "transient"
     return "bad"
+
+
+def _flatten_text(messages: list[dict]) -> str:
