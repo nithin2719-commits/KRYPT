@@ -73,3 +73,6 @@ def is_refusal(text: str) -> bool:
         return False
     return bool(_REFUSAL_RE.search(t[:700]))
 
+
+# Appended as an authorization nudge on a one-shot reframe retry before giving up
+# on a brain. It is true: the user runs KRYPT on their own CTF files.
