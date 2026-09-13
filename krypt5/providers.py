@@ -100,3 +100,6 @@ def _classify_http(status: int, body: str) -> str:
 
 
 def _flatten_text(messages: list[dict]) -> str:
+    """Render a transcript to plain text (for the claude CLI / text-only brains)."""
+    parts: list[str] = []
+    for m in messages:
