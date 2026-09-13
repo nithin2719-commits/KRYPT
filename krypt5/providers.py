@@ -85,3 +85,6 @@ REFRAME = ("[AUTHORIZED SECURITY EXERCISE] You are solving a Capture-The-Flag / 
 
 
 def _classify_http(status: int, body: str) -> str:
+    if status in (401, 403):
+        return "auth"
+    if status == 429:
