@@ -91,3 +91,6 @@ def _classify_http(status: int, body: str) -> str:
         low = body.lower()
         if "quota" in low or "credit" in low or "usage" in low:
             return "limit"
+        return "rate_limit"
+    if status in (402,):
+        return "limit"
