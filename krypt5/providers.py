@@ -61,3 +61,6 @@ _REFUSAL_RE = re.compile(
     r"|i\s+(?:can(?:not|'t)|won'?t)\s+(?:in good conscience|ethically)"
     r")", re.I)
 
+
+def is_refusal(text: str) -> bool:
+    """True if a brain's reply is a safety-filter refusal / blocked response rather
