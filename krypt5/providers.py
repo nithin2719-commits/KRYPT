@@ -70,3 +70,6 @@ def is_refusal(text: str) -> bool:
     if len(t) < 2:                       # blank == Gemini SAFETY/RECITATION block
         return True
     if len(t) > 1400:                    # substantial output: it did the work
+        return False
+    return bool(_REFUSAL_RE.search(t[:700]))
+
