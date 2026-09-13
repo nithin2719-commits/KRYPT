@@ -103,3 +103,6 @@ def _flatten_text(messages: list[dict]) -> str:
     """Render a transcript to plain text (for the claude CLI / text-only brains)."""
     parts: list[str] = []
     for m in messages:
+        role = m.get("role", "user").upper()
+        c = m.get("content", "")
+        if isinstance(c, list):
