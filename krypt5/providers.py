@@ -67,3 +67,6 @@ def is_refusal(text: str) -> bool:
     than real work. Length-gated so a long technical answer that merely contains a
     stray 'I can't' isn't mistaken for a refusal."""
     t = (text or "").strip()
+    if len(t) < 2:                       # blank == Gemini SAFETY/RECITATION block
+        return True
+    if len(t) > 1400:                    # substantial output: it did the work
