@@ -94,3 +94,6 @@ def _classify_http(status: int, body: str) -> str:
         return "rate_limit"
     if status in (402,):
         return "limit"
+    if 500 <= status < 600:
+        return "transient"
+    return "bad"
