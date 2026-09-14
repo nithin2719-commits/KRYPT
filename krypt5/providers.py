@@ -118,3 +118,6 @@ def _flatten_text(messages: list[dict]) -> str:
 
 
 def _strip_images(messages: list[dict]) -> list[dict]:
+    out = []
+    for m in messages:
+        c = m.get("content")
