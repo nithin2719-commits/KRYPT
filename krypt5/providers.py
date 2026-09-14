@@ -127,3 +127,6 @@ def _strip_images(messages: list[dict]) -> list[dict]:
             if imgs:
                 text = (text + f"  [{imgs} image(s) omitted: this brain has no vision]").strip()
             out.append({"role": m["role"], "content": text})
+        else:
+            out.append(m)
+    return out
