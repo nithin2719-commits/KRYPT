@@ -109,3 +109,6 @@ def _flatten_text(messages: list[dict]) -> str:
             chunks = []
             for blk in c:
                 if blk.get("type") == "text":
+                    chunks.append(blk.get("text", ""))
+                elif blk.get("type") == "image_url":
+                    chunks.append("[image attached]")
