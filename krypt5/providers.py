@@ -136,3 +136,6 @@ def _strip_images(messages: list[dict]) -> list[dict]:
 
 def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
                  max_tokens: int, temperature: float, timeout: int) -> str:
+    if not p.vision and any(isinstance(m.get("content"), list) for m in messages):
+        messages = _strip_images(messages)
+    url = p.base_url.rstrip("/") + "/chat/completions"
