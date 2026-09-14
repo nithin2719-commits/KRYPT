@@ -130,3 +130,6 @@ def _strip_images(messages: list[dict]) -> list[dict]:
         else:
             out.append(m)
     return out
+
+
+# ---------------------------------------------------------------- OpenAI-compat
