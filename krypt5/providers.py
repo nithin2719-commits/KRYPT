@@ -121,3 +121,6 @@ def _strip_images(messages: list[dict]) -> list[dict]:
     out = []
     for m in messages:
         c = m.get("content")
+        if isinstance(c, list):
+            text = " ".join(b.get("text", "") for b in c if b.get("type") == "text")
+            imgs = sum(1 for b in c if b.get("type") == "image_url")
