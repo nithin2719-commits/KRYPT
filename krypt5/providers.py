@@ -106,3 +106,6 @@ def _flatten_text(messages: list[dict]) -> str:
         role = m.get("role", "user").upper()
         c = m.get("content", "")
         if isinstance(c, list):
+            chunks = []
+            for blk in c:
+                if blk.get("type") == "text":
