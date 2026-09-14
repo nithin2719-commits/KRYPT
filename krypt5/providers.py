@@ -133,3 +133,6 @@ def _strip_images(messages: list[dict]) -> list[dict]:
 
 
 # ---------------------------------------------------------------- OpenAI-compat
+
+def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
+                 max_tokens: int, temperature: float, timeout: int) -> str:
