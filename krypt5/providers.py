@@ -139,3 +139,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
     if not p.vision and any(isinstance(m.get("content"), list) for m in messages):
         messages = _strip_images(messages)
     url = p.base_url.rstrip("/") + "/chat/completions"
+    headers = {"Content-Type": "application/json"}
+    if p.key:
+        headers["Authorization"] = f"Bearer {p.key}"
