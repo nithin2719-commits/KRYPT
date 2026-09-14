@@ -115,3 +115,6 @@ def _flatten_text(messages: list[dict]) -> str:
             c = "\n".join(chunks)
         parts.append(f"{role}: {c}")
     return "\n\n".join(parts)
+
+
+def _strip_images(messages: list[dict]) -> list[dict]:
