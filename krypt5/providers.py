@@ -166,3 +166,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
                 raise ProviderError(_classify_http(r.status_code, body), f"{p.name} {r.status_code}: {body[:200]}")
             for raw in r.iter_lines(decode_unicode=True):
                 if not raw or not raw.startswith("data:"):
+                    continue
+                data = raw[5:].strip()
+                if data == "[DONE]":
