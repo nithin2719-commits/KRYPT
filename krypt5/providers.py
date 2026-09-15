@@ -169,3 +169,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
                     continue
                 data = raw[5:].strip()
                 if data == "[DONE]":
+                    break
+                try:
+                    obj = json.loads(data)
