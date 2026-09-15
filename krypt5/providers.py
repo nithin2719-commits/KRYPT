@@ -172,3 +172,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
                     break
                 try:
                     obj = json.loads(data)
+                except json.JSONDecodeError:
+                    continue
+                delta = (obj.get("choices") or [{}])[0].get("delta", {})
