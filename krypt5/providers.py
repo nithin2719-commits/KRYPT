@@ -154,3 +154,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
     try:
         if not stream:
             r = requests.post(url, json=payload, headers=headers, timeout=(10, timeout))
+            if r.status_code != 200:
+                raise ProviderError(_classify_http(r.status_code, r.text), f"{p.name} {r.status_code}: {r.text[:200]}")
+            data = r.json()
