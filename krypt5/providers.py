@@ -148,3 +148,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
         "model": p.model,
         "messages": messages,
         "temperature": temperature,
+        "max_tokens": max_tokens,
+        "stream": stream,
+    }
