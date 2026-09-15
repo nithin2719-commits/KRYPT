@@ -163,3 +163,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
         with requests.post(url, json=payload, headers=headers, stream=True, timeout=(10, timeout)) as r:
             if r.status_code != 200:
                 body = r.text
+                raise ProviderError(_classify_http(r.status_code, body), f"{p.name} {r.status_code}: {body[:200]}")
+            for raw in r.iter_lines(decode_unicode=True):
+                if not raw or not raw.startswith("data:"):
