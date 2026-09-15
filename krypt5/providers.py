@@ -142,3 +142,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
     headers = {"Content-Type": "application/json"}
     if p.key:
         headers["Authorization"] = f"Bearer {p.key}"
+    headers.update(p.extra_headers or {})
+    stream = on_token is not None
+    payload = {
