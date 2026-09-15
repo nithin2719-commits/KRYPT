@@ -160,3 +160,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
             msg = (data.get("choices") or [{}])[0].get("message", {})
             return msg.get("content") or msg.get("reasoning_content") or ""
         text = ""
+        with requests.post(url, json=payload, headers=headers, stream=True, timeout=(10, timeout)) as r:
+            if r.status_code != 200:
+                body = r.text
