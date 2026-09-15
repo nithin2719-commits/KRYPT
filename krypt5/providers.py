@@ -151,3 +151,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
         "max_tokens": max_tokens,
         "stream": stream,
     }
+    try:
+        if not stream:
+            r = requests.post(url, json=payload, headers=headers, timeout=(10, timeout))
