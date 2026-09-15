@@ -145,3 +145,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
     headers.update(p.extra_headers or {})
     stream = on_token is not None
     payload = {
+        "model": p.model,
+        "messages": messages,
+        "temperature": temperature,
