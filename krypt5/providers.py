@@ -157,3 +157,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
             if r.status_code != 200:
                 raise ProviderError(_classify_http(r.status_code, r.text), f"{p.name} {r.status_code}: {r.text[:200]}")
             data = r.json()
+            msg = (data.get("choices") or [{}])[0].get("message", {})
+            return msg.get("content") or msg.get("reasoning_content") or ""
+        text = ""
