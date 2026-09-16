@@ -178,3 +178,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
                 piece = delta.get("content")
                 if piece:
                     text += piece
+                    on_token(piece)
+        return text
+    except ProviderError:
