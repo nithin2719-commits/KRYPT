@@ -202,3 +202,6 @@ def _call_ollama(p: Provider, messages, on_token, max_tokens, temperature, timeo
 
 def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, timeout) -> str:
     try:
+        import anthropic
+    except ImportError:
+        raise ProviderError("bad", "anthropic SDK not installed")
