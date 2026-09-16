@@ -211,3 +211,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
     for m in messages:
         if m["role"] == "system":
             c = m["content"]
+            system += (c if isinstance(c, str) else _flatten_text([m])) + "\n"
+            continue
+        content = m["content"]
