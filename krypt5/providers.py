@@ -184,3 +184,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
         raise
     except requests.exceptions.RequestException as e:
         raise ProviderError("transient", f"{p.name} network: {e}")
+
+
+# ----------------------------------------------------------------- Ollama local
