@@ -187,3 +187,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
 
 
 # ----------------------------------------------------------------- Ollama local
+
+def _call_ollama(p: Provider, messages, on_token, max_tokens, temperature, timeout) -> str:
+    # OpenAI-compatible endpoint; only difference is a fast reachability probe so
