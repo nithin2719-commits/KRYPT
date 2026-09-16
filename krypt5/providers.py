@@ -193,3 +193,6 @@ def _call_ollama(p: Provider, messages, on_token, max_tokens, temperature, timeo
     # a dead daemon fails over instantly instead of hanging the whole turn.
     try:
         requests.get(p.base_url.rstrip("/").rsplit("/v1", 1)[0] + "/api/tags", timeout=2)
+    except requests.exceptions.RequestException as e:
+        raise ProviderError("transient", f"ollama not reachable: {e}")
+    return _call_openai(p, messages, on_token, max_tokens, temperature, timeout)
