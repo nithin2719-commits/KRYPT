@@ -208,3 +208,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
     client = anthropic.Anthropic(api_key=p.key, timeout=timeout)
     system = ""
     conv = []
+    for m in messages:
+        if m["role"] == "system":
+            c = m["content"]
