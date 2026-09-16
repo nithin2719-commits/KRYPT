@@ -214,3 +214,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
             system += (c if isinstance(c, str) else _flatten_text([m])) + "\n"
             continue
         content = m["content"]
+        if isinstance(content, list):
+            blocks = []
+            for b in content:
