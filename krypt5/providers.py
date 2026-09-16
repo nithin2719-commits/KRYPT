@@ -199,3 +199,6 @@ def _call_ollama(p: Provider, messages, on_token, max_tokens, temperature, timeo
 
 
 # -------------------------------------------------------------- Anthropic native
+
+def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, timeout) -> str:
+    try:
