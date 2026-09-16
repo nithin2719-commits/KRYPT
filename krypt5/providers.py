@@ -196,3 +196,6 @@ def _call_ollama(p: Provider, messages, on_token, max_tokens, temperature, timeo
     except requests.exceptions.RequestException as e:
         raise ProviderError("transient", f"ollama not reachable: {e}")
     return _call_openai(p, messages, on_token, max_tokens, temperature, timeout)
+
+
+# -------------------------------------------------------------- Anthropic native
