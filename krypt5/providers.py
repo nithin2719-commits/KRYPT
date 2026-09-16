@@ -190,3 +190,6 @@ def _call_openai(p: Provider, messages: list[dict], on_token: OnToken,
 
 def _call_ollama(p: Provider, messages, on_token, max_tokens, temperature, timeout) -> str:
     # OpenAI-compatible endpoint; only difference is a fast reachability probe so
+    # a dead daemon fails over instantly instead of hanging the whole turn.
+    try:
+        requests.get(p.base_url.rstrip("/").rsplit("/v1", 1)[0] + "/api/tags", timeout=2)
