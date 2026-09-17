@@ -247,3 +247,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
         if status in (401, 403) or "authentication" in name:
             raise ProviderError("auth", f"anthropic auth: {e}")
         if status == 429 or "ratelimit" in name:
+            raise ProviderError("rate_limit", f"anthropic 429: {e}")
+        if status and 500 <= status < 600:
+            raise ProviderError("transient", f"anthropic {status}: {e}")
