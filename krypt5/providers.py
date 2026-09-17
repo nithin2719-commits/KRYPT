@@ -256,3 +256,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
 # ---------------------------------------------------------------- Claude CLI
 
 _LIMIT_HINTS = ("usage limit", "5-hour", "5 hour", "rate limit", "limit reached",
+                "limit will reset", "out of", "upgrade to")
+
+
