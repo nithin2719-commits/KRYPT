@@ -232,3 +232,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
         kw = dict(model=p.model, max_tokens=max_tokens, temperature=temperature, messages=conv)
         if system.strip():
             kw["system"] = system.strip()
+        if on_token is None:
+            resp = client.messages.create(**kw)
+            return "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
