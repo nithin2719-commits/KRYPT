@@ -244,3 +244,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
     except Exception as e:
         name = type(e).__name__.lower()
         status = getattr(e, "status_code", None)
+        if status in (401, 403) or "authentication" in name:
+            raise ProviderError("auth", f"anthropic auth: {e}")
+        if status == 429 or "ratelimit" in name:
