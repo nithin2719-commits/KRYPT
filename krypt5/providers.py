@@ -265,3 +265,6 @@ def _call_claude_cli(p: Provider, messages, on_token, max_tokens, temperature, t
     try:
         proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
+        raise ProviderError("transient", "claude cli timeout")
+    except FileNotFoundError:
+        raise ProviderError("auth", "claude cli not found")
