@@ -220,3 +220,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
                 if b.get("type") == "text":
                     blocks.append({"type": "text", "text": b["text"]})
                 elif b.get("type") == "image_url":
+                    url = b["image_url"]["url"]
+                    if url.startswith("data:"):
+                        header, _, b64 = url.partition(",")
