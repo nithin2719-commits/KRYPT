@@ -238,3 +238,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
         text = ""
         with client.messages.stream(**kw) as stream:
             for piece in stream.text_stream:
+                text += piece
+                on_token(piece)
+        return text
