@@ -259,3 +259,6 @@ _LIMIT_HINTS = ("usage limit", "5-hour", "5 hour", "rate limit", "limit reached"
                 "limit will reset", "out of", "upgrade to")
 
 
+def _call_claude_cli(p: Provider, messages, on_token, max_tokens, temperature, timeout) -> str:
+    prompt = _flatten_text(messages)
+    cmd = (p.base_url or "claude").split() + ["-p", "--output-format", "text"]
