@@ -229,3 +229,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
         else:
             conv.append({"role": m["role"], "content": content})
     try:
+        kw = dict(model=p.model, max_tokens=max_tokens, temperature=temperature, messages=conv)
+        if system.strip():
+            kw["system"] = system.strip()
