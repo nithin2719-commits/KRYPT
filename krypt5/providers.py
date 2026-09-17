@@ -223,3 +223,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
                     url = b["image_url"]["url"]
                     if url.startswith("data:"):
                         header, _, b64 = url.partition(",")
+                        media = header.split(";")[0].split(":")[1] if ":" in header else "image/png"
+                        blocks.append({"type": "image", "source": {"type": "base64", "media_type": media, "data": b64}})
+            conv.append({"role": m["role"], "content": blocks})
