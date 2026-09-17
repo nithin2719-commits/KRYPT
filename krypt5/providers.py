@@ -217,3 +217,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
         if isinstance(content, list):
             blocks = []
             for b in content:
+                if b.get("type") == "text":
+                    blocks.append({"type": "text", "text": b["text"]})
+                elif b.get("type") == "image_url":
