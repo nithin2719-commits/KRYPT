@@ -235,3 +235,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
         if on_token is None:
             resp = client.messages.create(**kw)
             return "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+        text = ""
+        with client.messages.stream(**kw) as stream:
+            for piece in stream.text_stream:
