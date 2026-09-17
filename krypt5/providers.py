@@ -241,3 +241,6 @@ def _call_anthropic(p: Provider, messages, on_token, max_tokens, temperature, ti
                 text += piece
                 on_token(piece)
         return text
+    except Exception as e:
+        name = type(e).__name__.lower()
+        status = getattr(e, "status_code", None)
