@@ -268,3 +268,6 @@ def _call_claude_cli(p: Provider, messages, on_token, max_tokens, temperature, t
         raise ProviderError("transient", "claude cli timeout")
     except FileNotFoundError:
         raise ProviderError("auth", "claude cli not found")
+    out, err = proc.stdout.strip(), (proc.stderr or "")
+    blob = (out + "\n" + err).lower()
+    if proc.returncode != 0 or not out:
