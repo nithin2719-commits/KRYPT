@@ -280,3 +280,6 @@ def _call_claude_cli(p: Provider, messages, on_token, max_tokens, temperature, t
     if on_token:
         on_token(out)
     return out
+
+
+def _call_agy(p: Provider, messages, on_token, max_tokens, temperature, timeout) -> str:
