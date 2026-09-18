@@ -298,3 +298,6 @@ def _call_agy(p: Provider, messages, on_token, max_tokens, temperature, timeout)
         raise ProviderError("auth", "agy not found")
     out, err = proc.stdout.strip(), (proc.stderr or "")
     blob = (out + "\n" + err).lower()
+    if "invalid model selection" in blob:
+        raise ProviderError("bad", f"agy model '{p.model}' not recognized")
+    if proc.returncode != 0 or not out:
