@@ -301,3 +301,6 @@ def _call_agy(p: Provider, messages, on_token, max_tokens, temperature, timeout)
     if "invalid model selection" in blob:
         raise ProviderError("bad", f"agy model '{p.model}' not recognized")
     if proc.returncode != 0 or not out:
+        if any(h in blob for h in _LIMIT_HINTS):
+            raise ProviderError("limit", f"agy limit: {err[:160]}")
+        raise ProviderError("transient", f"agy rc={proc.returncode}: {err[:160] or out[:160]}")
