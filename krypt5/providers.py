@@ -295,3 +295,6 @@ def _call_agy(p: Provider, messages, on_token, max_tokens, temperature, timeout)
     except subprocess.TimeoutExpired:
         raise ProviderError("transient", "agy timeout")
     except FileNotFoundError:
+        raise ProviderError("auth", "agy not found")
+    out, err = proc.stdout.strip(), (proc.stderr or "")
+    blob = (out + "\n" + err).lower()
