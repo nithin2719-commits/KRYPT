@@ -274,3 +274,6 @@ def _call_claude_cli(p: Provider, messages, on_token, max_tokens, temperature, t
         if any(h in blob for h in _LIMIT_HINTS):
             raise ProviderError("limit", f"claude session limit: {err[:160] or out[:160]}")
         raise ProviderError("transient", f"claude cli rc={proc.returncode}: {err[:160] or out[:160]}")
+    # The CLI can print a limit banner *and* an answer; treat banner-only as limit.
+    if not out and any(h in blob for h in _LIMIT_HINTS):
+        raise ProviderError("limit", "claude session limit")
