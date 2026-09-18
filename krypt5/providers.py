@@ -289,3 +289,6 @@ def _call_agy(p: Provider, messages, on_token, max_tokens, temperature, timeout)
     cmd = [(p.base_url or "agy")]
     if p.model:
         cmd += ["--model", p.model]
+    cmd += ["--output-format", "text", f"-p={prompt}"]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
