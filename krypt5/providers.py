@@ -271,3 +271,6 @@ def _call_claude_cli(p: Provider, messages, on_token, max_tokens, temperature, t
     out, err = proc.stdout.strip(), (proc.stderr or "")
     blob = (out + "\n" + err).lower()
     if proc.returncode != 0 or not out:
+        if any(h in blob for h in _LIMIT_HINTS):
+            raise ProviderError("limit", f"claude session limit: {err[:160] or out[:160]}")
+        raise ProviderError("transient", f"claude cli rc={proc.returncode}: {err[:160] or out[:160]}")
