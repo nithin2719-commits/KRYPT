@@ -286,3 +286,6 @@ def _call_agy(p: Provider, messages, on_token, max_tokens, temperature, timeout)
     # agy is an agentic CLI; drive it headless as a pure completion brain.
     # Model id is the full display string, e.g. 'Gemini 4 Hydrogen (High)'.
     prompt = _flatten_text(messages)
+    cmd = [(p.base_url or "agy")]
+    if p.model:
+        cmd += ["--model", p.model]
