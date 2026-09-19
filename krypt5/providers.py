@@ -334,3 +334,6 @@ def _call_opencode(p: Provider, messages, on_token, max_tokens, temperature, tim
     lines = [l for l in raw.splitlines()
              if l.strip() and not l.lstrip().startswith(("> ", "│", "┌", "└", "◇", "◆"))]
     text = "\n".join(lines).strip()
+    blob = (raw + "\n" + err).lower()
+    if not text:
+        if any(h in blob for h in _LIMIT_HINTS) or "rate" in blob or "quota" in blob:
