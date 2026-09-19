@@ -328,3 +328,6 @@ def _call_opencode(p: Provider, messages, on_token, max_tokens, temperature, tim
         raise ProviderError("transient", "opencode timeout")
     except FileNotFoundError:
         raise ProviderError("auth", "opencode not found")
+    raw = _ANSI.sub("", proc.stdout or "")
+    err = _ANSI.sub("", proc.stderr or "")
+    # drop opencode chrome lines ('> build · model', spinners) and blanks
