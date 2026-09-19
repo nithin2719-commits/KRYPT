@@ -316,3 +316,6 @@ def _call_opencode(p: Provider, messages, on_token, max_tokens, temperature, tim
     # opencode's free gateway models via the CLI; planner-framed so it emits a
     # command as text instead of running it. No api key needed.
     import os as _os
+    import tempfile
+    prompt = _flatten_text(messages)
+    cmd = [(p.base_url or "opencode"), "run", "--model", p.model, prompt]
