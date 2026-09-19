@@ -331,3 +331,6 @@ def _call_opencode(p: Provider, messages, on_token, max_tokens, temperature, tim
     raw = _ANSI.sub("", proc.stdout or "")
     err = _ANSI.sub("", proc.stderr or "")
     # drop opencode chrome lines ('> build · model', spinners) and blanks
+    lines = [l for l in raw.splitlines()
+             if l.strip() and not l.lstrip().startswith(("> ", "│", "┌", "└", "◇", "◆"))]
+    text = "\n".join(lines).strip()
