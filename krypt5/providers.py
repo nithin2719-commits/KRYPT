@@ -322,3 +322,6 @@ def _call_opencode(p: Provider, messages, on_token, max_tokens, temperature, tim
     env = dict(_os.environ)
     env["PATH"] = _os.path.expanduser("~/.opencode/bin") + ":" + env.get("PATH", "")
     try:
+        proc = subprocess.run(cmd, cwd=tempfile.gettempdir(), capture_output=True,
+                              text=True, timeout=timeout, env=env)
+    except subprocess.TimeoutExpired:
