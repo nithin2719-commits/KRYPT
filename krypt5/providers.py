@@ -325,3 +325,6 @@ def _call_opencode(p: Provider, messages, on_token, max_tokens, temperature, tim
         proc = subprocess.run(cmd, cwd=tempfile.gettempdir(), capture_output=True,
                               text=True, timeout=timeout, env=env)
     except subprocess.TimeoutExpired:
+        raise ProviderError("transient", "opencode timeout")
+    except FileNotFoundError:
+        raise ProviderError("auth", "opencode not found")
