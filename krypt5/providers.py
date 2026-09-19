@@ -313,3 +313,6 @@ _ANSI = __import__("re").compile(r"\x1b\[[0-9;]*[a-zA-Z]")
 
 
 def _call_opencode(p: Provider, messages, on_token, max_tokens, temperature, timeout) -> str:
+    # opencode's free gateway models via the CLI; planner-framed so it emits a
+    # command as text instead of running it. No api key needed.
+    import os as _os
