@@ -337,3 +337,6 @@ def _call_opencode(p: Provider, messages, on_token, max_tokens, temperature, tim
     blob = (raw + "\n" + err).lower()
     if not text:
         if any(h in blob for h in _LIMIT_HINTS) or "rate" in blob or "quota" in blob:
+            raise ProviderError("limit", f"opencode limit: {err[:160]}")
+        raise ProviderError("transient", f"opencode rc={proc.returncode}: {err[:160]}")
+    if on_token:
