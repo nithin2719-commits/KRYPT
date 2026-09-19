@@ -307,3 +307,6 @@ def _call_agy(p: Provider, messages, on_token, max_tokens, temperature, timeout)
     if on_token:
         on_token(out)
     return out
+
+
+_ANSI = __import__("re").compile(r"\x1b\[[0-9;]*[a-zA-Z]")
