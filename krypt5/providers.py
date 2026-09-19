@@ -310,3 +310,6 @@ def _call_agy(p: Provider, messages, on_token, max_tokens, temperature, timeout)
 
 
 _ANSI = __import__("re").compile(r"\x1b\[[0-9;]*[a-zA-Z]")
+
+
+def _call_opencode(p: Provider, messages, on_token, max_tokens, temperature, timeout) -> str:
