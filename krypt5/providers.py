@@ -319,3 +319,6 @@ def _call_opencode(p: Provider, messages, on_token, max_tokens, temperature, tim
     import tempfile
     prompt = _flatten_text(messages)
     cmd = [(p.base_url or "opencode"), "run", "--model", p.model, prompt]
+    env = dict(_os.environ)
+    env["PATH"] = _os.path.expanduser("~/.opencode/bin") + ":" + env.get("PATH", "")
+    try:
