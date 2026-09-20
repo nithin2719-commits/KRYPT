@@ -352,3 +352,6 @@ _DISPATCH = {
     "agy_cli": _call_agy,
     "opencode_cli": _call_opencode,
 }
+
+
+def call_provider(p: Provider, messages: list[dict], on_token: OnToken = None,
