@@ -349,3 +349,6 @@ _DISPATCH = {
     "ollama": _call_ollama,
     "anthropic": _call_anthropic,
     "claude_cli": _call_claude_cli,
+    "agy_cli": _call_agy,
+    "opencode_cli": _call_opencode,
+}
