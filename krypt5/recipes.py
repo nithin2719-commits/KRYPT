@@ -10,3 +10,6 @@ from __future__ import annotations
 import base64
 import bz2
 import codecs
+import gzip
+import re
+import zlib
