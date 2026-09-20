@@ -1,3 +1,6 @@
 """Deterministic decode-ladder ("magic") — crack layered encodings with no LLM.
 
 A huge share of crypto/misc challenges are just nested transforms: base64 of gzip
+of rot13, hex of a xor, etc. A weak model loops forever on these; a breadth-first
+search over common reversible transforms cracks them instantly and for free. This
+runs in the pre-pass before any brain is consulted, so these are 'instant' wins.
