@@ -340,3 +340,6 @@ def _call_opencode(p: Provider, messages, on_token, max_tokens, temperature, tim
             raise ProviderError("limit", f"opencode limit: {err[:160]}")
         raise ProviderError("transient", f"opencode rc={proc.returncode}: {err[:160]}")
     if on_token:
+        on_token(text)
+    return text
+
