@@ -7,3 +7,6 @@ runs in the pre-pass before any brain is consulted, so these are 'instant' wins.
 """
 from __future__ import annotations
 
+import base64
+import bz2
+import codecs
