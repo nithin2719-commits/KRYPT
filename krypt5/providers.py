@@ -346,3 +346,6 @@ def _call_opencode(p: Provider, messages, on_token, max_tokens, temperature, tim
 
 _DISPATCH = {
     "openai": _call_openai,
+    "ollama": _call_ollama,
+    "anthropic": _call_anthropic,
+    "claude_cli": _call_claude_cli,
