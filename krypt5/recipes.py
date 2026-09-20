@@ -16,3 +16,6 @@ import zlib
 from collections import Counter, deque
 from typing import Optional
 
+from .tools import DEFAULT_FLAG_RE, extract_flags
+
+MAX_OUT = 2_000_000
