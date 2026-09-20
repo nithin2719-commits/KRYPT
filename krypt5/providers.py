@@ -343,3 +343,6 @@ def _call_opencode(p: Provider, messages, on_token, max_tokens, temperature, tim
         on_token(text)
     return text
 
+
+_DISPATCH = {
+    "openai": _call_openai,
