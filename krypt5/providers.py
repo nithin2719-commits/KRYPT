@@ -358,3 +358,6 @@ def call_provider(p: Provider, messages: list[dict], on_token: OnToken = None,
                   max_tokens: int = 2048, temperature: float = 0.3,
                   timeout: int = 180) -> str:
     fn = _DISPATCH.get(p.kind)
+    if fn is None:
+        raise ProviderError("bad", f"unknown provider kind {p.kind}")
+    return fn(p, messages, on_token, max_tokens, temperature, timeout)
