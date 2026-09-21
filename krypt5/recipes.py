@@ -31,3 +31,6 @@ def _printable_ratio(d: bytes) -> float:
 # punctuation a real flag's inner text essentially never contains — but which
 # xor/caesar/railfence brute-forcing random data throws up constantly. Gating on
 # these kills the ladder's false positives (LmAe{d.i.u.m}, em{{iom*2(*Mfy}, …).
+_BAN_INNER = set("{}()[]<>|\\`~*=/&;\"' \t.:,")
+
+
