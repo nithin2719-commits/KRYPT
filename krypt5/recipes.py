@@ -46,3 +46,6 @@ def plausible_flag(s: str) -> bool:
     inner = s[s.index("{") + 1:-1]
     if not (2 <= len(inner) <= 120):
         return False
+    if any(c in _BAN_INNER for c in inner):          # structural/shell junk → noise
+        return False
+    wordish = sum(c.isalnum() or c in "_-" for c in inner)
