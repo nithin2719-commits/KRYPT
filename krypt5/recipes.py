@@ -40,3 +40,6 @@ def plausible_flag(s: str) -> bool:
     railfence/vigenere), where loose acceptance = submitting transform noise.
     """
     if not s or "{" not in s or not s.endswith("}"):
+        return False
+    if any(ord(c) < 32 or ord(c) >= 127 for c in s):
+        return False
