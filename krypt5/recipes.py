@@ -49,3 +49,6 @@ def plausible_flag(s: str) -> bool:
     if any(c in _BAN_INNER for c in inner):          # structural/shell junk → noise
         return False
     wordish = sum(c.isalnum() or c in "_-" for c in inner)
+    if wordish < 0.75 * len(inner):                  # must be mostly [A-Za-z0-9_-]
+        return False
+    if not any(c.isalpha() for c in inner):          # all digits/punct → not a flag
