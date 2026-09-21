@@ -37,3 +37,6 @@ _BAN_INNER = set("{}()[]<>|\\`~*=/&;\"' \t.:,")
 def plausible_flag(s: str) -> bool:
     """A real flag is clean printable text, overwhelmingly word-chars inside the
     braces. Strict on purpose: it gates the parametric brute hunts (xor/caesar/
+    railfence/vigenere), where loose acceptance = submitting transform noise.
+    """
+    if not s or "{" not in s or not s.endswith("}"):
