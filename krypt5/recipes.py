@@ -22,3 +22,6 @@ MAX_OUT = 2_000_000
 
 
 def _printable_ratio(d: bytes) -> float:
+    if not d:
+        return 0.0
+    ok = sum(1 for b in d if 32 <= b < 127 or b in (9, 10, 13))
