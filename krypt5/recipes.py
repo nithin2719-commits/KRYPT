@@ -43,3 +43,6 @@ def plausible_flag(s: str) -> bool:
         return False
     if any(ord(c) < 32 or ord(c) >= 127 for c in s):
         return False
+    inner = s[s.index("{") + 1:-1]
+    if not (2 <= len(inner) <= 120):
+        return False
