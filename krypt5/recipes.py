@@ -34,3 +34,6 @@ def _printable_ratio(d: bytes) -> float:
 _BAN_INNER = set("{}()[]<>|\\`~*=/&;\"' \t.:,")
 
 
+def plausible_flag(s: str) -> bool:
+    """A real flag is clean printable text, overwhelmingly word-chars inside the
+    braces. Strict on purpose: it gates the parametric brute hunts (xor/caesar/
