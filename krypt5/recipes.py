@@ -55,3 +55,6 @@ def plausible_flag(s: str) -> bool:
         return False
     return True
 
+
+def _good_flags(text: str, pattern: str, prefix: str = "") -> list[str]:
+    # context-aware: exclude flags a malicious challenge "announces" or plants
