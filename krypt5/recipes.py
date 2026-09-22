@@ -61,3 +61,6 @@ def _good_flags(text: str, pattern: str, prefix: str = "") -> list[str]:
     # next to prompt-injection text (keeps decoding until the real one appears).
     from .tools import _scan, is_placeholder_flag
     clean, _ = _scan(text, pattern)
+    out = [f for f in clean if plausible_flag(f) and not is_placeholder_flag(f)]
+    if prefix:
+        out = [f for f in out if f.lower().startswith(prefix.lower())]
