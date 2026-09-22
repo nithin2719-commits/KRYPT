@@ -79,3 +79,6 @@ def _hunt_flags(text: str, pattern: str, prefix: str = "") -> list[str]:
         stripped = (text or "").strip()
         out = [f for f in out
                if len(f[f.index("{") + 1:-1]) >= 5
+               and len(f) >= 0.4 * max(1, len(stripped))]
+    return out
+_B64 = set(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\n\r")
