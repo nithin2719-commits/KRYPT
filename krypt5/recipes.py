@@ -85,3 +85,6 @@ _B64 = set(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\n
 _B64URL = set(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_=\n\r")
 _B32 = set(b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567=\n\r")
 _HEX = set(b"0123456789abcdefABCDEF \n\r\t")
+
+
+def _t_b64(d: bytes):
