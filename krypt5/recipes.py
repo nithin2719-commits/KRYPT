@@ -76,3 +76,6 @@ def _hunt_flags(text: str, pattern: str, prefix: str = "") -> list[str]:
     decoded text and the inner to be ≥5 chars."""
     out = _good_flags(text, pattern, prefix)
     if not prefix:
+        stripped = (text or "").strip()
+        out = [f for f in out
+               if len(f[f.index("{") + 1:-1]) >= 5
