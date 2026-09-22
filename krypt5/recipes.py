@@ -73,3 +73,6 @@ def _hunt_flags(text: str, pattern: str, prefix: str = "") -> list[str]:
     transform only 'wins' when its OUTPUT basically IS the flag — a flag-shaped
     substring floating in a sea of transform noise (whole-binary xor, stacked
     rot13/atbash) is almost always coincidence, so require the flag to dominate the
+    decoded text and the inner to be ≥5 chars."""
+    out = _good_flags(text, pattern, prefix)
+    if not prefix:
