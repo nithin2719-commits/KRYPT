@@ -58,3 +58,6 @@ def plausible_flag(s: str) -> bool:
 
 def _good_flags(text: str, pattern: str, prefix: str = "") -> list[str]:
     # context-aware: exclude flags a malicious challenge "announces" or plants
+    # next to prompt-injection text (keeps decoding until the real one appears).
+    from .tools import _scan, is_placeholder_flag
+    clean, _ = _scan(text, pattern)
