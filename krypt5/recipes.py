@@ -97,3 +97,6 @@ def _t_b64(d: bytes):
 def _t_b64url(d: bytes):
     s = bytes(c for c in d if c not in b" \t\n\r")
     if len(s) < 4 or not set(d) <= _B64URL or set(s) <= _B64:
+        return None
+    return base64.urlsafe_b64decode(s + b"=" * (-len(s) % 4))
+
