@@ -64,3 +64,6 @@ def _good_flags(text: str, pattern: str, prefix: str = "") -> list[str]:
     out = [f for f in clean if plausible_flag(f) and not is_placeholder_flag(f)]
     if prefix:
         out = [f for f in out if f.lower().startswith(prefix.lower())]
+    return out
+
+
