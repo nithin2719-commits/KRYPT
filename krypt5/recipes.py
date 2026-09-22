@@ -67,3 +67,6 @@ def _good_flags(text: str, pattern: str, prefix: str = "") -> list[str]:
     return out
 
 
+def _hunt_flags(text: str, pattern: str, prefix: str = "") -> list[str]:
+    """Stricter acceptance for the parametric BRUTE hunts (xor/caesar/railfence/
+    vigenere). With a known prefix, trust a prefix match. WITHOUT one, a brute
