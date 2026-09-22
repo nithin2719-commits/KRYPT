@@ -82,3 +82,6 @@ def _hunt_flags(text: str, pattern: str, prefix: str = "") -> list[str]:
                and len(f) >= 0.4 * max(1, len(stripped))]
     return out
 _B64 = set(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\n\r")
+_B64URL = set(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_=\n\r")
+_B32 = set(b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567=\n\r")
+_HEX = set(b"0123456789abcdefABCDEF \n\r\t")
