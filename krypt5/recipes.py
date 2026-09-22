@@ -70,3 +70,6 @@ def _good_flags(text: str, pattern: str, prefix: str = "") -> list[str]:
 def _hunt_flags(text: str, pattern: str, prefix: str = "") -> list[str]:
     """Stricter acceptance for the parametric BRUTE hunts (xor/caesar/railfence/
     vigenere). With a known prefix, trust a prefix match. WITHOUT one, a brute
+    transform only 'wins' when its OUTPUT basically IS the flag — a flag-shaped
+    substring floating in a sea of transform noise (whole-binary xor, stacked
+    rot13/atbash) is almost always coincidence, so require the flag to dominate the
