@@ -100,3 +100,6 @@ def _t_b64url(d: bytes):
         return None
     return base64.urlsafe_b64decode(s + b"=" * (-len(s) % 4))
 
+
+def _t_b32(d: bytes):
+    s = bytes(c for c in d if c not in b" \t\n\r").upper()
