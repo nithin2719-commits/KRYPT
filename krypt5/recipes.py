@@ -106,3 +106,6 @@ def _t_b32(d: bytes):
     if len(s) < 8 or not set(d) <= _B32:
         return None
     return base64.b32decode(s + b"=" * (-len(s) % 8))
+
+
+def _t_hex(d: bytes):
