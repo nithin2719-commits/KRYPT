@@ -124,3 +124,6 @@ def _t_gzip(d: bytes):
 def _t_zlib(d: bytes):
     if d[:1] not in (b"\x78",):
         return None
+    return zlib.decompress(d)
+
+
