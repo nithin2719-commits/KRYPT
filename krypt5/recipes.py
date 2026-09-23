@@ -103,3 +103,6 @@ def _t_b64url(d: bytes):
 
 def _t_b32(d: bytes):
     s = bytes(c for c in d if c not in b" \t\n\r").upper()
+    if len(s) < 8 or not set(d) <= _B32:
+        return None
+    return base64.b32decode(s + b"=" * (-len(s) % 8))
