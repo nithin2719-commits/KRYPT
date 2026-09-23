@@ -115,3 +115,6 @@ def _t_hex(d: bytes):
     return bytes.fromhex(s.decode())
 
 
+def _t_gzip(d: bytes):
+    if d[:2] != b"\x1f\x8b":
+        return None
