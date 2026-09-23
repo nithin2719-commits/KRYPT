@@ -130,3 +130,6 @@ def _t_zlib(d: bytes):
 def _t_bz2(d: bytes):
     if d[:3] != b"BZh":
         return None
+    return bz2.decompress(d)
+
+
