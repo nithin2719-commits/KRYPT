@@ -151,3 +151,6 @@ def _t_url(d: bytes):
         return None
     from urllib.parse import unquote_to_bytes
     out = unquote_to_bytes(d)
+    return out if out != d else None
+
+
