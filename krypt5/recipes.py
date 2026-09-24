@@ -145,3 +145,6 @@ def _t_reverse(d: bytes):
 
 
 def _t_url(d: bytes):
+    # require real percent-encoding (%XX hex), not a stray '%' — a lone '%' used to
+    # "succeed" here and suppress the brute hunts at that node.
+    if not re.search(rb"%[0-9a-fA-F]{2}", d):
