@@ -163,3 +163,6 @@ def _t_binary(d: bytes):
 
 def _t_ascii85(d: bytes):
     try:
+        out = base64.a85decode(bytes(c for c in d if c not in b" \t\n\r"))
+        return out or None
+    except Exception:
