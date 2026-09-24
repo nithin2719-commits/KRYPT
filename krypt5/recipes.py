@@ -142,3 +142,6 @@ def _t_rot13(d: bytes):
 
 def _t_reverse(d: bytes):
     return d[::-1]
+
+
+def _t_url(d: bytes):
