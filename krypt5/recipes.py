@@ -160,3 +160,6 @@ def _t_binary(d: bytes):
         return None
     return bytes(int(s[i:i+8], 2) for i in range(0, len(s), 8))
 
+
+def _t_ascii85(d: bytes):
+    try:
