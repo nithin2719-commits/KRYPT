@@ -157,3 +157,6 @@ def _t_url(d: bytes):
 def _t_binary(d: bytes):
     s = bytes(c for c in d if c not in b" \t\n\r")
     if len(s) < 8 or len(s) % 8 or set(s) - set(b"01"):
+        return None
+    return bytes(int(s[i:i+8], 2) for i in range(0, len(s), 8))
+
