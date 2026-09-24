@@ -133,3 +133,6 @@ def _t_bz2(d: bytes):
     return bz2.decompress(d)
 
 
+def _t_rot13(d: bytes):
+    try:
+        return codecs.encode(d.decode("ascii"), "rot_13").encode()
