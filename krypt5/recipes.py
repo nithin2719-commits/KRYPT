@@ -139,3 +139,6 @@ def _t_rot13(d: bytes):
     except Exception:
         return None
 
+
+def _t_reverse(d: bytes):
+    return d[::-1]
