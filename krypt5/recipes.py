@@ -184,3 +184,6 @@ def _t_base58(d: bytes):
     pad = len(s) - len(s.lstrip(b"1"))
     return b"\x00" * pad + out
 
+
+def _t_atbash(d: bytes):
+    try:
