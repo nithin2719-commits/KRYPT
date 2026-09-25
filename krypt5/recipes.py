@@ -199,3 +199,6 @@ def _t_atbash(d: bytes):
         else:
             out.append(ch)
     return "".join(out).encode()
+
+
+_MORSE = {".-": "A", "-...": "B", "-.-.": "C", "-..": "D", ".": "E", "..-.": "F",
