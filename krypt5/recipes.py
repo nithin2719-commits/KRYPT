@@ -196,3 +196,6 @@ def _t_atbash(d: bytes):
             out.append(chr(ord("z") - (ord(ch) - ord("a"))))
         elif "A" <= ch <= "Z":
             out.append(chr(ord("Z") - (ord(ch) - ord("A"))))
+        else:
+            out.append(ch)
+    return "".join(out).encode()
