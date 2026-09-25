@@ -211,3 +211,6 @@ _MORSE = {".-": "A", "-...": "B", "-.-.": "C", "-..": "D", ".": "E", "..-.": "F"
 
 
 def _t_morse(d: bytes):
+    try:
+        t = d.decode("ascii").strip()
+    except UnicodeDecodeError:
