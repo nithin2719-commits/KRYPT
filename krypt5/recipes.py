@@ -178,3 +178,6 @@ def _t_base58(d: bytes):
     if len(s) < 4 or any(c not in _B58_MAP for c in s):
         return None
     num = 0
+    for c in s:
+        num = num * 58 + _B58_MAP[c]
+    out = num.to_bytes((num.bit_length() + 7) // 8, "big") if num else b""
