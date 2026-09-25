@@ -193,3 +193,6 @@ def _t_atbash(d: bytes):
     out = []
     for ch in t:
         if "a" <= ch <= "z":
+            out.append(chr(ord("z") - (ord(ch) - ord("a"))))
+        elif "A" <= ch <= "Z":
+            out.append(chr(ord("Z") - (ord(ch) - ord("A"))))
