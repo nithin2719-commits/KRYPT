@@ -190,3 +190,6 @@ def _t_atbash(d: bytes):
         t = d.decode("ascii")
     except UnicodeDecodeError:
         return None
+    out = []
+    for ch in t:
+        if "a" <= ch <= "z":
