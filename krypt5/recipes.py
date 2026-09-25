@@ -187,3 +187,6 @@ def _t_base58(d: bytes):
 
 def _t_atbash(d: bytes):
     try:
+        t = d.decode("ascii")
+    except UnicodeDecodeError:
+        return None
