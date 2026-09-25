@@ -172,3 +172,6 @@ def _t_ascii85(d: bytes):
 _B58 = b"123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 _B58_MAP = {c: i for i, c in enumerate(_B58)}
 
+
+def _t_base58(d: bytes):
+    s = bytes(c for c in d if c not in b" \t\n\r")
