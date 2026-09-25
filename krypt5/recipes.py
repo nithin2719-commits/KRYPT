@@ -214,3 +214,6 @@ def _t_morse(d: bytes):
     try:
         t = d.decode("ascii").strip()
     except UnicodeDecodeError:
+        return None
+    if not t or set(t) - set(".- /\t\n"):
+        return None
