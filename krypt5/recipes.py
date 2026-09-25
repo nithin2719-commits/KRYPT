@@ -181,3 +181,6 @@ def _t_base58(d: bytes):
     for c in s:
         num = num * 58 + _B58_MAP[c]
     out = num.to_bytes((num.bit_length() + 7) // 8, "big") if num else b""
+    pad = len(s) - len(s.lstrip(b"1"))
+    return b"\x00" * pad + out
+
