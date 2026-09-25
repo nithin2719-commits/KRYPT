@@ -169,3 +169,6 @@ def _t_ascii85(d: bytes):
         return None
 
 
+_B58 = b"123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+_B58_MAP = {c: i for i, c in enumerate(_B58)}
+
