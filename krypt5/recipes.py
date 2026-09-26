@@ -241,3 +241,6 @@ def _caesar_hunt(d: bytes, pattern: str, prefix: str = ""):
             else:
                 shifted.append(ch)
         flags = _hunt_flags("".join(shifted), pattern, prefix)
+        if flags:
+            return flags[0], [f"caesar:{k}"]
+    return None
