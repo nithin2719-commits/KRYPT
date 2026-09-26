@@ -223,3 +223,6 @@ def _t_morse(d: bytes):
         out.append("".join(_MORSE.get(ch, "") for ch in w.split()))
     res = " ".join(out).strip()
     return res.encode() if res else None
+
+
+def _caesar_hunt(d: bytes, pattern: str, prefix: str = ""):
