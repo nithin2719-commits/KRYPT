@@ -244,3 +244,6 @@ def _caesar_hunt(d: bytes, pattern: str, prefix: str = ""):
         if flags:
             return flags[0], [f"caesar:{k}"]
     return None
+
+
+def _rail_decode(s: str, rails: int) -> str:
