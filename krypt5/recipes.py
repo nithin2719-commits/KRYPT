@@ -226,3 +226,6 @@ def _t_morse(d: bytes):
 
 
 def _caesar_hunt(d: bytes, pattern: str, prefix: str = ""):
+    """Brute all 25 Caesar shifts; accept only a plausible flag."""
+    try:
+        t = d.decode("ascii")
