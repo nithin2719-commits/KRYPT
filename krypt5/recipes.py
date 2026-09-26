@@ -250,3 +250,6 @@ def _rail_decode(s: str, rails: int) -> str:
     if rails < 2:
         return s
     pattern = list(range(rails)) + list(range(rails - 2, 0, -1))
+    idx = [pattern[i % len(pattern)] for i in range(len(s))]
+    order = sorted(range(len(s)), key=lambda i: (idx[i], i))
+    res = [""] * len(s)
