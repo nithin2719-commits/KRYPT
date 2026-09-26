@@ -229,3 +229,6 @@ def _caesar_hunt(d: bytes, pattern: str, prefix: str = ""):
     """Brute all 25 Caesar shifts; accept only a plausible flag."""
     try:
         t = d.decode("ascii")
+    except UnicodeDecodeError:
+        return None
+    for k in range(1, 26):
