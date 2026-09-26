@@ -217,3 +217,6 @@ def _t_morse(d: bytes):
         return None
     if not t or set(t) - set(".- /\t\n"):
         return None
+    words = re.split(r"\s{2,}|/", t)
+    out = []
+    for w in words:
