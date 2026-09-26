@@ -220,3 +220,6 @@ def _t_morse(d: bytes):
     words = re.split(r"\s{2,}|/", t)
     out = []
     for w in words:
+        out.append("".join(_MORSE.get(ch, "") for ch in w.split()))
+    res = " ".join(out).strip()
+    return res.encode() if res else None
