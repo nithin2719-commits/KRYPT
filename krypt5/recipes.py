@@ -247,3 +247,6 @@ def _caesar_hunt(d: bytes, pattern: str, prefix: str = ""):
 
 
 def _rail_decode(s: str, rails: int) -> str:
+    if rails < 2:
+        return s
+    pattern = list(range(rails)) + list(range(rails - 2, 0, -1))
