@@ -232,3 +232,6 @@ def _caesar_hunt(d: bytes, pattern: str, prefix: str = ""):
     except UnicodeDecodeError:
         return None
     for k in range(1, 26):
+        shifted = []
+        for ch in t:
+            if "a" <= ch <= "z":
