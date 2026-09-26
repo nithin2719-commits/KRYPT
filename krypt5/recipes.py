@@ -235,3 +235,6 @@ def _caesar_hunt(d: bytes, pattern: str, prefix: str = ""):
         shifted = []
         for ch in t:
             if "a" <= ch <= "z":
+                shifted.append(chr((ord(ch) - 97 + k) % 26 + 97))
+            elif "A" <= ch <= "Z":
+                shifted.append(chr((ord(ch) - 65 + k) % 26 + 65))
