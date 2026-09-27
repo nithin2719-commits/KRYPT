@@ -262,3 +262,6 @@ def _railfence_hunt(d: bytes, pattern: str, prefix: str = ""):
     try:
         t = d.decode("ascii")
     except UnicodeDecodeError:
+        return None
+    for rails in range(2, 11):
+        flags = _hunt_flags(_rail_decode(t, rails), pattern, prefix)
