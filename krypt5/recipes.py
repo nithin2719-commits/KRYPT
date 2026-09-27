@@ -265,3 +265,6 @@ def _railfence_hunt(d: bytes, pattern: str, prefix: str = ""):
         return None
     for rails in range(2, 11):
         flags = _hunt_flags(_rail_decode(t, rails), pattern, prefix)
+        if flags:
+            return flags[0], [f"railfence:{rails}"]
+    return None
