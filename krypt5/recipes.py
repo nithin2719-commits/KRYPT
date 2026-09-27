@@ -256,3 +256,6 @@ def _rail_decode(s: str, rails: int) -> str:
     for pos, ch in zip(order, s):
         res[pos] = ch
     return "".join(res)
+
+
+def _railfence_hunt(d: bytes, pattern: str, prefix: str = ""):
