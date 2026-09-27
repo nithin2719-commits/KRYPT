@@ -274,3 +274,6 @@ def _railfence_hunt(d: bytes, pattern: str, prefix: str = ""):
 _STRONG = [
     ("base64", _t_b64), ("base64url", _t_b64url), ("base32", _t_b32),
     ("hex", _t_hex), ("gzip", _t_gzip), ("zlib", _t_zlib), ("bz2", _t_bz2),
+    ("url", _t_url), ("binary", _t_binary), ("ascii85", _t_ascii85),
+    ("base58", _t_base58), ("morse", _t_morse),
+]
