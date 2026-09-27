@@ -292,3 +292,6 @@ def _ioc(s: str) -> float:
     n = len(s)
     if n < 2:
         return 0.0
+    c = Counter(s)
+    return sum(v * (v - 1) for v in c.values()) / (n * (n - 1))
+
