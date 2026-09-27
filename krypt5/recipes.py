@@ -259,3 +259,6 @@ def _rail_decode(s: str, rails: int) -> str:
 
 
 def _railfence_hunt(d: bytes, pattern: str, prefix: str = ""):
+    try:
+        t = d.decode("ascii")
+    except UnicodeDecodeError:
