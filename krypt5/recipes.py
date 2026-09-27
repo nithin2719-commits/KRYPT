@@ -289,3 +289,6 @@ _ENG_FREQ = {'A': 8.17, 'B': 1.49, 'C': 2.78, 'D': 4.25, 'E': 12.70, 'F': 2.23,
 
 
 def _ioc(s: str) -> float:
+    n = len(s)
+    if n < 2:
+        return 0.0
