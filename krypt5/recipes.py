@@ -253,3 +253,6 @@ def _rail_decode(s: str, rails: int) -> str:
     idx = [pattern[i % len(pattern)] for i in range(len(s))]
     order = sorted(range(len(s)), key=lambda i: (idx[i], i))
     res = [""] * len(s)
+    for pos, ch in zip(order, s):
+        res[pos] = ch
+    return "".join(res)
