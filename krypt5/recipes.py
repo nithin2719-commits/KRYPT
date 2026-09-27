@@ -280,3 +280,6 @@ _STRONG = [
 # WEAK: always applicable; explored but they do NOT suppress the dead-end hunts.
 _WEAK = [("rot13", _t_rot13), ("reverse", _t_reverse), ("atbash", _t_atbash)]
 
+
+_ENG_FREQ = {'A': 8.17, 'B': 1.49, 'C': 2.78, 'D': 4.25, 'E': 12.70, 'F': 2.23,
+             'G': 2.02, 'H': 6.09, 'I': 6.97, 'J': 0.15, 'K': 0.77, 'L': 4.03,
