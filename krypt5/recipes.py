@@ -277,3 +277,6 @@ _STRONG = [
     ("url", _t_url), ("binary", _t_binary), ("ascii85", _t_ascii85),
     ("base58", _t_base58), ("morse", _t_morse),
 ]
+# WEAK: always applicable; explored but they do NOT suppress the dead-end hunts.
+_WEAK = [("rot13", _t_rot13), ("reverse", _t_reverse), ("atbash", _t_atbash)]
+
