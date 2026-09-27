@@ -268,3 +268,6 @@ def _railfence_hunt(d: bytes, pattern: str, prefix: str = ""):
         if flags:
             return flags[0], [f"railfence:{rails}"]
     return None
+
+
+# STRONG: charset/magic-gated, precise — a strong child means "this really decodes".
