@@ -313,3 +313,6 @@ def _vigenere_hunt(d: bytes, pattern: str, prefix: str = ""):
     each column's shift by chi-squared against English, then decrypt. Accept only a
     plausible flag. Covers the classic polyalphabetic challenge the ladder missed."""
     try:
+        t = d.decode("latin-1")
+    except Exception:
+        return None
