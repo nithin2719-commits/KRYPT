@@ -334,3 +334,6 @@ def _vigenere_hunt(d: bytes, pattern: str, prefix: str = ""):
                 cc = Counter(chr((ord(ch) - 65 - k) % 26 + 65) for ch in col)
                 chi = sum(((cc.get(l, 0) - _ENG_FREQ[l] / 100 * m) ** 2)
                           / (_ENG_FREQ[l] / 100 * m + 1e-9) for l in _ENG_FREQ)
+                if best is None or chi < best[0]:
+                    best = (chi, k)
+            key.append(chr(best[1] + 65))
