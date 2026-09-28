@@ -325,3 +325,6 @@ def _vigenere_hunt(d: bytes, pattern: str, prefix: str = ""):
     for avg, kl in cand[:4]:
         if kl > 1 and avg < 0.052:   # not English-like at this length
             continue
+        key = []
+        for i in range(kl):
+            col = letters[i::kl]
