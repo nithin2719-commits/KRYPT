@@ -301,3 +301,6 @@ def _vig_decrypt(text: str, key: str) -> str:
     for ch in text:
         if "A" <= ch <= "Z":
             out.append(chr((ord(ch) - 65 - (ord(key[ki % K]) - 65)) % 26 + 65)); ki += 1
+        elif "a" <= ch <= "z":
+            out.append(chr((ord(ch) - 97 - (ord(key[ki % K]) - 65)) % 26 + 97)); ki += 1
+        else:
