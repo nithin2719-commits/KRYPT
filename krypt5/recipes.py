@@ -322,3 +322,6 @@ def _vigenere_hunt(d: bytes, pattern: str, prefix: str = ""):
         return None
     cand = sorted(((sum(_ioc(letters[i::kl]) for i in range(kl)) / kl, kl)
                    for kl in range(1, 17)), reverse=True)
+    for avg, kl in cand[:4]:
+        if kl > 1 and avg < 0.052:   # not English-like at this length
+            continue
