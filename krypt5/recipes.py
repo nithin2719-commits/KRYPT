@@ -328,3 +328,6 @@ def _vigenere_hunt(d: bytes, pattern: str, prefix: str = ""):
         key = []
         for i in range(kl):
             col = letters[i::kl]
+            m = len(col)
+            best = None
+            for k in range(26):
