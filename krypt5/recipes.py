@@ -316,3 +316,6 @@ def _vigenere_hunt(d: bytes, pattern: str, prefix: str = ""):
         t = d.decode("latin-1")
     except Exception:
         return None
+    letters = "".join(c for c in t.upper() if "A" <= c <= "Z")
+    n = len(letters)
+    if n < 40 or n > 20000 or n / max(1, len(t)) < 0.5:
