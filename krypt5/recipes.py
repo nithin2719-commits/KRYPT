@@ -307,3 +307,6 @@ def _vig_decrypt(text: str, key: str) -> str:
             out.append(ch)
     return "".join(out)
 
+
+def _vigenere_hunt(d: bytes, pattern: str, prefix: str = ""):
+    """Auto-break a keyed Vigenère: find the key length by per-column IoC, recover
