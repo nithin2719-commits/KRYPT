@@ -298,3 +298,6 @@ def _ioc(s: str) -> float:
 
 def _vig_decrypt(text: str, key: str) -> str:
     out, ki, K = [], 0, len(key)
+    for ch in text:
+        if "A" <= ch <= "Z":
+            out.append(chr((ord(ch) - 65 - (ord(key[ki % K]) - 65)) % 26 + 65)); ki += 1
