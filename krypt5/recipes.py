@@ -310,3 +310,6 @@ def _vig_decrypt(text: str, key: str) -> str:
 
 def _vigenere_hunt(d: bytes, pattern: str, prefix: str = ""):
     """Auto-break a keyed Vigenère: find the key length by per-column IoC, recover
+    each column's shift by chi-squared against English, then decrypt. Accept only a
+    plausible flag. Covers the classic polyalphabetic challenge the ladder missed."""
+    try:
