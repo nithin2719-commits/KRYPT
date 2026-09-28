@@ -319,3 +319,6 @@ def _vigenere_hunt(d: bytes, pattern: str, prefix: str = ""):
     letters = "".join(c for c in t.upper() if "A" <= c <= "Z")
     n = len(letters)
     if n < 40 or n > 20000 or n / max(1, len(t)) < 0.5:
+        return None
+    cand = sorted(((sum(_ioc(letters[i::kl]) for i in range(kl)) / kl, kl)
+                   for kl in range(1, 17)), reverse=True)
