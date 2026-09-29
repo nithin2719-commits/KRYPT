@@ -337,3 +337,6 @@ def _vigenere_hunt(d: bytes, pattern: str, prefix: str = ""):
                 if best is None or chi < best[0]:
                     best = (chi, k)
             key.append(chr(best[1] + 65))
+        ks = "".join(key)
+        flags = _hunt_flags(_vig_decrypt(t, ks), pattern, prefix)
+        if flags:
