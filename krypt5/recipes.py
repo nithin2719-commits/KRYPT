@@ -370,3 +370,6 @@ def _affine_hunt(d: bytes, pattern: str, prefix: str = ""):
             if flags:
                 return flags[0], [f"affine:a{a}b{b}"]
     return None
+
+
+def _xor_hunt(d: bytes, pattern: str, prefix: str = ""):
