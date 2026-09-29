@@ -343,3 +343,6 @@ def _vigenere_hunt(d: bytes, pattern: str, prefix: str = ""):
             return flags[0], [f"vigenere:{ks}"]
     return None
 
+
+_AFFINE_A = [1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25]   # a coprime with 26
+_AFFINE_AINV = {a: pow(a, -1, 26) for a in _AFFINE_A}
