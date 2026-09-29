@@ -373,3 +373,6 @@ def _affine_hunt(d: bytes, pattern: str, prefix: str = ""):
 
 
 def _xor_hunt(d: bytes, pattern: str, prefix: str = ""):
+    """Single-byte XOR brute at the current node; cheap and catches many.
+
+    Only accept when the XOR makes the WHOLE buffer printable — that is what a
