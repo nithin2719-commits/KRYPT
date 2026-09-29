@@ -352,3 +352,6 @@ def _affine_hunt(d: bytes, pattern: str, prefix: str = ""):
     """Break an affine cipher E(x)=a·x+b (mod 26) by brute (12×26 keys); a very
     common CTF classical cipher the ladder otherwise can't touch."""
     try:
+        t = d.decode("ascii")
+    except UnicodeDecodeError:
+        return None
