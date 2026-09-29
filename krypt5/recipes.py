@@ -367,3 +367,6 @@ def _affine_hunt(d: bytes, pattern: str, prefix: str = ""):
                 else:
                     out.append(ch)
             flags = _hunt_flags("".join(out), pattern, prefix)
+            if flags:
+                return flags[0], [f"affine:a{a}b{b}"]
+    return None
