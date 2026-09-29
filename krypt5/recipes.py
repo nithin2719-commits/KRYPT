@@ -340,3 +340,6 @@ def _vigenere_hunt(d: bytes, pattern: str, prefix: str = ""):
         ks = "".join(key)
         flags = _hunt_flags(_vig_decrypt(t, ks), pattern, prefix)
         if flags:
+            return flags[0], [f"vigenere:{ks}"]
+    return None
+
