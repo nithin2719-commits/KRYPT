@@ -364,3 +364,6 @@ def _affine_hunt(d: bytes, pattern: str, prefix: str = ""):
                     out.append(chr(ai * ((ord(ch) - 97) - b) % 26 + 97))
                 elif "A" <= ch <= "Z":
                     out.append(chr(ai * ((ord(ch) - 65) - b) % 26 + 65))
+                else:
+                    out.append(ch)
+            flags = _hunt_flags("".join(out), pattern, prefix)
