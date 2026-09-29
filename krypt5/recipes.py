@@ -349,3 +349,6 @@ _AFFINE_AINV = {a: pow(a, -1, 26) for a in _AFFINE_A}
 
 
 def _affine_hunt(d: bytes, pattern: str, prefix: str = ""):
+    """Break an affine cipher E(x)=a·x+b (mod 26) by brute (12×26 keys); a very
+    common CTF classical cipher the ladder otherwise can't touch."""
+    try:
