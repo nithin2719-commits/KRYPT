@@ -355,3 +355,6 @@ def _affine_hunt(d: bytes, pattern: str, prefix: str = ""):
         t = d.decode("ascii")
     except UnicodeDecodeError:
         return None
+    for a in _AFFINE_A:
+        ai = _AFFINE_AINV[a]
+        for b in range(26):
