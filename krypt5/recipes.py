@@ -358,3 +358,6 @@ def _affine_hunt(d: bytes, pattern: str, prefix: str = ""):
     for a in _AFFINE_A:
         ai = _AFFINE_AINV[a]
         for b in range(26):
+            out = []
+            for ch in t:
+                if "a" <= ch <= "z":
