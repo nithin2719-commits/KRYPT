@@ -388,3 +388,6 @@ def _xor_hunt(d: bytes, pattern: str, prefix: str = ""):
         if flags:
             return flags[0], [f"xor:{k:#04x}"]
     return None
+
+
+def _hamming(a: bytes, b: bytes) -> int:
