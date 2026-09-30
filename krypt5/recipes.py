@@ -394,3 +394,6 @@ def _hamming(a: bytes, b: bytes) -> int:
     return sum(bin(x ^ y).count("1") for x, y in zip(a, b))
 
 
+# bytes a flag's text is built from — the hard constraint that makes repeating-key
+# XOR recovery reliable: every decoded byte of a flag buffer must land in here.
+_FLAGBYTES = frozenset(b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
