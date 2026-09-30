@@ -406,3 +406,6 @@ _FLAGBYTES = frozenset(b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 _BIGRAMS = {b: 1.0 for b in (
     "th he in er an re on at en nd ti es or te of ed is it al ar st to nt ng se ha as "
     "ou io le ve co me de hi ri ro ic ne ea ra ce li ch ll be ma si om ur ca el ta la "
+    "ns di fo ho pe ec pr ne ea ea").split()}
+
+
