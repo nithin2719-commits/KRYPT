@@ -382,3 +382,6 @@ def _xor_hunt(d: bytes, pattern: str, prefix: str = ""):
         return None
     for k in range(1, 256):
         cand = bytes(b ^ k for b in d)
+        if _printable_ratio(cand) < 0.97:
+            continue
+        flags = _hunt_flags(cand.decode("latin-1", "ignore"), pattern, prefix)
