@@ -379,3 +379,6 @@ def _xor_hunt(d: bytes, pattern: str, prefix: str = ""):
     real xor'd flag string looks like, and it rejects coincidental `{...}` noise.
     """
     if len(d) > 100_000:
+        return None
+    for k in range(1, 256):
+        cand = bytes(b ^ k for b in d)
