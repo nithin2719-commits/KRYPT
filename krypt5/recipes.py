@@ -391,3 +391,6 @@ def _xor_hunt(d: bytes, pattern: str, prefix: str = ""):
 
 
 def _hamming(a: bytes, b: bytes) -> int:
+    return sum(bin(x ^ y).count("1") for x, y in zip(a, b))
+
+
