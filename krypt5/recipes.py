@@ -412,3 +412,6 @@ _BIGRAMS = {b: 1.0 for b in (
 def _text_score(s: str) -> float:
     """Reward decodes that read like real flag text. A flag's inner is overwhelmingly
     lowercase+digits+underscore; a WRONG repeating-XOR key emits mixed/uppercase-heavy
+    noise. Score lowercase hard, digits/underscore moderately, uppercase barely, and add
+    an English-bigram bonus so a real word beats an all-lowercase coincidence."""
+    inner = s[s.index("{") + 1:s.rindex("}")] if "{" in s and "}" in s else s
