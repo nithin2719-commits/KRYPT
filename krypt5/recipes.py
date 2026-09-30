@@ -400,3 +400,6 @@ _FLAGBYTES = frozenset(b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
                        b"0123456789_-{}")
 
 
+# common English bigrams — a cheap word-model that separates real plaintext from a
+# flag-char coincidence when both are all-lowercase ('deterministic' hits de/te/er/in/
+# st/ic; 'reaerministiu' hits rare ae/iu). This is the decisive signal for short keys.
