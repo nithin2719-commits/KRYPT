@@ -418,3 +418,6 @@ def _text_score(s: str) -> float:
     sc = 0.0
     for c in inner:
         if "a" <= c <= "z":
+            sc += 1.6
+        elif c.isdigit() or c == "_":
+            sc += 1.0
