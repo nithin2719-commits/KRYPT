@@ -415,3 +415,6 @@ def _text_score(s: str) -> float:
     noise. Score lowercase hard, digits/underscore moderately, uppercase barely, and add
     an English-bigram bonus so a real word beats an all-lowercase coincidence."""
     inner = s[s.index("{") + 1:s.rindex("}")] if "{" in s and "}" in s else s
+    sc = 0.0
+    for c in inner:
+        if "a" <= c <= "z":
