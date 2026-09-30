@@ -385,3 +385,6 @@ def _xor_hunt(d: bytes, pattern: str, prefix: str = ""):
         if _printable_ratio(cand) < 0.97:
             continue
         flags = _hunt_flags(cand.decode("latin-1", "ignore"), pattern, prefix)
+        if flags:
+            return flags[0], [f"xor:{k:#04x}"]
+    return None
