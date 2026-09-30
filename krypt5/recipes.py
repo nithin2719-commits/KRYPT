@@ -409,3 +409,6 @@ _BIGRAMS = {b: 1.0 for b in (
     "ns di fo ho pe ec pr ne ea ea").split()}
 
 
+def _text_score(s: str) -> float:
+    """Reward decodes that read like real flag text. A flag's inner is overwhelmingly
+    lowercase+digits+underscore; a WRONG repeating-XOR key emits mixed/uppercase-heavy
