@@ -445,3 +445,6 @@ def _col_flag_keys(col: bytes, topn: int) -> list[int]:
     return [k for _, k in out[:topn]]
 
 
+def _similar(a: str, b: str) -> bool:
+    """True if two flags are near-variants (same length ±2, ≥80% positions equal) — i.e.
+    the same solution off by a stray char, not a competing decode."""
