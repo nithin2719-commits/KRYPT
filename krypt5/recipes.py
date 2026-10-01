@@ -451,3 +451,6 @@ def _similar(a: str, b: str) -> bool:
     if abs(len(a) - len(b)) > 2 or not a or not b:
         return False
     same = sum(1 for x, y in zip(a, b) if x == y)
+    return same / max(len(a), len(b)) >= 0.8
+
+
