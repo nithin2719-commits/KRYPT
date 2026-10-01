@@ -448,3 +448,6 @@ def _col_flag_keys(col: bytes, topn: int) -> list[int]:
 def _similar(a: str, b: str) -> bool:
     """True if two flags are near-variants (same length ±2, ≥80% positions equal) — i.e.
     the same solution off by a stray char, not a competing decode."""
+    if abs(len(a) - len(b)) > 2 or not a or not b:
+        return False
+    same = sum(1 for x, y in zip(a, b) if x == y)
