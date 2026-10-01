@@ -430,3 +430,6 @@ def _text_score(s: str) -> float:
         if low[i:i + 2] in _BIGRAMS:
             sc += 2.2
     return sc
+
+
+def _col_flag_keys(col: bytes, topn: int) -> list[int]:
