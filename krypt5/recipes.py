@@ -442,3 +442,6 @@ def _col_flag_keys(col: bytes, topn: int) -> list[int]:
             dec = "".join(chr(b ^ k) for b in col)
             out.append((_text_score(dec), k))
     out.sort(reverse=True)
+    return [k for _, k in out[:topn]]
+
+
