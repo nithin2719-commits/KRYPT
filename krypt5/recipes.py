@@ -427,3 +427,6 @@ def _text_score(s: str) -> float:
             sc += 0.1
     low = inner.lower()
     for i in range(len(low) - 1):
+        if low[i:i + 2] in _BIGRAMS:
+            sc += 2.2
+    return sc
