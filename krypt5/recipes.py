@@ -424,3 +424,6 @@ def _text_score(s: str) -> float:
         elif "A" <= c <= "Z":
             sc += 0.25
         else:
+            sc += 0.1
+    low = inner.lower()
+    for i in range(len(low) - 1):
