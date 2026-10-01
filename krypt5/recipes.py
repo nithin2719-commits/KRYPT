@@ -439,3 +439,6 @@ def _col_flag_keys(col: bytes, topn: int) -> list[int]:
     out = []
     for k in range(256):
         if all((b ^ k) in _FLAGBYTES for b in col):
+            dec = "".join(chr(b ^ k) for b in col)
+            out.append((_text_score(dec), k))
+    out.sort(reverse=True)
