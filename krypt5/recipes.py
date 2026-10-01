@@ -433,3 +433,6 @@ def _text_score(s: str) -> float:
 
 
 def _col_flag_keys(col: bytes, topn: int) -> list[int]:
+    """Single-byte XOR keys that make EVERY byte of this column a valid flag char,
+    ranked by how flag-text-like the decoded column reads. Empty → this column can't be
+    a pure-flag column under any key (so this keysize is wrong for a pure-flag buffer)."""
