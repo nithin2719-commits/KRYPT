@@ -469,3 +469,6 @@ def _try_key(d: bytes, key: bytes, pattern: str, prefix: str, out: list,
     """Decrypt with `key`; append every plausible, prefix-matching flag to `out` as
     (certain, guesses, text_score, flag, recipe). `certain` marks a key the crib fully
     determined (near-certain); otherwise `guesses` discounts a frequency/charset guess."""
+    if not key:
+        return
+    dec = bytes(d[i] ^ key[i % len(key)] for i in range(len(d))).decode("latin-1", "ignore")
