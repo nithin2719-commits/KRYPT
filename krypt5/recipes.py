@@ -463,3 +463,6 @@ def _inner_clean(flag: str) -> float:
     good = sum(1 for c in inner if c.islower() or c.isdigit() or c == "_")
     return good / len(inner)
 
+
+def _try_key(d: bytes, key: bytes, pattern: str, prefix: str, out: list,
+             guesses: int, certain: bool = False):
