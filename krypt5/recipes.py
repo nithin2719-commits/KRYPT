@@ -478,3 +478,6 @@ def _try_key(d: bytes, key: bytes, pattern: str, prefix: str, out: list,
 
 
 def _keysizes(d: bytes, n: int) -> list[int]:
+    hi = min(40, n // 2)
+    if hi < 2:
+        return []
