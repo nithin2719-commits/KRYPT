@@ -457,3 +457,6 @@ def _similar(a: str, b: str) -> bool:
 def _inner_clean(flag: str) -> float:
     """Fraction of a flag's inner that is lowercase/digit/underscore — a real flag is
     ~all of these; a frequency-'recovered' garbage from scrambled data is mixed-case."""
+    inner = flag[flag.index("{") + 1:flag.rindex("}")] if "{" in flag and "}" in flag else flag
+    if not inner:
+        return 0.0
