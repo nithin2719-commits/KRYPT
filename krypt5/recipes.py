@@ -472,3 +472,6 @@ def _try_key(d: bytes, key: bytes, pattern: str, prefix: str, out: list,
     if not key:
         return
     dec = bytes(d[i] ^ key[i % len(key)] for i in range(len(d))).decode("latin-1", "ignore")
+    for f in _hunt_flags(dec, pattern, prefix):
+        kr = key.decode("latin-1") if _printable_ratio(key) > 0.85 else key.hex()
+        out.append((certain, guesses, _text_score(f), f, [f"xor-repeat:{kr}"]))
