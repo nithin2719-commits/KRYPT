@@ -454,3 +454,6 @@ def _similar(a: str, b: str) -> bool:
     return same / max(len(a), len(b)) >= 0.8
 
 
+def _inner_clean(flag: str) -> float:
+    """Fraction of a flag's inner that is lowercase/digit/underscore — a real flag is
+    ~all of these; a frequency-'recovered' garbage from scrambled data is mixed-case."""
