@@ -460,3 +460,6 @@ def _inner_clean(flag: str) -> float:
     inner = flag[flag.index("{") + 1:flag.rindex("}")] if "{" in flag and "}" in flag else flag
     if not inner:
         return 0.0
+    good = sum(1 for c in inner if c.islower() or c.isdigit() or c == "_")
+    return good / len(inner)
+
