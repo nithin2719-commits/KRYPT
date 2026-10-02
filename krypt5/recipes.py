@@ -481,3 +481,6 @@ def _keysizes(d: bytes, n: int) -> list[int]:
     hi = min(40, n // 2)
     if hi < 2:
         return []
+    sizes = list(range(2, hi + 1))
+    if n > 200 and len(sizes) > 14:               # Hamming ranking is only reliable on
+        # enough ciphertext; on a short buffer it drops the true keysize, so try them all
