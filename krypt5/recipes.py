@@ -466,3 +466,6 @@ def _inner_clean(flag: str) -> float:
 
 def _try_key(d: bytes, key: bytes, pattern: str, prefix: str, out: list,
              guesses: int, certain: bool = False):
+    """Decrypt with `key`; append every plausible, prefix-matching flag to `out` as
+    (certain, guesses, text_score, flag, recipe). `certain` marks a key the crib fully
+    determined (near-certain); otherwise `guesses` discounts a frequency/charset guess."""
