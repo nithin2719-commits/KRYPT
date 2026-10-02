@@ -484,3 +484,6 @@ def _keysizes(d: bytes, n: int) -> list[int]:
     sizes = list(range(2, hi + 1))
     if n > 200 and len(sizes) > 14:               # Hamming ranking is only reliable on
         # enough ciphertext; on a short buffer it drops the true keysize, so try them all
+        def _ks_score(ks):
+            blocks = [d[i:i + ks] for i in range(0, ks * 4, ks) if len(d[i:i + ks]) == ks]
+            if len(blocks) < 2:
