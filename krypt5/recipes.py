@@ -523,3 +523,6 @@ def _recover_pure_flag(d: bytes, ks: int, crib: bytes, pattern: str, prefix: str
     from itertools import product
     certain = (free == 0 and len(crib) > 0)       # crib fully determined the key
     for combo in product(*choices):
+        _try_key(d, bytes(combo), pattern, prefix, out, free, certain)
+
+
