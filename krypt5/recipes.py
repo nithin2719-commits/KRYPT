@@ -496,3 +496,6 @@ def _keysizes(d: bytes, n: int) -> list[int]:
 
 
 def _recover_pure_flag(d: bytes, ks: int, crib: bytes, pattern: str, prefix: str, out: list):
+    """The whole buffer is flag XOR repeating-key. Every column must decode to flag
+    chars; crib pins the prefix columns exactly. Product over the (few) ambiguous
+    columns, bounded. This is the dominant CTF shape (ciphertext == flag ^ key)."""
