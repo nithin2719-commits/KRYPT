@@ -511,3 +511,6 @@ def _recover_pure_flag(d: bytes, ks: int, crib: bytes, pattern: str, prefix: str
     free = ks - len(anchored)
     for i in range(ks):
         if i in anchored:
+            choices.append([anchored[i]])
+            continue
+        cand = _col_flag_keys(cols[i], 5)
