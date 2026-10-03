@@ -517,3 +517,6 @@ def _recover_pure_flag(d: bytes, ks: int, crib: bytes, pattern: str, prefix: str
         if not cand:
             return                                # a column can't be pure flag → skip ks
         choices.append(cand)
+        combos *= len(cand)
+    if combos > 20000:
+        choices = [c[:1] for c in choices]        # keep it bounded: best-only fallback
