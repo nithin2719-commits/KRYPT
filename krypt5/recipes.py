@@ -505,3 +505,6 @@ def _recover_pure_flag(d: bytes, ks: int, crib: bytes, pattern: str, prefix: str
         idx = i % ks
         kb = d[i] ^ crib[i]
         if idx in anchored and anchored[idx] != kb:
+            return                                # inconsistent → wrong ks for offset 0
+        anchored[idx] = kb
+    choices, combos = [], 1
