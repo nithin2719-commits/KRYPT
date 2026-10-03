@@ -526,3 +526,6 @@ def _recover_pure_flag(d: bytes, ks: int, crib: bytes, pattern: str, prefix: str
         _try_key(d, bytes(combo), pattern, prefix, out, free, certain)
 
 
+def _english_fit(dec: bytes) -> Optional[float]:
+    """Likelihood a decoded column is English text: spaces + lowercase + letter
+    frequency, hard-penalised for non-printable. None if the column can't be text at
