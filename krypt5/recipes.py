@@ -487,3 +487,6 @@ def _keysizes(d: bytes, n: int) -> list[int]:
         def _ks_score(ks):
             blocks = [d[i:i + ks] for i in range(0, ks * 4, ks) if len(d[i:i + ks]) == ks]
             if len(blocks) < 2:
+                return 9.9
+            ds = [_hamming(blocks[j], blocks[j + 1]) / ks for j in range(len(blocks) - 1)]
+            return sum(ds) / len(ds)
