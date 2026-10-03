@@ -490,3 +490,6 @@ def _keysizes(d: bytes, n: int) -> list[int]:
                 return 9.9
             ds = [_hamming(blocks[j], blocks[j + 1]) / ks for j in range(len(blocks) - 1)]
             return sum(ds) / len(ds)
+        sizes.sort(key=_ks_score)
+        sizes = sizes[:14]
+    return sizes
