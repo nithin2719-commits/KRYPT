@@ -520,3 +520,6 @@ def _recover_pure_flag(d: bytes, ks: int, crib: bytes, pattern: str, prefix: str
         combos *= len(cand)
     if combos > 20000:
         choices = [c[:1] for c in choices]        # keep it bounded: best-only fallback
+    from itertools import product
+    certain = (free == 0 and len(crib) > 0)       # crib fully determined the key
+    for combo in product(*choices):
