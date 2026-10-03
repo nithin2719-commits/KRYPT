@@ -502,3 +502,6 @@ def _recover_pure_flag(d: bytes, ks: int, crib: bytes, pattern: str, prefix: str
     cols = [d[i::ks] for i in range(ks)]
     anchored = {}
     for i in range(min(len(crib), len(d))):       # crib pins key[i % ks] exactly
+        idx = i % ks
+        kb = d[i] ^ crib[i]
+        if idx in anchored and anchored[idx] != kb:
