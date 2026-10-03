@@ -508,3 +508,6 @@ def _recover_pure_flag(d: bytes, ks: int, crib: bytes, pattern: str, prefix: str
             return                                # inconsistent → wrong ks for offset 0
         anchored[idx] = kb
     choices, combos = [], 1
+    free = ks - len(anchored)
+    for i in range(ks):
+        if i in anchored:
