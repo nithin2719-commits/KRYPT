@@ -493,3 +493,6 @@ def _keysizes(d: bytes, n: int) -> list[int]:
         sizes.sort(key=_ks_score)
         sizes = sizes[:14]
     return sizes
+
+
+def _recover_pure_flag(d: bytes, ks: int, crib: bytes, pattern: str, prefix: str, out: list):
