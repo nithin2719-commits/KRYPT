@@ -499,3 +499,6 @@ def _recover_pure_flag(d: bytes, ks: int, crib: bytes, pattern: str, prefix: str
     """The whole buffer is flag XOR repeating-key. Every column must decode to flag
     chars; crib pins the prefix columns exactly. Product over the (few) ambiguous
     columns, bounded. This is the dominant CTF shape (ciphertext == flag ^ key)."""
+    cols = [d[i::ks] for i in range(ks)]
+    anchored = {}
+    for i in range(min(len(crib), len(d))):       # crib pins key[i % ks] exactly
