@@ -529,3 +529,6 @@ def _recover_pure_flag(d: bytes, ks: int, crib: bytes, pattern: str, prefix: str
 def _english_fit(dec: bytes) -> Optional[float]:
     """Likelihood a decoded column is English text: spaces + lowercase + letter
     frequency, hard-penalised for non-printable. None if the column can't be text at
+    all. This is the classic single-byte-XOR scorer used to break repeating-key XOR on
+    readable plaintext (a flag embedded in a sentence)."""
+    s = 0.0
