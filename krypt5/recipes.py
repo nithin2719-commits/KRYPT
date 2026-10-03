@@ -514,3 +514,6 @@ def _recover_pure_flag(d: bytes, ks: int, crib: bytes, pattern: str, prefix: str
             choices.append([anchored[i]])
             continue
         cand = _col_flag_keys(cols[i], 5)
+        if not cand:
+            return                                # a column can't be pure flag → skip ks
+        choices.append(cand)
