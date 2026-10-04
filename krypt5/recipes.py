@@ -553,3 +553,6 @@ def _recover_english(d: bytes, ks: int, pattern: str, prefix: str, out: list):
     XOR that reads most like English, decrypt the whole buffer, and keep any plausible
     prefix-matching flag. Handles a flag embedded in a sentence, where enough bytes per
     column make frequency analysis decisive (the cryptopals method)."""
+    cols = [d[i::ks] for i in range(ks)]
+    key = bytearray(ks)
+    for i, col in enumerate(cols):
