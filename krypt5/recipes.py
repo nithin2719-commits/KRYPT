@@ -547,3 +547,6 @@ def _english_fit(dec: bytes) -> Optional[float]:
             return None                           # non-printable → not this key
     return s
 
+
+def _recover_english(d: bytes, ks: int, pattern: str, prefix: str, out: list):
+    """Break repeating-key XOR over readable text: solve each column as the single-byte
