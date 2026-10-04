@@ -565,3 +565,6 @@ def _recover_english(d: bytes, ks: int, pattern: str, prefix: str, out: list):
             return                                # some column can't be text → not this ks
         key[i] = best[1]
     _try_key(d, bytes(key), pattern, prefix, out, 0)
+
+
+def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
