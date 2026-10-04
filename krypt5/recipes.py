@@ -532,3 +532,6 @@ def _english_fit(dec: bytes) -> Optional[float]:
     all. This is the classic single-byte-XOR scorer used to break repeating-key XOR on
     readable plaintext (a flag embedded in a sentence)."""
     s = 0.0
+    for x in dec:
+        if x == 32:
+            s += 4
