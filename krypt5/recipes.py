@@ -541,3 +541,6 @@ def _english_fit(dec: bytes) -> Optional[float]:
             s += _ENG_FREQ.get(chr(x), 0.2) * 0.4
         elif 48 <= x <= 57 or x in (46, 44, 95, 45, 33, 39, 123, 125):
             s += 0.4
+        elif x in (9, 10, 13):
+            s += 0.2
+        else:
