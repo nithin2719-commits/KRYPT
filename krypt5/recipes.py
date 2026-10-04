@@ -562,3 +562,6 @@ def _recover_english(d: bytes, ks: int, pattern: str, prefix: str, out: list):
             if fit is not None and (best is None or fit > best[0]):
                 best = (fit, k)
         if best is None:
+            return                                # some column can't be text → not this ks
+        key[i] = best[1]
+    _try_key(d, bytes(key), pattern, prefix, out, 0)
