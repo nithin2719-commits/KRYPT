@@ -544,3 +544,6 @@ def _english_fit(dec: bytes) -> Optional[float]:
         elif x in (9, 10, 13):
             s += 0.2
         else:
+            return None                           # non-printable → not this key
+    return s
+
