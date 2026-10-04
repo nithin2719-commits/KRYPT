@@ -550,3 +550,6 @@ def _english_fit(dec: bytes) -> Optional[float]:
 
 def _recover_english(d: bytes, ks: int, pattern: str, prefix: str, out: list):
     """Break repeating-key XOR over readable text: solve each column as the single-byte
+    XOR that reads most like English, decrypt the whole buffer, and keep any plausible
+    prefix-matching flag. Handles a flag embedded in a sentence, where enough bytes per
+    column make frequency analysis decisive (the cryptopals method)."""
