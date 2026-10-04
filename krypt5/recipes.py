@@ -571,3 +571,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
     """Break repeating-key (multi-byte) XOR — the classic the single-byte hunt can't
     touch. Keysize by normalised Hamming distance; two recovery strategies feed one
     candidate pool: (1) flag-charset constraint for a pure-flag buffer (ciphertext == flag
+    ^ key, the dominant CTF shape), (2) English frequency for a flag embedded in readable
+    text (the cryptopals method). Returns a flag only when one candidate is confident —
+    fully crib-determined, or a clean flag clearly ahead of the next distinct decode — so
