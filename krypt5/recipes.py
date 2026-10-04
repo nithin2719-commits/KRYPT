@@ -574,3 +574,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
     ^ key, the dominant CTF shape), (2) English frequency for a flag embedded in readable
     text (the cryptopals method). Returns a flag only when one candidate is confident —
     fully crib-determined, or a clean flag clearly ahead of the next distinct decode — so
+    a short coincidence never short-circuits the ladder and a genuinely ambiguous buffer
+    abstains (lets the agent loop take over) rather than emit a wrong flag."""
+    n = len(d)
