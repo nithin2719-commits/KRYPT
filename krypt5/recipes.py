@@ -556,3 +556,6 @@ def _recover_english(d: bytes, ks: int, pattern: str, prefix: str, out: list):
     cols = [d[i::ks] for i in range(ks)]
     key = bytearray(ks)
     for i, col in enumerate(cols):
+        best = None
+        for k in range(256):
+            fit = _english_fit(bytes(b ^ k for b in col))
