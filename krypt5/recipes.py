@@ -559,3 +559,6 @@ def _recover_english(d: bytes, ks: int, pattern: str, prefix: str, out: list):
         best = None
         for k in range(256):
             fit = _english_fit(bytes(b ^ k for b in col))
+            if fit is not None and (best is None or fit > best[0]):
+                best = (fit, k)
+        if best is None:
