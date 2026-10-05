@@ -589,3 +589,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
     if not sizes:
         return None
     crib = (prefix + "{").encode("latin-1", "ignore")
+
+    cands: list = []
+    for ks in sizes:
