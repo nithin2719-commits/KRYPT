@@ -583,3 +583,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
     # (crib) it is guesswork that invents flag-shaped strings from structured binary.
     # Require the format: the campaign/known-format path always supplies it, and this
     # keeps the prefix-less ladder at zero false positives (its hard-won discipline).
+    if not prefix:
+        return None
+    sizes = _keysizes(d, n)
