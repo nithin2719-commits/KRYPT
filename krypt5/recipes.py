@@ -598,3 +598,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
         return None
 
     def rank(c):                                  # certain first, then score minus guesses
+        certain, guesses, score, *_ = c
+        return (1 if certain else 0) * 1000 + score - 2.0 * guesses
+
