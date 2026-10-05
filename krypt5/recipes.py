@@ -577,3 +577,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
     a short coincidence never short-circuits the ladder and a genuinely ambiguous buffer
     abstains (lets the agent loop take over) rather than emit a wrong flag."""
     n = len(d)
+    if n < 6 or n > 20000:
+        return None
+    # repeating-key XOR is recovered from statistics, so WITHOUT a known flag prefix
