@@ -601,3 +601,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
         certain, guesses, score, *_ = c
         return (1 if certain else 0) * 1000 + score - 2.0 * guesses
 
+    best_by_flag: dict = {}
+    for c in cands:
+        if c[3] not in best_by_flag or rank(c) > rank(best_by_flag[c[3]]):
