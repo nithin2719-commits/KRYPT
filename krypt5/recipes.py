@@ -580,3 +580,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
     if n < 6 or n > 20000:
         return None
     # repeating-key XOR is recovered from statistics, so WITHOUT a known flag prefix
+    # (crib) it is guesswork that invents flag-shaped strings from structured binary.
+    # Require the format: the campaign/known-format path always supplies it, and this
+    # keeps the prefix-less ladder at zero false positives (its hard-won discipline).
