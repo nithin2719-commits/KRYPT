@@ -592,3 +592,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
 
     cands: list = []
     for ks in sizes:
+        _recover_pure_flag(d, ks, crib, pattern, prefix, cands)   # pure-flag buffer
+        _recover_english(d, ks, pattern, prefix, cands)           # flag in English text
+    if not cands:
