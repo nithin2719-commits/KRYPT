@@ -607,3 +607,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
             best_by_flag[c[3]] = c
     ranked = sorted(best_by_flag.values(), key=rank, reverse=True)
     certain, guesses, score, flag, recipe = ranked[0]
+
+    if certain:                                   # crib fully determined the key
+        return flag, recipe
