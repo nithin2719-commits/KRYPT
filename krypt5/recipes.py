@@ -622,3 +622,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
         if not _similar(flag, other[3]):          # first genuinely different competitor
             if rank(ranked[0]) - rank(other) < 8:
                 return None
+            break
+    return flag, recipe
+
