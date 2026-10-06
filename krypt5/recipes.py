@@ -625,3 +625,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
             break
     return flag, recipe
 
+
+def _is_prose(d: bytes) -> bool:
+    """A readable text DOCUMENT (challenge prose), not an isolated ciphertext blob. Brute
