@@ -634,3 +634,6 @@ def _is_prose(d: bytes) -> bool:
     if len(d) < 24 or _printable_ratio(d) < 0.92:
         return False
     if d.count(b" ") + d.count(b"\n") + d.count(b"\t") < 2:
+        return False
+    try:
+        words = re.split(r"\s+", d.decode("latin-1"))
