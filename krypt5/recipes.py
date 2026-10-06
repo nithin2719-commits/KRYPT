@@ -613,3 +613,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
     # a frequency/charset guess must read like a real flag (clean, not a short fragment)
     # and clearly beat the best STRUCTURALLY DIFFERENT decode — a 1-2 char variant of the
     # winner is the same solution, not a competitor. If a genuinely different long clean
+    # flag is nearly as good, the buffer is ambiguous → abstain, let the agent loop take
+    # over rather than submit a possibly-wrong flag.
+    inner_len = len(flag[flag.index("{") + 1:flag.rindex("}")])
