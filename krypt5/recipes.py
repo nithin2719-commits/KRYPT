@@ -628,3 +628,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
 
 def _is_prose(d: bytes) -> bool:
     """A readable text DOCUMENT (challenge prose), not an isolated ciphertext blob. Brute
+    ciphers (caesar/xor/affine/vigenere/repeating-xor) must not run on a document: the
+    flag there is either plaintext (found directly) or behind a weak transform the BFS
+    already explores, and bruting the whole document only invents false positives."""
