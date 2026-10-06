@@ -619,3 +619,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
     if score < 16 or inner_len < 8 or _inner_clean(flag) < 0.8:
         return None
     for other in ranked[1:]:
+        if not _similar(flag, other[3]):          # first genuinely different competitor
+            if rank(ranked[0]) - rank(other) < 8:
+                return None
