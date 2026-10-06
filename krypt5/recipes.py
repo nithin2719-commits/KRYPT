@@ -631,3 +631,6 @@ def _is_prose(d: bytes) -> bool:
     ciphers (caesar/xor/affine/vigenere/repeating-xor) must not run on a document: the
     flag there is either plaintext (found directly) or behind a weak transform the BFS
     already explores, and bruting the whole document only invents false positives."""
+    if len(d) < 24 or _printable_ratio(d) < 0.92:
+        return False
+    if d.count(b" ") + d.count(b"\n") + d.count(b"\t") < 2:
