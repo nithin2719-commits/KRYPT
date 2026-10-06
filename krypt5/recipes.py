@@ -610,3 +610,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
 
     if certain:                                   # crib fully determined the key
         return flag, recipe
+    # a frequency/charset guess must read like a real flag (clean, not a short fragment)
+    # and clearly beat the best STRUCTURALLY DIFFERENT decode — a 1-2 char variant of the
+    # winner is the same solution, not a competitor. If a genuinely different long clean
