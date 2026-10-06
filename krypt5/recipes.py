@@ -616,3 +616,6 @@ def _repeating_xor_hunt(d: bytes, pattern: str, prefix: str = ""):
     # flag is nearly as good, the buffer is ambiguous → abstain, let the agent loop take
     # over rather than submit a possibly-wrong flag.
     inner_len = len(flag[flag.index("{") + 1:flag.rindex("}")])
+    if score < 16 or inner_len < 8 or _inner_clean(flag) < 0.8:
+        return None
+    for other in ranked[1:]:
