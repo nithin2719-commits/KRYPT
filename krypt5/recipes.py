@@ -646,3 +646,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
           prefix: str = "") -> Optional[tuple[str, list[str]]]:
     """BFS over nested transforms. Returns (flag, recipe_path) or None.
 
+    `prefix` (e.g. 'flag') makes it keep decoding past a plausible-but-wrong
+    intermediate (like a rot13'd flag) until the real prefix appears.
+    """
