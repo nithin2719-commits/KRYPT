@@ -655,3 +655,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
         cur, path = q.popleft()
         txt = cur.decode("latin-1", "ignore")
         flags = _good_flags(txt, pattern, prefix)
+        if flags:
+            return flags[0], path
+        if len(path) >= max_depth:
