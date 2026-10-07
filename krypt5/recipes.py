@@ -652,3 +652,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
     seen: set[bytes] = set()
     q: deque[tuple[bytes, list[str]]] = deque([(data, [])])
     while q:
+        cur, path = q.popleft()
+        txt = cur.decode("latin-1", "ignore")
+        flags = _good_flags(txt, pattern, prefix)
