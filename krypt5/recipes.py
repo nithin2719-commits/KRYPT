@@ -661,3 +661,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
             continue
         key = cur[:120]
         if key in seen:
+            continue
+        seen.add(key)
+
