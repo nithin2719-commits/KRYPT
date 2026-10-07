@@ -658,3 +658,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
         if flags:
             return flags[0], path
         if len(path) >= max_depth:
+            continue
+        key = cur[:120]
+        if key in seen:
