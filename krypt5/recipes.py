@@ -649,3 +649,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
     `prefix` (e.g. 'flag') makes it keep decoding past a plausible-but-wrong
     intermediate (like a rot13'd flag) until the real prefix appears.
     """
+    seen: set[bytes] = set()
+    q: deque[tuple[bytes, list[str]]] = deque([(data, [])])
+    while q:
