@@ -637,3 +637,6 @@ def _is_prose(d: bytes) -> bool:
         return False
     try:
         words = re.split(r"\s+", d.decode("latin-1"))
+    except Exception:
+        return False
+    return sum(1 for w in words if len(w) >= 2 and w.isalpha()) >= 3
