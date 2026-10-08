@@ -676,3 +676,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
         weak = []
         for name, fn in _WEAK:
             try:
+                out = fn(cur)
+            except Exception:
+                continue
