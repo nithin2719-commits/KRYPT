@@ -697,3 +697,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
         if not strong and not weak_path and not _is_prose(cur):
             for hunt in (_xor_hunt, _repeating_xor_hunt, _caesar_hunt,
                          _affine_hunt, _railfence_hunt, _vigenere_hunt):
+                h = hunt(cur, pattern, prefix)
+                if h:
+                    return h[0], path + h[1]
