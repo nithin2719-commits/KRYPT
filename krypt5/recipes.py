@@ -700,3 +700,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
                 h = hunt(cur, pattern, prefix)
                 if h:
                     return h[0], path + h[1]
+        if len(seen) > 6000:
+            break
+    return None
