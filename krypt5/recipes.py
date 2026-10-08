@@ -685,3 +685,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
 
         q.extend(strong)
         q.extend(weak)
+        # Brute the parametric layers (xor/caesar/railfence/vigenere/repeating-xor) ONLY
+        # on terminal data — a node with no STRONG decode. On an encoded parent (valid
+        # hex/base64 text) a brute hunt manufactures a flag-shaped false positive before
