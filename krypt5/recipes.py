@@ -664,3 +664,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
             continue
         seen.add(key)
 
+        strong = []
+        for name, fn in _STRONG:
+            try:
