@@ -706,3 +706,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
 
 
 def _is_encodedish(t: str) -> bool:
+    """A token that looks like ciphertext (base64/hex/base32/…), not prose: no spaces,
+    long, almost all from an encoding charset, and not a plain lowercase word."""
+    if len(t) < 16 or any(c.isspace() for c in t):
