@@ -688,3 +688,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
         # Brute the parametric layers (xor/caesar/railfence/vigenere/repeating-xor) ONLY
         # on terminal data — a node with no STRONG decode. On an encoded parent (valid
         # hex/base64 text) a brute hunt manufactures a flag-shaped false positive before
+        # the real decoded child is ever reached, so decode first and brute what's left.
+        # ...and not after a weak scramble (rot13/reverse/atbash): bruting weak-scrambled
+        # data lets every hunt invent confident-looking garbage (e.g. rot13→xor on a
