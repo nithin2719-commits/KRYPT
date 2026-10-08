@@ -694,3 +694,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
         # random token yields a spurious word{…}); the weak transforms are reversible, so
         # a genuine cipher-after-weak is still caught by bruting the raw input at the root.
         weak_path = any(w in path for w in ("rot13", "reverse", "atbash"))
+        if not strong and not weak_path and not _is_prose(cur):
+            for hunt in (_xor_hunt, _repeating_xor_hunt, _caesar_hunt,
+                         _affine_hunt, _railfence_hunt, _vigenere_hunt):
