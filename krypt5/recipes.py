@@ -703,3 +703,6 @@ def magic(data: bytes, pattern: str = DEFAULT_FLAG_RE, max_depth: int = 6,
         if len(seen) > 6000:
             break
     return None
+
+
+def _is_encodedish(t: str) -> bool:
