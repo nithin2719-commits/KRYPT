@@ -745,3 +745,6 @@ def magic_files(workdir: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = ""):
     for f in sorted(Path(workdir).rglob("*")):
         if not f.is_file() or f.stat().st_size > 5_000_000:
             continue
+        try:
+            data = f.read_bytes()
+        except Exception:
