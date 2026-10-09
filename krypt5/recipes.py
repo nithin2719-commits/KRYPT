@@ -727,3 +727,6 @@ def _candidate_tokens(data: bytes) -> list[bytes]:
         s = chunk.strip(b"\"'`.,:;()[]<>")
         if s in seen or not (16 <= len(s) <= 1_000_000):
             continue
+        try:
+            t = s.decode("ascii")
+        except UnicodeDecodeError:
