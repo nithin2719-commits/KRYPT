@@ -718,3 +718,6 @@ def _is_encodedish(t: str) -> bool:
     has_sym = any(c in "+/=" for c in t)
     return has_digit or has_mixed or has_sym      # a plain word is not "encoded"
 
+
+def _candidate_tokens(data: bytes) -> list[bytes]:
+    """The encoded blob(s) a pasted challenge buries in prose — whitespace-separated
