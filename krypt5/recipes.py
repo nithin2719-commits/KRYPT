@@ -733,3 +733,6 @@ def _candidate_tokens(data: bytes) -> list[bytes]:
             continue
         if _is_encodedish(t):
             out.append(s)
+            seen.add(s)
+    return out
+
