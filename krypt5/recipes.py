@@ -742,3 +742,6 @@ def magic_files(workdir: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = ""):
     encoded tokens embedded in it (so a challenge PASTED as prose + ciphertext still
     cracks). Returns (flag, file, recipe)."""
     from pathlib import Path
+    for f in sorted(Path(workdir).rglob("*")):
+        if not f.is_file() or f.stat().st_size > 5_000_000:
+            continue
