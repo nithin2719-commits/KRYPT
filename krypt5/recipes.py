@@ -709,3 +709,6 @@ def _is_encodedish(t: str) -> bool:
     """A token that looks like ciphertext (base64/hex/base32/…), not prose: no spaces,
     long, almost all from an encoding charset, and not a plain lowercase word."""
     if len(t) < 16 or any(c.isspace() for c in t):
+        return False
+    enc = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=_-")
+    if sum(c in enc for c in t) / len(t) < 0.95:
