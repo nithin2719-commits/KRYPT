@@ -715,3 +715,6 @@ def _is_encodedish(t: str) -> bool:
         return False
     has_digit = any(c.isdigit() for c in t)
     has_mixed = any(c.islower() for c in t) and any(c.isupper() for c in t)
+    has_sym = any(c in "+/=" for c in t)
+    return has_digit or has_mixed or has_sym      # a plain word is not "encoded"
+
