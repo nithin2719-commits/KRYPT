@@ -712,3 +712,6 @@ def _is_encodedish(t: str) -> bool:
         return False
     enc = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=_-")
     if sum(c in enc for c in t) / len(t) < 0.95:
+        return False
+    has_digit = any(c.isdigit() for c in t)
+    has_mixed = any(c.islower() for c in t) and any(c.isupper() for c in t)
