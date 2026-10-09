@@ -730,3 +730,6 @@ def _candidate_tokens(data: bytes) -> list[bytes]:
         try:
             t = s.decode("ascii")
         except UnicodeDecodeError:
+            continue
+        if _is_encodedish(t):
+            out.append(s)
