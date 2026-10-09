@@ -724,3 +724,6 @@ def _candidate_tokens(data: bytes) -> list[bytes]:
     runs (and whole stripped lines) that look like ciphertext."""
     out, seen = [], set()
     for chunk in re.split(rb"[\s]+", data):
+        s = chunk.strip(b"\"'`.,:;()[]<>")
+        if s in seen or not (16 <= len(s) <= 1_000_000):
+            continue
