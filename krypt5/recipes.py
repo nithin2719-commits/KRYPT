@@ -721,3 +721,6 @@ def _is_encodedish(t: str) -> bool:
 
 def _candidate_tokens(data: bytes) -> list[bytes]:
     """The encoded blob(s) a pasted challenge buries in prose — whitespace-separated
+    runs (and whole stripped lines) that look like ciphertext."""
+    out, seen = [], set()
+    for chunk in re.split(rb"[\s]+", data):
