@@ -736,3 +736,6 @@ def _candidate_tokens(data: bytes) -> list[bytes]:
             seen.add(s)
     return out
 
+
+def magic_files(workdir: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = ""):
+    """Run the ladder on every file in the workdir. Tries each file whole, then the
