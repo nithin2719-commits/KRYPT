@@ -739,3 +739,6 @@ def _candidate_tokens(data: bytes) -> list[bytes]:
 
 def magic_files(workdir: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = ""):
     """Run the ladder on every file in the workdir. Tries each file whole, then the
+    encoded tokens embedded in it (so a challenge PASTED as prose + ciphertext still
+    cracks). Returns (flag, file, recipe)."""
+    from pathlib import Path
