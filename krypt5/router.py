@@ -7,3 +7,6 @@ session died, keep going on NVIDIA with the same context" guarantee.
 
 Policy on failure, by error kind:
   auth   -> disable the brain for the whole session
+  limit  -> cooldown 1 hour (Claude's cap resets; try again later)
+  rate_limit -> cooldown 45 s
+  transient  -> cooldown 15 s
