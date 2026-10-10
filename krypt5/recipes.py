@@ -751,3 +751,6 @@ def magic_files(workdir: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = ""):
             continue
         # Try the clean encoded tokens FIRST — a brute hunt on a whole prose-plus-
         # ciphertext file can invent a flag, but each extracted blob is clean ciphertext
+        # where decoding is reliable. Only when the flag format is known, though: without
+        # a prefix a brute on an isolated token coincidentally hits, so prefix-less we
+        # stay on whole-file decoding and keep the ladder's zero false positives.
