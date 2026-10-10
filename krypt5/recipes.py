@@ -754,3 +754,6 @@ def magic_files(workdir: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = ""):
         # where decoding is reliable. Only when the flag format is known, though: without
         # a prefix a brute on an isolated token coincidentally hits, so prefix-less we
         # stay on whole-file decoding and keep the ladder's zero false positives.
+        if prefix:
+            for tok in _candidate_tokens(data):
+                hit = magic(tok, pattern, prefix=prefix)
