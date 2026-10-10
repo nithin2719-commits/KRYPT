@@ -760,3 +760,6 @@ def magic_files(workdir: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = ""):
                 if hit:
                     return hit[0], str(f.relative_to(workdir)) + " (token)", hit[1]
         hit = magic(data, pattern, prefix=prefix)
+        if hit:
+            return hit[0], str(f.relative_to(workdir)), hit[1]
+    return None
