@@ -748,3 +748,6 @@ def magic_files(workdir: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = ""):
         try:
             data = f.read_bytes()
         except Exception:
+            continue
+        # Try the clean encoded tokens FIRST — a brute hunt on a whole prose-plus-
+        # ciphertext file can invent a flag, but each extracted blob is clean ciphertext
