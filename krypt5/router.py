@@ -40,3 +40,6 @@ def _reframed(messages: list[dict]) -> list[dict]:
 # Router event callback: (event, provider_name, detail)
 #   "try"   -> about to call this brain
 #   "ok"    -> this brain answered
+#   "fail"  -> this brain failed (detail = kind: reason)
+#   "exhausted" -> no brain could answer
+Notify = Optional[Callable[[str, str, str], None]]
