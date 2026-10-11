@@ -31,3 +31,6 @@ def _reframed(messages: list[dict]) -> list[dict]:
     """Append an authorization nudge to the last user turn for a one-shot retry."""
     msgs = [dict(m) for m in messages]
     for m in reversed(msgs):
+        if m.get("role") == "user" and isinstance(m.get("content"), str):
+            m["content"] = m["content"] + "\n\n" + REFRAME
+            return msgs
