@@ -34,3 +34,6 @@ def _reframed(messages: list[dict]) -> list[dict]:
         if m.get("role") == "user" and isinstance(m.get("content"), str):
             m["content"] = m["content"] + "\n\n" + REFRAME
             return msgs
+    msgs.append({"role": "user", "content": REFRAME})
+    return msgs
+
