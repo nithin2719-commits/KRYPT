@@ -10,3 +10,6 @@ Policy on failure, by error kind:
   limit  -> cooldown 1 hour (Claude's cap resets; try again later)
   rate_limit -> cooldown 45 s
   transient  -> cooldown 15 s
+  bad    -> cooldown 10 s
+On every kind the Router immediately advances to the next available brain, so a
+single chat turn transparently walks down the stack until one answers.
