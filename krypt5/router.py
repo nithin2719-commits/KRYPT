@@ -22,3 +22,6 @@ from typing import Callable, Optional
 
 from .config import Provider, load_providers
 from .providers import REFRAME, ProviderError, call_provider, is_refusal
+
+_COOLDOWN = {"auth": 10 ** 9, "limit": 3600, "rate_limit": 45, "transient": 15,
+             "bad": 10, "filtered": 900}
