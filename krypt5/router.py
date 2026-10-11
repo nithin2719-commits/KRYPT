@@ -37,3 +37,6 @@ def _reframed(messages: list[dict]) -> list[dict]:
     msgs.append({"role": "user", "content": REFRAME})
     return msgs
 
+# Router event callback: (event, provider_name, detail)
+#   "try"   -> about to call this brain
+#   "ok"    -> this brain answered
