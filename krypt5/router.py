@@ -13,3 +13,6 @@ Policy on failure, by error kind:
   bad    -> cooldown 10 s
 On every kind the Router immediately advances to the next available brain, so a
 single chat turn transparently walks down the stack until one answers.
+"""
+from __future__ import annotations
+
