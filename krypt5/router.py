@@ -28,3 +28,6 @@ _COOLDOWN = {"auth": 10 ** 9, "limit": 3600, "rate_limit": 45, "transient": 15,
 
 
 def _reframed(messages: list[dict]) -> list[dict]:
+    """Append an authorization nudge to the last user turn for a one-shot retry."""
+    msgs = [dict(m) for m in messages]
+    for m in reversed(msgs):
