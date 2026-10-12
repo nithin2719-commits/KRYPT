@@ -58,3 +58,6 @@ class Router:
     providers: list[Provider] = field(default_factory=list)
     state: dict = field(default_factory=dict)
     pinned: Optional[str] = None  # force a single brain (TUI /model <name>)
+    filtering: bool = False       # a cloud brain has refused this session → float
+                                  # local/uncensored brains up so we stop hitting it
+
