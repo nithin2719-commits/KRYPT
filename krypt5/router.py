@@ -64,3 +64,6 @@ class Router:
     def __post_init__(self):
         if not self.providers:
             self.providers = load_providers()
+        for p in self.providers:
+            self.state.setdefault(p.name, _State())
+
