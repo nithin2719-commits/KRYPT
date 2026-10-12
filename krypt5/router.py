@@ -61,3 +61,6 @@ class Router:
     filtering: bool = False       # a cloud brain has refused this session → float
                                   # local/uncensored brains up so we stop hitting it
 
+    def __post_init__(self):
+        if not self.providers:
+            self.providers = load_providers()
