@@ -43,3 +43,6 @@ def _reframed(messages: list[dict]) -> list[dict]:
 #   "fail"  -> this brain failed (detail = kind: reason)
 #   "exhausted" -> no brain could answer
 Notify = Optional[Callable[[str, str, str], None]]
+
+
+@dataclass
