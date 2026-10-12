@@ -55,3 +55,6 @@ class _State:
 
 @dataclass
 class Router:
+    providers: list[Provider] = field(default_factory=list)
+    state: dict = field(default_factory=dict)
+    pinned: Optional[str] = None  # force a single brain (TUI /model <name>)
