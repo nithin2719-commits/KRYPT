@@ -73,3 +73,6 @@ class Router:
         now = time.time()
         rows = []
         for p in self.providers:
+            st = self.state[p.name]
+            if not p.available():
+                status = "no-key" if p.kind in ("openai", "anthropic") else "off"
