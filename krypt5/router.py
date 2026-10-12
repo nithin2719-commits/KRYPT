@@ -46,3 +46,6 @@ Notify = Optional[Callable[[str, str, str], None]]
 
 
 @dataclass
+class _State:
+    cooldown_until: float = 0.0
+    disabled: bool = False
