@@ -70,3 +70,6 @@ class Router:
     # -- introspection -----------------------------------------------------
     def roster(self) -> list[tuple[Provider, str]]:
         """(provider, status) for the TUI: ready / off / cooldown Ns / no-key."""
+        now = time.time()
+        rows = []
+        for p in self.providers:
