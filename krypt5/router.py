@@ -52,3 +52,6 @@ class _State:
     fails: int = 0
     calls: int = 0
 
+
+@dataclass
+class Router:
