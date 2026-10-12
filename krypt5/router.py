@@ -67,3 +67,6 @@ class Router:
         for p in self.providers:
             self.state.setdefault(p.name, _State())
 
+    # -- introspection -----------------------------------------------------
+    def roster(self) -> list[tuple[Provider, str]]:
+        """(provider, status) for the TUI: ready / off / cooldown Ns / no-key."""
