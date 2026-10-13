@@ -88,3 +88,6 @@ class Router:
     def _candidates(self, solving: bool = False, prefer: str = None) -> list[Provider]:
         now = time.time()
         if self.pinned:
+            return [p for p in self.providers if p.name == self.pinned]
+
+        def live(p):
