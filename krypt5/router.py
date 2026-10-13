@@ -82,3 +82,6 @@ class Router:
                 status = f"cooldown {int(st.cooldown_until - now)}s"
             else:
                 status = "ready"
+            rows.append((p, status))
+        return rows
+
