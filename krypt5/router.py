@@ -94,3 +94,6 @@ class Router:
             st = self.state[p.name]
             return p.available() and not st.disabled and st.cooldown_until <= now
 
+        if not solving:
+            out = [p for p in self.providers if live(p)]
+        else:
