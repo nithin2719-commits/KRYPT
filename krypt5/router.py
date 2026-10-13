@@ -91,3 +91,6 @@ class Router:
             return [p for p in self.providers if p.name == self.pinned]
 
         def live(p):
+            st = self.state[p.name]
+            return p.available() and not st.disabled and st.cooldown_until <= now
+
