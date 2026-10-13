@@ -85,3 +85,6 @@ class Router:
             rows.append((p, status))
         return rows
 
+    def _candidates(self, solving: bool = False, prefer: str = None) -> list[Provider]:
+        now = time.time()
+        if self.pinned:
