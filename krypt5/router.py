@@ -79,3 +79,6 @@ class Router:
             elif st.disabled:
                 status = "disabled"
             elif st.cooldown_until > now:
+                status = f"cooldown {int(st.cooldown_until - now)}s"
+            else:
+                status = "ready"
