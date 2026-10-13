@@ -76,3 +76,6 @@ class Router:
             st = self.state[p.name]
             if not p.available():
                 status = "no-key" if p.kind in ("openai", "anthropic") else "off"
+            elif st.disabled:
+                status = "disabled"
+            elif st.cooldown_until > now:
