@@ -124,3 +124,6 @@ class Router:
             st.cooldown_until = time.time() + _COOLDOWN.get(kind, 15)
 
     # -- the one call everything goes through ------------------------------
+    def chat(self, messages: list[dict], on_token=None, notify: Notify = None,
+             max_tokens: int = 2048, temperature: float = 0.3,
+             timeout: int = 180, solving: bool = False,
