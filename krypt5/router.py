@@ -103,3 +103,6 @@ class Router:
             # don't get auto-denied headless.
             comp = [p for p in self.providers if live(p) and not p.agentic]
             plan = [p for p in self.providers if live(p) and p.agentic and p.planner_ok]
+            out = comp + plan
+        # A brain that refused is already benched by its own `filtered` cooldown, so
+        # it drops out of live() — but EVERY other brain stays in rotation. NVIDIA,
