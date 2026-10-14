@@ -115,3 +115,6 @@ class Router:
             out.sort(key=lambda p: 0 if p.name == prefer else 1)
         return out
 
+    def _penalize(self, p: Provider, kind: str):
+        st = self.state[p.name]
+        st.fails += 1
