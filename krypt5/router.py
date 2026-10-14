@@ -112,3 +112,6 @@ class Router:
         # So no special reorder is needed here; `self.filtering` is just a session flag.
         # a domain preference (e.g. rev/pwn → agy-hydrogen) moves to the front
         if prefer:
+            out.sort(key=lambda p: 0 if p.name == prefer else 1)
+        return out
+
