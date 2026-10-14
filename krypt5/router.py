@@ -121,3 +121,6 @@ class Router:
         if kind == "auth":
             st.disabled = True
         else:
+            st.cooldown_until = time.time() + _COOLDOWN.get(kind, 15)
+
+    # -- the one call everything goes through ------------------------------
