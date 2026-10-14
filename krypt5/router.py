@@ -106,3 +106,6 @@ class Router:
             out = comp + plan
         # A brain that refused is already benched by its own `filtered` cooldown, so
         # it drops out of live() — but EVERY other brain stays in rotation. NVIDIA,
+        # Groq, OpenRouter, GLM and the rest each get their turn (one squeamish model
+        # says nothing about the next), and the solve order already keeps the local
+        # uncensored brains in the pool as the no-filter floor if the cloud all balks.
