@@ -130,3 +130,6 @@ class Router:
              prefer: str = None) -> tuple[str, str]:
         """Return (text, provider_name). Walks the stack until a brain answers.
 
+        solving=True orders brains for the solve loop: completion brains first,
+        planner-capable agy as strong fallback. `prefer` floats one brain to the
+        front (domain routing), without disabling failover to the rest.
