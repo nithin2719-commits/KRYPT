@@ -100,3 +100,6 @@ class Router:
             # solve loop: completion brains first (fast, no nested agent), then
             # planner-capable agentic brains (agy) as strong fallback. Agentic
             # brains that aren't planner-safe (claude-cli) are left out so they
+            # don't get auto-denied headless.
+            comp = [p for p in self.providers if live(p) and not p.agentic]
+            plan = [p for p in self.providers if live(p) and p.agentic and p.planner_ok]
