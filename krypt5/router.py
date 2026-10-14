@@ -118,3 +118,6 @@ class Router:
     def _penalize(self, p: Provider, kind: str):
         st = self.state[p.name]
         st.fails += 1
+        if kind == "auth":
+            st.disabled = True
+        else:
