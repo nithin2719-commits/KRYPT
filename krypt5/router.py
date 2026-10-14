@@ -109,3 +109,6 @@ class Router:
         # Groq, OpenRouter, GLM and the rest each get their turn (one squeamish model
         # says nothing about the next), and the solve order already keeps the local
         # uncensored brains in the pool as the no-filter floor if the cloud all balks.
+        # So no special reorder is needed here; `self.filtering` is just a session flag.
+        # a domain preference (e.g. rev/pwn → agy-hydrogen) moves to the front
+        if prefer:
