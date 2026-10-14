@@ -133,3 +133,6 @@ class Router:
         solving=True orders brains for the solve loop: completion brains first,
         planner-capable agy as strong fallback. `prefer` floats one brain to the
         front (domain routing), without disabling failover to the rest.
+        """
+        cands = self._candidates(solving, prefer)
+        if not cands:
