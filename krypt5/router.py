@@ -127,3 +127,6 @@ class Router:
     def chat(self, messages: list[dict], on_token=None, notify: Notify = None,
              max_tokens: int = 2048, temperature: float = 0.3,
              timeout: int = 180, solving: bool = False,
+             prefer: str = None) -> tuple[str, str]:
+        """Return (text, provider_name). Walks the stack until a brain answers.
+
