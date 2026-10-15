@@ -166,3 +166,6 @@ class Router:
                         retry = ""
                     if retry and not is_refusal(retry):
                         if notify:
+                            notify("ok", p.name, p.label)
+                        return retry, p.name
+                    # still blocked: treat the brain as down for this challenge and
