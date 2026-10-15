@@ -160,3 +160,6 @@ class Router:
                     try:
                         retry = call_provider(p, _reframed(messages), on_token=None,
                                               max_tokens=max_tokens,
+                                              temperature=min(0.7, temperature + 0.2),
+                                              timeout=timeout)
+                    except Exception:
