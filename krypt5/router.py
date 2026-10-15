@@ -154,3 +154,6 @@ class Router:
                                      max_tokens=max_tokens, temperature=temperature,
                                      timeout=timeout)
                 if is_refusal(text):
+                    # safety filter, not a real answer. One reframe retry with the
+                    # (true) authorization context — clears most soft refusals.
+                    retry = ""
