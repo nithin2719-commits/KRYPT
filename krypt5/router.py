@@ -136,3 +136,6 @@ class Router:
         """
         cands = self._candidates(solving, prefer)
         if not cands:
+            if notify:
+                notify("exhausted", "", "every brain is on cooldown or unconfigured")
+            raise RuntimeError("No brain available. Add a key to ~/.config/krypt/keys.env "
