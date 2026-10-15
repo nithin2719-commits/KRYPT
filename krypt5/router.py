@@ -151,3 +151,6 @@ class Router:
             # is announced via notify and the next brain answers fresh.
             try:
                 text = call_provider(p, messages, on_token=on_token,
+                                     max_tokens=max_tokens, temperature=temperature,
+                                     timeout=timeout)
+                if is_refusal(text):
