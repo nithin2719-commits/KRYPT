@@ -142,3 +142,6 @@ class Router:
                                "or start Ollama (`ollama serve`).")
         last_err = ""
         started = False
+        for p in cands:
+            self.state[p.name].calls += 1
+            if notify:
