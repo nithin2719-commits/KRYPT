@@ -145,3 +145,6 @@ class Router:
         for p in cands:
             self.state[p.name].calls += 1
             if notify:
+                notify("try", p.name, p.label)
+            # Stream live. Auth/429/connection failures happen before the first
+            # token, so a failed brain prints nothing; a (rare) mid-stream failure
