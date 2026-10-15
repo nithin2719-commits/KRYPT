@@ -139,3 +139,6 @@ class Router:
             if notify:
                 notify("exhausted", "", "every brain is on cooldown or unconfigured")
             raise RuntimeError("No brain available. Add a key to ~/.config/krypt/keys.env "
+                               "or start Ollama (`ollama serve`).")
+        last_err = ""
+        started = False
