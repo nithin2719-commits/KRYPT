@@ -163,3 +163,6 @@ class Router:
                                               temperature=min(0.7, temperature + 0.2),
                                               timeout=timeout)
                     except Exception:
+                        retry = ""
+                    if retry and not is_refusal(retry):
+                        if notify:
