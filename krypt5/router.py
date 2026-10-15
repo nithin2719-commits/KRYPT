@@ -157,3 +157,6 @@ class Router:
                     # safety filter, not a real answer. One reframe retry with the
                     # (true) authorization context — clears most soft refusals.
                     retry = ""
+                    try:
+                        retry = call_provider(p, _reframed(messages), on_token=None,
+                                              max_tokens=max_tokens,
