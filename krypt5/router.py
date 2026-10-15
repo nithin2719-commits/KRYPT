@@ -148,3 +148,6 @@ class Router:
                 notify("try", p.name, p.label)
             # Stream live. Auth/429/connection failures happen before the first
             # token, so a failed brain prints nothing; a (rare) mid-stream failure
+            # is announced via notify and the next brain answers fresh.
+            try:
+                text = call_provider(p, messages, on_token=on_token,
