@@ -193,3 +193,6 @@ class Router:
         if notify:
             notify("exhausted", "", last_err)
         raise RuntimeError(f"All brains failed. Last error: {last_err}")
+
+    def pin(self, name: Optional[str]) -> bool:
+        if name is None:
