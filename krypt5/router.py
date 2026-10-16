@@ -175,3 +175,6 @@ class Router:
                     if notify:
                         notify("filtered", p.name, "safety filter — failing over")
                     continue
+                if notify:
+                    notify("ok", p.name, p.label)
+                return text, p.name
