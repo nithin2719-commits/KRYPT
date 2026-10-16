@@ -7,3 +7,6 @@ on Fermat). This module parses n/e/c (and p/q/d/dp, PEM public keys, ciphertext 
 standard attack suite with correct, fast arithmetic:
 
   given factors · small-e e-th root (+k·n) · Fermat close primes · Pollard p-1 ·
+  Pollard rho · sympy factorint (budgeted) · factordb lookup · Wiener small-d ·
+  common-modulus · Håstad broadcast · shared-factor batch-GCD · dp CRT-leak.
+
