@@ -10,3 +10,6 @@ standard attack suite with correct, fast arithmetic:
   Pollard rho · sympy factorint (budgeted) · factordb lookup · Wiener small-d ·
   common-modulus · Håstad broadcast · shared-factor batch-GCD · dp CRT-leak.
 
+Everything is deterministic and runs before any LLM is consulted, so a textbook
+RSA challenge is an instant, free, byte-correct win. Each factorer is wall-clock
+budgeted so the pre-pass can never hang the pipeline.
