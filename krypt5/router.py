@@ -190,3 +190,6 @@ class Router:
                 if notify:
                     notify("fail", p.name, last_err)
                 continue
+        if notify:
+            notify("exhausted", "", last_err)
+        raise RuntimeError(f"All brains failed. Last error: {last_err}")
