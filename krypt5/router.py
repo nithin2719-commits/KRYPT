@@ -178,3 +178,6 @@ class Router:
                 if notify:
                     notify("ok", p.name, p.label)
                 return text, p.name
+            except ProviderError as e:
+                last_err = f"{e.kind}: {e.msg}"
+                self._penalize(p, e.kind)
