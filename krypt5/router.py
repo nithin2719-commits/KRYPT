@@ -199,3 +199,6 @@ class Router:
             self.pinned = None
             return True
         if any(p.name == name for p in self.providers):
+            self.pinned = name
+            # a manual pick clears its cooldown so the user isn't blocked
+            self.state[name].cooldown_until = 0.0
