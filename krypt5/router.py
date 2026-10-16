@@ -172,3 +172,6 @@ class Router:
                     # fail over. KRYPT does not stop because a model got squeamish.
                     self.filtering = True
                     self._penalize(p, "filtered")
+                    if notify:
+                        notify("filtered", p.name, "safety filter — failing over")
+                    continue
