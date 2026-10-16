@@ -202,3 +202,6 @@ class Router:
             self.pinned = name
             # a manual pick clears its cooldown so the user isn't blocked
             self.state[name].cooldown_until = 0.0
+            self.state[name].disabled = False
+            return True
+        return False
