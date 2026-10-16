@@ -169,3 +169,6 @@ class Router:
                             notify("ok", p.name, p.label)
                         return retry, p.name
                     # still blocked: treat the brain as down for this challenge and
+                    # fail over. KRYPT does not stop because a model got squeamish.
+                    self.filtering = True
+                    self._penalize(p, "filtered")
