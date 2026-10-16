@@ -187,3 +187,6 @@ class Router:
             except Exception as e:  # defensive: never let one brain kill the turn
                 last_err = f"transient: {e}"
                 self._penalize(p, "transient")
+                if notify:
+                    notify("fail", p.name, last_err)
+                continue
