@@ -196,3 +196,6 @@ class Router:
 
     def pin(self, name: Optional[str]) -> bool:
         if name is None:
+            self.pinned = None
+            return True
+        if any(p.name == name for p in self.providers):
