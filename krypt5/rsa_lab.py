@@ -4,3 +4,6 @@ most common CTF crypto category.
 A weak brain fumbles the number theory (wrong modular inverse, forgets lcm, loops
 on Fermat). This module parses n/e/c (and p/q/d/dp, PEM public keys, ciphertext in
 .bin/.enc files) straight out of the challenge text and files, then runs the
+standard attack suite with correct, fast arithmetic:
+
+  given factors · small-e e-th root (+k·n) · Fermat close primes · Pollard p-1 ·
