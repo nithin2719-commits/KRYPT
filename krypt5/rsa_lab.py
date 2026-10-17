@@ -13,3 +13,6 @@ standard attack suite with correct, fast arithmetic:
 Everything is deterministic and runs before any LLM is consulted, so a textbook
 RSA challenge is an instant, free, byte-correct win. Each factorer is wall-clock
 budgeted so the pre-pass can never hang the pipeline.
+"""
+from __future__ import annotations
+
