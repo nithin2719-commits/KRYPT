@@ -37,3 +37,6 @@ except Exception:          # pragma: no cover
 # small arithmetic helpers (gmpy2 when present, pure-python fallback)
 # ---------------------------------------------------------------------------
 def _iroot(x: int, n: int) -> tuple[int, bool]:
+    """Integer n-th root; returns (root, is_exact)."""
+    if x < 0:
+        return 0, False
