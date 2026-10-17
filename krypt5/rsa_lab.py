@@ -28,3 +28,6 @@ from .tools import DEFAULT_FLAG_RE, extract_flags, is_placeholder_flag, is_self_
 
 try:
     import gmpy2
+    _HAVE_GMPY = True
+except Exception:          # pragma: no cover
+    _HAVE_GMPY = False
