@@ -55,3 +55,6 @@ def _iroot(x: int, n: int) -> tuple[int, bool]:
     return lo, lo ** n == x
 
 
+def _isqrt(x: int) -> int:
+    return int(gmpy2.isqrt(x)) if _HAVE_GMPY else math.isqrt(x)
+
