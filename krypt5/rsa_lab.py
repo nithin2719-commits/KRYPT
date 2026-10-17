@@ -52,3 +52,6 @@ def _iroot(x: int, n: int) -> tuple[int, bool]:
             lo = mid
         else:
             hi = mid - 1
+    return lo, lo ** n == x
+
+
