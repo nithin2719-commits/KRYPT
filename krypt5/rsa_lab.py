@@ -34,3 +34,6 @@ except Exception:          # pragma: no cover
 
 
 # ---------------------------------------------------------------------------
+# small arithmetic helpers (gmpy2 when present, pure-python fallback)
+# ---------------------------------------------------------------------------
+def _iroot(x: int, n: int) -> tuple[int, bool]:
