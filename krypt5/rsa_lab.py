@@ -22,3 +22,6 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Optional
+
+from .recipes import plausible_flag
+from .tools import DEFAULT_FLAG_RE, extract_flags, is_placeholder_flag, is_self_labeled_decoy
