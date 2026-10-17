@@ -40,3 +40,6 @@ def _iroot(x: int, n: int) -> tuple[int, bool]:
     """Integer n-th root; returns (root, is_exact)."""
     if x < 0:
         return 0, False
+    if _HAVE_GMPY:
+        r, exact = gmpy2.iroot(gmpy2.mpz(x), n)
+        return int(r), bool(exact)
