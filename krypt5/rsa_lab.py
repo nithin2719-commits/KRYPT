@@ -31,3 +31,6 @@ try:
     _HAVE_GMPY = True
 except Exception:          # pragma: no cover
     _HAVE_GMPY = False
+
+
+# ---------------------------------------------------------------------------
