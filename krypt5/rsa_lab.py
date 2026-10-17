@@ -43,3 +43,6 @@ def _iroot(x: int, n: int) -> tuple[int, bool]:
     if _HAVE_GMPY:
         r, exact = gmpy2.iroot(gmpy2.mpz(x), n)
         return int(r), bool(exact)
+    if x == 0:
+        return 0, True
+    lo, hi = 0, 1 << ((x.bit_length() + n - 1) // n + 1)
