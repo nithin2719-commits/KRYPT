@@ -46,3 +46,6 @@ def _iroot(x: int, n: int) -> tuple[int, bool]:
     if x == 0:
         return 0, True
     lo, hi = 0, 1 << ((x.bit_length() + n - 1) // n + 1)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if mid ** n <= x:
