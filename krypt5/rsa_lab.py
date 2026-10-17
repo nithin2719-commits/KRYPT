@@ -16,3 +16,6 @@ budgeted so the pre-pass can never hang the pipeline.
 """
 from __future__ import annotations
 
+import math
+import re
+import time
