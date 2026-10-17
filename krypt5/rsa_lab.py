@@ -49,3 +49,6 @@ def _iroot(x: int, n: int) -> tuple[int, bool]:
     while lo < hi:
         mid = (lo + hi + 1) // 2
         if mid ** n <= x:
+            lo = mid
+        else:
+            hi = mid - 1
