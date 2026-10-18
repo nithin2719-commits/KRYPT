@@ -94,3 +94,6 @@ def _grab(text: str, names: Iterable[str]) -> list[int]:
         v = _to_int(m.group(1))
         if v is not None and v not in out:
             out.append(v)
+    return out
+
+
