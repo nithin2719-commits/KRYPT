@@ -76,3 +76,6 @@ def _long_to_bytes(n: int) -> bytes:
 # parameter extraction
 # ---------------------------------------------------------------------------
 _INT = r"(0x[0-9a-fA-F]+|[0-9]{2,})"
+
+
+def _to_int(tok: str) -> Optional[int]:
