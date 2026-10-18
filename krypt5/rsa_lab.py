@@ -91,3 +91,6 @@ def _grab(text: str, names: Iterable[str]) -> list[int]:
     out: list[int] = []
     alt = "|".join(re.escape(x) for x in names)
     for m in re.finditer(rf"(?<![A-Za-z0-9_])(?:{alt})\s*[=:]\s*{_INT}", text):
+        v = _to_int(m.group(1))
+        if v is not None and v not in out:
+            out.append(v)
