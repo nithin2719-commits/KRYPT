@@ -79,3 +79,6 @@ _INT = r"(0x[0-9a-fA-F]+|[0-9]{2,})"
 
 
 def _to_int(tok: str) -> Optional[int]:
+    tok = tok.strip().replace("_", "").replace(" ", "")
+    try:
+        return int(tok, 16) if tok.lower().startswith("0x") else int(tok)
