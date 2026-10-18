@@ -88,3 +88,6 @@ def _to_int(tok: str) -> Optional[int]:
 
 def _grab(text: str, names: Iterable[str]) -> list[int]:
     """All integers assigned to any of `names` (n=.., e :..,  C = 0x..)."""
+    out: list[int] = []
+    alt = "|".join(re.escape(x) for x in names)
+    for m in re.finditer(rf"(?<![A-Za-z0-9_])(?:{alt})\s*[=:]\s*{_INT}", text):
