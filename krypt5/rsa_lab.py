@@ -61,3 +61,6 @@ def _isqrt(x: int) -> int:
 
 def _inv(a: int, m: int) -> Optional[int]:
     try:
+        return pow(a, -1, m)
+    except ValueError:
+        return None
