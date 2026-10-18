@@ -85,3 +85,6 @@ def _to_int(tok: str) -> Optional[int]:
     except ValueError:
         return None
 
+
+def _grab(text: str, names: Iterable[str]) -> list[int]:
+    """All integers assigned to any of `names` (n=.., e :..,  C = 0x..)."""
