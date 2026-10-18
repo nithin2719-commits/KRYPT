@@ -97,3 +97,6 @@ def _grab(text: str, names: Iterable[str]) -> list[int]:
     return out
 
 
+@dataclass
+class Bundle:
+    ns: list[int] = field(default_factory=list)
