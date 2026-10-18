@@ -82,3 +82,6 @@ def _to_int(tok: str) -> Optional[int]:
     tok = tok.strip().replace("_", "").replace(" ", "")
     try:
         return int(tok, 16) if tok.lower().startswith("0x") else int(tok)
+    except ValueError:
+        return None
+
