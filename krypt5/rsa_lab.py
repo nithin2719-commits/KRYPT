@@ -64,3 +64,6 @@ def _inv(a: int, m: int) -> Optional[int]:
         return pow(a, -1, m)
     except ValueError:
         return None
+
+
+def _long_to_bytes(n: int) -> bytes:
