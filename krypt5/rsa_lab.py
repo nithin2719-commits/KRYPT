@@ -67,3 +67,6 @@ def _inv(a: int, m: int) -> Optional[int]:
 
 
 def _long_to_bytes(n: int) -> bytes:
+    if n <= 0:
+        return b""
+    return n.to_bytes((n.bit_length() + 7) // 8, "big")
