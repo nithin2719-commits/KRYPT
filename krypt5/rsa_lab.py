@@ -115,3 +115,6 @@ class Bundle:
 
 def parse_params(text: str) -> Bundle:
     b = Bundle()
+    b.ns = _grab(text, ["n", "N", "modulus"])
+    b.es = _grab(text, ["e", "E", "exponent", "pubexp"]) or []
+    b.cs = _grab(text, ["c", "C", "ct", "ciphertext", "cipher", "enc", "encrypted"])
