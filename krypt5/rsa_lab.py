@@ -136,3 +136,6 @@ def parse_params(text: str) -> Bundle:
     b.ds = _grab(text, ["d", "D", "privexp"])
     b.dps = _grab(text, ["dp", "dP", "d_p"])
     b.phis = _grab(text, ["phi", "φ", "totient", "lambda"])
+    if not b.es:
+        b.es = [65537, 3]         # overwhelming CTF defaults
+    return b
