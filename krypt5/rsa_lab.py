@@ -106,3 +106,6 @@ class Bundle:
     qs: list[int] = field(default_factory=list)
     ds: list[int] = field(default_factory=list)
     dps: list[int] = field(default_factory=list)
+    phis: list[int] = field(default_factory=list)
+
+    def has_rsa(self) -> bool:
