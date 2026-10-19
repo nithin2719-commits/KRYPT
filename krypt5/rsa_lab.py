@@ -109,3 +109,6 @@ class Bundle:
     phis: list[int] = field(default_factory=list)
 
     def has_rsa(self) -> bool:
+        # need at least a modulus (or two factors) and a ciphertext to do anything
+        return bool(self.cs) and bool(self.ns or (self.ps and self.qs))
+
