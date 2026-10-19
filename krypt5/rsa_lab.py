@@ -103,3 +103,6 @@ class Bundle:
     es: list[int] = field(default_factory=list)
     cs: list[int] = field(default_factory=list)
     ps: list[int] = field(default_factory=list)
+    qs: list[int] = field(default_factory=list)
+    ds: list[int] = field(default_factory=list)
+    dps: list[int] = field(default_factory=list)
