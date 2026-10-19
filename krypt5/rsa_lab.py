@@ -118,3 +118,6 @@ def parse_params(text: str) -> Bundle:
     b.ns = _grab(text, ["n", "N", "modulus"])
     b.es = _grab(text, ["e", "E", "exponent", "pubexp"]) or []
     b.cs = _grab(text, ["c", "C", "ct", "ciphertext", "cipher", "enc", "encrypted"])
+    # numbered variants c1/c2, e1/e2, n1/n2 for common-modulus / broadcast
+    for m in re.finditer(rf"(?<![A-Za-z0-9_])c[_]?\d\s*[=:]\s*{_INT}", text):
+        v = _to_int(m.group(1))
