@@ -121,3 +121,6 @@ def parse_params(text: str) -> Bundle:
     # numbered variants c1/c2, e1/e2, n1/n2 for common-modulus / broadcast
     for m in re.finditer(rf"(?<![A-Za-z0-9_])c[_]?\d\s*[=:]\s*{_INT}", text):
         v = _to_int(m.group(1))
+        if v is not None and v not in b.cs:
+            b.cs.append(v)
+    for m in re.finditer(rf"(?<![A-Za-z0-9_])e[_]?\d\s*[=:]\s*{_INT}", text):
