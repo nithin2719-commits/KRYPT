@@ -112,3 +112,6 @@ class Bundle:
         # need at least a modulus (or two factors) and a ciphertext to do anything
         return bool(self.cs) and bool(self.ns or (self.ps and self.qs))
 
+
+def parse_params(text: str) -> Bundle:
+    b = Bundle()
