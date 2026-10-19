@@ -100,3 +100,6 @@ def _grab(text: str, names: Iterable[str]) -> list[int]:
 @dataclass
 class Bundle:
     ns: list[int] = field(default_factory=list)
+    es: list[int] = field(default_factory=list)
+    cs: list[int] = field(default_factory=list)
+    ps: list[int] = field(default_factory=list)
