@@ -130,3 +130,6 @@ def parse_params(text: str) -> Bundle:
     for m in re.finditer(rf"(?<![A-Za-z0-9_])n[_]?\d\s*[=:]\s*{_INT}", text):
         v = _to_int(m.group(1))
         if v is not None and v not in b.ns:
+            b.ns.append(v)
+    b.ps = _grab(text, ["p", "P"])
+    b.qs = _grab(text, ["q", "Q"])
