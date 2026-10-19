@@ -133,3 +133,6 @@ def parse_params(text: str) -> Bundle:
             b.ns.append(v)
     b.ps = _grab(text, ["p", "P"])
     b.qs = _grab(text, ["q", "Q"])
+    b.ds = _grab(text, ["d", "D", "privexp"])
+    b.dps = _grab(text, ["dp", "dP", "d_p"])
+    b.phis = _grab(text, ["phi", "φ", "totient", "lambda"])
