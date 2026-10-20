@@ -175,3 +175,6 @@ def _load_pem(workdir: str, b: Bundle) -> None:
 def _load_cipher_files(workdir: str, b: Bundle) -> None:
     """Ciphertext frequently ships as raw bytes in flag.enc / cipher.bin."""
     for f in Path(workdir).rglob("*"):
+        if not f.is_file():
+            continue
+        nm = f.name.lower()
