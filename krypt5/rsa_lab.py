@@ -142,3 +142,6 @@ def parse_params(text: str) -> Bundle:
 
 
 def _load_pem(workdir: str, b: Bundle) -> None:
+    """Pull (n,e) out of any PEM/DER public or private key in the workdir."""
+    try:
+        from Crypto.PublicKey import RSA
