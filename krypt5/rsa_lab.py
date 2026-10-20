@@ -148,3 +148,6 @@ def _load_pem(workdir: str, b: Bundle) -> None:
     except Exception:
         return
     for f in Path(workdir).rglob("*"):
+        if not f.is_file() or f.stat().st_size > 200_000:
+            continue
+        try:
