@@ -181,3 +181,6 @@ def _load_cipher_files(workdir: str, b: Bundle) -> None:
         if not (nm.endswith((".enc", ".bin", ".cipher", ".ct")) or "cipher" in nm
                 or "encrypted" in nm):
             continue
+        try:
+            raw = f.read_bytes()
+        except Exception:
