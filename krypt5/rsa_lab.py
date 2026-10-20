@@ -139,3 +139,6 @@ def parse_params(text: str) -> Bundle:
     if not b.es:
         b.es = [65537, 3]         # overwhelming CTF defaults
     return b
+
+
+def _load_pem(workdir: str, b: Bundle) -> None:
