@@ -151,3 +151,6 @@ def _load_pem(workdir: str, b: Bundle) -> None:
         if not f.is_file() or f.stat().st_size > 200_000:
             continue
         try:
+            data = f.read_bytes()
+        except Exception:
+            continue
