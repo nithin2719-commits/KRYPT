@@ -163,3 +163,6 @@ def _load_pem(workdir: str, b: Bundle) -> None:
         if k.n not in b.ns:
             b.ns.append(k.n)
         if k.e not in b.es:
+            b.es.insert(0, k.e)
+        if k.has_private():
+            if k.d not in b.ds:
