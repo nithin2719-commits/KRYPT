@@ -157,3 +157,6 @@ def _load_pem(workdir: str, b: Bundle) -> None:
         if b"BEGIN" not in data and not f.suffix.lower() in (".pem", ".pub", ".der", ".key"):
             continue
         try:
+            k = RSA.import_key(data)
+        except Exception:
+            continue
