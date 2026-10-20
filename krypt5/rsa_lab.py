@@ -193,3 +193,6 @@ def _load_cipher_files(workdir: str, b: Bundle) -> None:
 
 # ---------------------------------------------------------------------------
 # factorisation attacks (each wall-clock budgeted)
+# ---------------------------------------------------------------------------
+def _fermat(n: int, budget: float = 3.0) -> Optional[int]:
+    """Close-prime factorisation p≈q."""
