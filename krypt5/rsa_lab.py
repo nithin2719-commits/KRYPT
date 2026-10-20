@@ -178,3 +178,6 @@ def _load_cipher_files(workdir: str, b: Bundle) -> None:
         if not f.is_file():
             continue
         nm = f.name.lower()
+        if not (nm.endswith((".enc", ".bin", ".cipher", ".ct")) or "cipher" in nm
+                or "encrypted" in nm):
+            continue
