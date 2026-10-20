@@ -187,3 +187,6 @@ def _load_cipher_files(workdir: str, b: Bundle) -> None:
             continue
         if 0 < len(raw) <= 2048:
             v = int.from_bytes(raw, "big")
+            if v and v not in b.cs:
+                b.cs.append(v)
+
