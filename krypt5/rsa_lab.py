@@ -160,3 +160,6 @@ def _load_pem(workdir: str, b: Bundle) -> None:
             k = RSA.import_key(data)
         except Exception:
             continue
+        if k.n not in b.ns:
+            b.ns.append(k.n)
+        if k.e not in b.es:
