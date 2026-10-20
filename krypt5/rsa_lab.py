@@ -184,3 +184,6 @@ def _load_cipher_files(workdir: str, b: Bundle) -> None:
         try:
             raw = f.read_bytes()
         except Exception:
+            continue
+        if 0 < len(raw) <= 2048:
+            v = int.from_bytes(raw, "big")
