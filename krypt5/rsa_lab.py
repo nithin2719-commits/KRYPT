@@ -169,3 +169,6 @@ def _load_pem(workdir: str, b: Bundle) -> None:
                 b.ds.append(k.d)
             for pr in (k.p, k.q):
                 if pr not in b.ps and pr not in b.qs:
+                    b.ps.append(pr)
+
+
