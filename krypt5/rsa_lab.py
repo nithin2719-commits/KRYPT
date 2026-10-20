@@ -190,3 +190,6 @@ def _load_cipher_files(workdir: str, b: Bundle) -> None:
             if v and v not in b.cs:
                 b.cs.append(v)
 
+
+# ---------------------------------------------------------------------------
+# factorisation attacks (each wall-clock budgeted)
