@@ -196,3 +196,6 @@ def _load_cipher_files(workdir: str, b: Bundle) -> None:
 # ---------------------------------------------------------------------------
 def _fermat(n: int, budget: float = 3.0) -> Optional[int]:
     """Close-prime factorisation p≈q."""
+    if n % 2 == 0:
+        return 2
+    a = _isqrt(n)
