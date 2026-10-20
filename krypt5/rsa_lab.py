@@ -154,3 +154,6 @@ def _load_pem(workdir: str, b: Bundle) -> None:
             data = f.read_bytes()
         except Exception:
             continue
+        if b"BEGIN" not in data and not f.suffix.lower() in (".pem", ".pub", ".der", ".key"):
+            continue
+        try:
