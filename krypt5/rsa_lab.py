@@ -226,3 +226,6 @@ def _pollard_pm1(n: int, budget: float = 3.0, B: int = 100_000) -> Optional[int]
         j += 1
     d = math.gcd(a - 1, n)
     return d if 1 < d < n else None
+
+
+def _pollard_rho(n: int, budget: float = 6.0) -> Optional[int]:
