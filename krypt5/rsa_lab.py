@@ -214,3 +214,6 @@ def _fermat(n: int, budget: float = 3.0) -> Optional[int]:
 
 
 def _pollard_pm1(n: int, budget: float = 3.0, B: int = 100_000) -> Optional[int]:
+    a = 2
+    t0 = time.time()
+    j = 2
