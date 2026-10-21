@@ -208,3 +208,6 @@ def _fermat(n: int, budget: float = 3.0) -> Optional[int]:
         if b * b == b2:
             p = a - b
             if 1 < p < n and n % p == 0:
+                return p
+        a += 1
+    return None
