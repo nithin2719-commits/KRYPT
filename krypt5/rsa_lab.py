@@ -205,3 +205,6 @@ def _fermat(n: int, budget: float = 3.0) -> Optional[int]:
     while time.time() - t0 < budget:
         b2 = a * a - n
         b = _isqrt(b2)
+        if b * b == b2:
+            p = a - b
+            if 1 < p < n and n % p == 0:
