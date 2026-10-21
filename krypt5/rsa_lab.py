@@ -211,3 +211,6 @@ def _fermat(n: int, budget: float = 3.0) -> Optional[int]:
                 return p
         a += 1
     return None
+
+
+def _pollard_pm1(n: int, budget: float = 3.0, B: int = 100_000) -> Optional[int]:
