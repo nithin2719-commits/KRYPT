@@ -229,3 +229,6 @@ def _pollard_pm1(n: int, budget: float = 3.0, B: int = 100_000) -> Optional[int]
 
 
 def _pollard_rho(n: int, budget: float = 6.0) -> Optional[int]:
+    """Brent's variant of Pollard's rho — ~25% fewer gcds, much faster in practice."""
+    if n % 2 == 0:
+        return 2
