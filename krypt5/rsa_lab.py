@@ -199,3 +199,6 @@ def _fermat(n: int, budget: float = 3.0) -> Optional[int]:
     if n % 2 == 0:
         return 2
     a = _isqrt(n)
+    if a * a < n:
+        a += 1
+    t0 = time.time()
