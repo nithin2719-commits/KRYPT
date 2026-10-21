@@ -220,3 +220,6 @@ def _pollard_pm1(n: int, budget: float = 3.0, B: int = 100_000) -> Optional[int]
     while j < B and time.time() - t0 < budget:
         a = pow(a, j, n)
         if j % 64 == 0:
+            d = math.gcd(a - 1, n)
+            if 1 < d < n:
+                return d
