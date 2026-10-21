@@ -232,3 +232,6 @@ def _pollard_rho(n: int, budget: float = 6.0) -> Optional[int]:
     """Brent's variant of Pollard's rho — ~25% fewer gcds, much faster in practice."""
     if n % 2 == 0:
         return 2
+    import random as _r
+    t0 = time.time()
+    while time.time() - t0 < budget:
