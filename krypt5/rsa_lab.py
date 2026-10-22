@@ -262,3 +262,6 @@ def _pollard_rho(n: int, budget: float = 6.0) -> Optional[int]:
     return None
 
 
+def _sympy_factor(n: int, budget: float = 6.0) -> Optional[int]:
+    try:
+        from sympy import factorint
