@@ -241,3 +241,6 @@ def _pollard_rho(n: int, budget: float = 6.0) -> Optional[int]:
         r = 1
         while g == 1 and time.time() - t0 < budget:
             x = y
+            for _ in range(r):
+                y = (y * y + c) % n
+            k = 0
