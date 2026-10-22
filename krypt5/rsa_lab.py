@@ -256,3 +256,6 @@ def _pollard_rho(n: int, budget: float = 6.0) -> Optional[int]:
             g = 1
             while g == 1:
                 ys = (ys * ys + c) % n
+                g = math.gcd(abs(x - ys), n)
+        if 1 < g < n:
+            return g
