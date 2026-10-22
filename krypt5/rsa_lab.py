@@ -259,3 +259,6 @@ def _pollard_rho(n: int, budget: float = 6.0) -> Optional[int]:
                 g = math.gcd(abs(x - ys), n)
         if 1 < g < n:
             return g
+    return None
+
+
