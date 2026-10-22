@@ -238,3 +238,6 @@ def _pollard_rho(n: int, budget: float = 6.0) -> Optional[int]:
         y, c, mdist = _r.randrange(1, n), _r.randrange(1, n), 128
         x = y
         g = q = 1
+        r = 1
+        while g == 1 and time.time() - t0 < budget:
+            x = y
