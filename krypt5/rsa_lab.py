@@ -244,3 +244,6 @@ def _pollard_rho(n: int, budget: float = 6.0) -> Optional[int]:
             for _ in range(r):
                 y = (y * y + c) % n
             k = 0
+            while k < r and g == 1:
+                ys = y
+                for _ in range(min(mdist, r - k)):
