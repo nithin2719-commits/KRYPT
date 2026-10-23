@@ -277,3 +277,6 @@ def _sympy_factor(n: int, budget: float = 6.0) -> Optional[int]:
                 return int(p)
     except Exception:
         pass
+    return None
+
+
