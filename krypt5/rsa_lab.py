@@ -283,3 +283,6 @@ def _sympy_factor(n: int, budget: float = 6.0) -> Optional[int]:
 def _factordb(n: int, timeout: float = 6.0) -> Optional[int]:
     """Look n up on factordb.com (public factoring DB — a factorisation, not a
     challenge hint). Best-effort; silent on any network failure."""
+    try:
+        import json
+        import urllib.request
