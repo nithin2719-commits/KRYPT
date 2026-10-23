@@ -298,3 +298,6 @@ def _factordb(n: int, timeout: float = 6.0) -> Optional[int]:
             if 1 < p < n:
                 return p
     except Exception:
+        pass
+    return None
+
