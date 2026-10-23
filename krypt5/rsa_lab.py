@@ -274,3 +274,6 @@ def _sympy_factor(n: int, budget: float = 6.0) -> Optional[int]:
         f = factorint(n, **kw)
         for p in f:
             if 1 < p < n:
+                return int(p)
+    except Exception:
+        pass
