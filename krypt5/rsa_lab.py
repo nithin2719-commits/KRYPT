@@ -295,3 +295,6 @@ def _factordb(n: int, timeout: float = 6.0) -> Optional[int]:
         for base, _exp in data.get("factors", []):
             factors.append(int(base))
         for p in factors:
+            if 1 < p < n:
+                return p
+    except Exception:
