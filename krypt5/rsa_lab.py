@@ -286,3 +286,6 @@ def _factordb(n: int, timeout: float = 6.0) -> Optional[int]:
     try:
         import json
         import urllib.request
+        req = urllib.request.Request(
+            f"http://factordb.com/api?query={n}",
+            headers={"User-Agent": "KRYPT"})
