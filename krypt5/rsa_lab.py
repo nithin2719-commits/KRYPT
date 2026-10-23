@@ -292,3 +292,6 @@ def _factordb(n: int, timeout: float = 6.0) -> Optional[int]:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             data = json.loads(r.read().decode())
         factors = []
+        for base, _exp in data.get("factors", []):
+            factors.append(int(base))
+        for p in factors:
