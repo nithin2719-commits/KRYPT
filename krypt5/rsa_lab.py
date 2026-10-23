@@ -301,3 +301,6 @@ def _factordb(n: int, timeout: float = 6.0) -> Optional[int]:
         pass
     return None
 
+
+def factor(n: int, allow_net: bool = True, deadline: float = 0.0) -> Optional[tuple[int, int]]:
+    """Return (p, q) for a semiprime n, or None. Tries cheap→costly, and stops once
