@@ -271,3 +271,6 @@ def _sympy_factor(n: int, budget: float = 6.0) -> Optional[int]:
         # small/medium moduli: full factorisation is fast and complete.
         # large n: cap trial division so we don't stall (rho/p-1 handle the rest).
         kw = {} if n.bit_length() <= 190 else {"limit": 5_000_000}
+        f = factorint(n, **kw)
+        for p in f:
+            if 1 < p < n:
