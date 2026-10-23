@@ -289,3 +289,6 @@ def _factordb(n: int, timeout: float = 6.0) -> Optional[int]:
         req = urllib.request.Request(
             f"http://factordb.com/api?query={n}",
             headers={"User-Agent": "KRYPT"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read().decode())
+        factors = []
