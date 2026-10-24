@@ -313,3 +313,6 @@ def factor(n: int, allow_net: bool = True, deadline: float = 0.0) -> Optional[tu
 
     def left(cap):   # time left before the deadline, capped
         if not deadline:
+            return cap
+        return max(0.0, min(cap, deadline - time.time()))
+
