@@ -337,3 +337,6 @@ def factor(n: int, allow_net: bool = True, deadline: float = 0.0) -> Optional[tu
             return p, n // p
     return None
 
+
+# ---------------------------------------------------------------------------
+# decryption + non-factoring attacks
