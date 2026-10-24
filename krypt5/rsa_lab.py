@@ -322,3 +322,6 @@ def factor(n: int, allow_net: bool = True, deadline: float = 0.0) -> Optional[tu
         if p and 1 < p < n and n % p == 0:
             return p, n // p
     for fn, cap in ((_fermat, 3.0), (_pollard_pm1, 3.0),
+                    (_pollard_rho, 6.0), (_sympy_factor, 6.0)):
+        if deadline and time.time() > deadline:
+            return None
