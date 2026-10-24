@@ -334,3 +334,6 @@ def factor(n: int, allow_net: bool = True, deadline: float = 0.0) -> Optional[tu
     if allow_net and (not deadline or time.time() < deadline):
         p = _factordb(n)
         if p and 1 < p < n and n % p == 0:
+            return p, n // p
+    return None
+
