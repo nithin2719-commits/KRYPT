@@ -319,3 +319,6 @@ def factor(n: int, allow_net: bool = True, deadline: float = 0.0) -> Optional[tu
     # small/medium moduli: let sympy finish it outright first (fast + complete)
     if n.bit_length() <= 190 and left(8.0) > 0.5:
         p = _sympy_factor(n, min(8.0, left(8.0)))
+        if p and 1 < p < n and n % p == 0:
+            return p, n // p
+    for fn, cap in ((_fermat, 3.0), (_pollard_pm1, 3.0),
