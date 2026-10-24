@@ -304,3 +304,6 @@ def _factordb(n: int, timeout: float = 6.0) -> Optional[int]:
 
 def factor(n: int, allow_net: bool = True, deadline: float = 0.0) -> Optional[tuple[int, int]]:
     """Return (p, q) for a semiprime n, or None. Tries cheap→costly, and stops once
+    `deadline` (an absolute time.time()) passes so one hard modulus can't run away."""
+    if n < 4:
+        return None
