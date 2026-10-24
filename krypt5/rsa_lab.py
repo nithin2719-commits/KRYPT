@@ -325,3 +325,6 @@ def factor(n: int, allow_net: bool = True, deadline: float = 0.0) -> Optional[tu
                     (_pollard_rho, 6.0), (_sympy_factor, 6.0)):
         if deadline and time.time() > deadline:
             return None
+        budget = left(cap)
+        if budget < 0.3:
+            return None
