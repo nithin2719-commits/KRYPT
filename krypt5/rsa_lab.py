@@ -340,3 +340,6 @@ def factor(n: int, allow_net: bool = True, deadline: float = 0.0) -> Optional[tu
 
 # ---------------------------------------------------------------------------
 # decryption + non-factoring attacks
+# ---------------------------------------------------------------------------
+def _decrypt_with_factors(n: int, e: int, c: int, p: int, q: int) -> Optional[bytes]:
+    phi = (p - 1) * (q - 1)
