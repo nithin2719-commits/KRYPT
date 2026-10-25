@@ -367,3 +367,6 @@ def _small_e_root(n: int, e: int, c: int, kmax: int = 20000) -> Iterable[bytes]:
 
 def _wiener(n: int, e: int, c: int) -> Optional[bytes]:
     """Wiener's attack — tiny private exponent d (continued-fraction convergents)."""
+    def cont_frac(a, b):
+        while b:
+            q = a // b
