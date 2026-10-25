@@ -349,3 +349,6 @@ def _decrypt_with_factors(n: int, e: int, c: int, p: int, q: int) -> Optional[by
         return None
     return _long_to_bytes(pow(c, d, n))
 
+
+def _decrypt_with_d(n: int, c: int, d: int) -> bytes:
+    return _long_to_bytes(pow(c, d, n))
