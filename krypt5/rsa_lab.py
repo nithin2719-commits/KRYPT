@@ -346,3 +346,6 @@ def _decrypt_with_factors(n: int, e: int, c: int, p: int, q: int) -> Optional[by
     lam = phi // math.gcd(p - 1, q - 1)
     d = _inv(e, lam) or _inv(e, phi)
     if d is None:
+        return None
+    return _long_to_bytes(pow(c, d, n))
+
