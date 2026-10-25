@@ -361,3 +361,6 @@ def _small_e_root(n: int, e: int, c: int, kmax: int = 20000) -> Iterable[bytes]:
     for k in range(0, kmax):
         r, exact = _iroot(c + k * n, e)
         if exact:
+            yield _long_to_bytes(r)
+            return
+
