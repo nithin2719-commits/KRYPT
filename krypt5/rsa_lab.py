@@ -355,3 +355,6 @@ def _decrypt_with_d(n: int, c: int, d: int) -> bytes:
 
 
 def _small_e_root(n: int, e: int, c: int, kmax: int = 20000) -> Iterable[bytes]:
+    """m^e = c (no mod wrap): plain e-th root, trying c + k·n for small k."""
+    if e > 7:
+        return
