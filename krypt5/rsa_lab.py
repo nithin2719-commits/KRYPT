@@ -352,3 +352,6 @@ def _decrypt_with_factors(n: int, e: int, c: int, p: int, q: int) -> Optional[by
 
 def _decrypt_with_d(n: int, c: int, d: int) -> bytes:
     return _long_to_bytes(pow(c, d, n))
+
+
+def _small_e_root(n: int, e: int, c: int, kmax: int = 20000) -> Iterable[bytes]:
