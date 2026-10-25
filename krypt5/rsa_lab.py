@@ -343,3 +343,6 @@ def factor(n: int, allow_net: bool = True, deadline: float = 0.0) -> Optional[tu
 # ---------------------------------------------------------------------------
 def _decrypt_with_factors(n: int, e: int, c: int, p: int, q: int) -> Optional[bytes]:
     phi = (p - 1) * (q - 1)
+    lam = phi // math.gcd(p - 1, q - 1)
+    d = _inv(e, lam) or _inv(e, phi)
+    if d is None:
