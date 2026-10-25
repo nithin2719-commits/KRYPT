@@ -364,3 +364,6 @@ def _small_e_root(n: int, e: int, c: int, kmax: int = 20000) -> Iterable[bytes]:
             yield _long_to_bytes(r)
             return
 
+
+def _wiener(n: int, e: int, c: int) -> Optional[bytes]:
+    """Wiener's attack — tiny private exponent d (continued-fraction convergents)."""
