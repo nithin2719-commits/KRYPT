@@ -382,3 +382,6 @@ def _wiener(n: int, e: int, c: int) -> Optional[bytes]:
             k = q * k1 + k2; k2, k1 = k1, k
             yield h, k
 
+    for k, d in convergents(cont_frac(e, n)):
+        if k == 0 or d == 0:
+            continue
