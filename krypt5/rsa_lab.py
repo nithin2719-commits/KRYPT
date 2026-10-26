@@ -403,3 +403,6 @@ def _wiener(n: int, e: int, c: int) -> Optional[bytes]:
 
 
 def _common_modulus(n: int, e1: int, c1: int, e2: int, c2: int) -> Optional[bytes]:
+    """Same n, two exponents, gcd(e1,e2)=1 → recover m with no factoring."""
+    g = math.gcd(e1, e2)
+    if g != 1:
