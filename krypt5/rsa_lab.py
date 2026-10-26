@@ -379,3 +379,6 @@ def _wiener(n: int, e: int, c: int) -> Optional[bytes]:
         k2, k1 = 1, 0
         for q in cf:
             h = q * h1 + h2; h2, h1 = h1, h
+            k = q * k1 + k2; k2, k1 = k1, k
+            yield h, k
+
