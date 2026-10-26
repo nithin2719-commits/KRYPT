@@ -400,3 +400,6 @@ def _wiener(n: int, e: int, c: int) -> Optional[bytes]:
             continue
         return _long_to_bytes(pow(c, d, n))
     return None
+
+
+def _common_modulus(n: int, e1: int, c1: int, e2: int, c2: int) -> Optional[bytes]:
