@@ -394,3 +394,6 @@ def _wiener(n: int, e: int, c: int) -> Optional[bytes]:
         if disc < 0:
             continue
         t = _isqrt(disc)
+        if t * t != disc:
+            continue
+        if (s + t) % 2:
