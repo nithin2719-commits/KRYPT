@@ -385,3 +385,6 @@ def _wiener(n: int, e: int, c: int) -> Optional[bytes]:
     for k, d in convergents(cont_frac(e, n)):
         if k == 0 or d == 0:
             continue
+        if (e * d - 1) % k != 0:
+            continue
+        phi = (e * d - 1) // k
