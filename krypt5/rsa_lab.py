@@ -370,3 +370,6 @@ def _wiener(n: int, e: int, c: int) -> Optional[bytes]:
     def cont_frac(a, b):
         while b:
             q = a // b
+            yield q
+            a, b = b, a - q * b
+
