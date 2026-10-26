@@ -397,3 +397,6 @@ def _wiener(n: int, e: int, c: int) -> Optional[bytes]:
         if t * t != disc:
             continue
         if (s + t) % 2:
+            continue
+        return _long_to_bytes(pow(c, d, n))
+    return None
