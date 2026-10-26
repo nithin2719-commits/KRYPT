@@ -391,3 +391,6 @@ def _wiener(n: int, e: int, c: int) -> Optional[bytes]:
         # solve x^2 - (n - phi + 1) x + n = 0
         s = n - phi + 1
         disc = s * s - 4 * n
+        if disc < 0:
+            continue
+        t = _isqrt(disc)
