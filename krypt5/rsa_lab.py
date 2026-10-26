@@ -373,3 +373,6 @@ def _wiener(n: int, e: int, c: int) -> Optional[bytes]:
             yield q
             a, b = b, a - q * b
 
+    def convergents(cf):
+        # standard numerator/denominator recurrence (h,k); yields (numerator, denom)
+        h2, h1 = 0, 1
