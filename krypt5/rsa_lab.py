@@ -409,3 +409,6 @@ def _common_modulus(n: int, e1: int, c1: int, e2: int, c2: int) -> Optional[byte
         return None
     _, a, b = _egcd(e1, e2)
     m1 = pow(c1, a, n) if a >= 0 else pow(_inv(c1, n) or 0, -a, n)
+    m2 = pow(c2, b, n) if b >= 0 else pow(_inv(c2, n) or 0, -b, n)
+    if m1 == 0 or m2 == 0:
+        return None
