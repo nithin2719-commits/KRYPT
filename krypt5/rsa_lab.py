@@ -406,3 +406,6 @@ def _common_modulus(n: int, e1: int, c1: int, e2: int, c2: int) -> Optional[byte
     """Same n, two exponents, gcd(e1,e2)=1 → recover m with no factoring."""
     g = math.gcd(e1, e2)
     if g != 1:
+        return None
+    _, a, b = _egcd(e1, e2)
+    m1 = pow(c1, a, n) if a >= 0 else pow(_inv(c1, n) or 0, -a, n)
