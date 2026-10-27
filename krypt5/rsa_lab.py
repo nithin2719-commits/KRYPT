@@ -424,3 +424,6 @@ def _egcd(a: int, b: int) -> tuple[int, int, int]:
 
 def _hastad(ns: list[int], cs: list[int], e: int) -> Optional[bytes]:
     """Håstad broadcast: same m sent to e recipients under exponent e → CRT + root."""
+    if len(ns) < e or len(cs) < e:
+        return None
+    ns, cs = ns[:e], cs[:e]
