@@ -439,3 +439,6 @@ def _hastad(ns: list[int], cs: list[int], e: int) -> Optional[bytes]:
         total = (total + ci * Ni * inv) % N
     r, exact = _iroot(total, e)
     return _long_to_bytes(r) if exact else None
+
+
+def _dp_leak(n: int, e: int, c: int, dp: int) -> Optional[bytes]:
