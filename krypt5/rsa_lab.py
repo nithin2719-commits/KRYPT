@@ -433,3 +433,6 @@ def _hastad(ns: list[int], cs: list[int], e: int) -> Optional[bytes]:
     total = 0
     for ni, ci in zip(ns, cs):
         Ni = N // ni
+        inv = _inv(Ni % ni, ni)
+        if inv is None:
+            return None
