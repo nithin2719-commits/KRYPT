@@ -427,3 +427,6 @@ def _hastad(ns: list[int], cs: list[int], e: int) -> Optional[bytes]:
     if len(ns) < e or len(cs) < e:
         return None
     ns, cs = ns[:e], cs[:e]
+    N = 1
+    for x in ns:
+        N *= x
