@@ -442,3 +442,6 @@ def _hastad(ns: list[int], cs: list[int], e: int) -> Optional[bytes]:
 
 
 def _dp_leak(n: int, e: int, c: int, dp: int) -> Optional[bytes]:
+    """CRT leak: given dp = d mod (p-1), recover p and decrypt."""
+    for g in range(2, 100):
+        x = pow(g, e * dp - 1, n)
