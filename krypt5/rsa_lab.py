@@ -430,3 +430,6 @@ def _hastad(ns: list[int], cs: list[int], e: int) -> Optional[bytes]:
     N = 1
     for x in ns:
         N *= x
+    total = 0
+    for ni, ci in zip(ns, cs):
+        Ni = N // ni
