@@ -418,3 +418,6 @@ def _common_modulus(n: int, e1: int, c1: int, e2: int, c2: int) -> Optional[byte
 def _egcd(a: int, b: int) -> tuple[int, int, int]:
     if b == 0:
         return a, 1, 0
+    g, x, y = _egcd(b, a % b)
+    return g, y, x - (a // b) * y
+
