@@ -436,3 +436,6 @@ def _hastad(ns: list[int], cs: list[int], e: int) -> Optional[bytes]:
         inv = _inv(Ni % ni, ni)
         if inv is None:
             return None
+        total = (total + ci * Ni * inv) % N
+    r, exact = _iroot(total, e)
+    return _long_to_bytes(r) if exact else None
