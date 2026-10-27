@@ -448,3 +448,6 @@ def _dp_leak(n: int, e: int, c: int, dp: int) -> Optional[bytes]:
         p = math.gcd(x - 1, n)
         if 1 < p < n and n % p == 0:
             q = n // p
+            return _decrypt_with_factors(n, e, c, p, q)
+    return None
+
