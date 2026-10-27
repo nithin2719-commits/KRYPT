@@ -421,3 +421,6 @@ def _egcd(a: int, b: int) -> tuple[int, int, int]:
     g, x, y = _egcd(b, a % b)
     return g, y, x - (a // b) * y
 
+
+def _hastad(ns: list[int], cs: list[int], e: int) -> Optional[bytes]:
+    """Håstad broadcast: same m sent to e recipients under exponent e → CRT + root."""
