@@ -466,3 +466,6 @@ def _scan(cands: Iterable[bytes], pattern: str, prefix: str) -> Optional[tuple[s
                 text = blob.decode(enc, "ignore")
             except Exception:
                 continue
+            for fl in extract_flags(text, pattern):
+                if not plausible_flag(fl):
+                    continue
