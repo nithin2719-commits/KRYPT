@@ -478,3 +478,6 @@ def _scan(cands: Iterable[bytes], pattern: str, prefix: str) -> Optional[tuple[s
     return None
 
 
+def _candidate_plaintexts(b: Bundle, allow_net: bool,
+                          deadline: float = 0.0) -> Iterable[tuple[str, bytes]]:
+    e0 = b.es[0] if b.es else 65537
