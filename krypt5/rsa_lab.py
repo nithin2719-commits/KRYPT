@@ -469,3 +469,6 @@ def _scan(cands: Iterable[bytes], pattern: str, prefix: str) -> Optional[tuple[s
             for fl in extract_flags(text, pattern):
                 if not plausible_flag(fl):
                     continue
+                if is_placeholder_flag(fl) or is_self_labeled_decoy(fl):
+                    continue
+                if prefix and not fl.lower().startswith(prefix.lower()):
