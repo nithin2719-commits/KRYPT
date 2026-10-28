@@ -454,3 +454,6 @@ def _dp_leak(n: int, e: int, c: int, dp: int) -> Optional[bytes]:
 
 # ---------------------------------------------------------------------------
 # orchestration
+# ---------------------------------------------------------------------------
+def _scan(cands: Iterable[bytes], pattern: str, prefix: str) -> Optional[tuple[str, str]]:
+    """Return (flag, method_note) from any candidate plaintext, with the same
