@@ -490,3 +490,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
                 for c in cs:
                     yield "given-d", _decrypt_with_d(n, c, d)
     if b.ps and b.qs:
+        p, q = b.ps[0], b.qs[0]
+        n = p * q
+        for e in b.es:
