@@ -475,3 +475,6 @@ def _scan(cands: Iterable[bytes], pattern: str, prefix: str) -> Optional[tuple[s
                     continue
                 return fl, note
         # printable but no brace-flag, and a prefix was requested → keep looking
+    return None
+
+
