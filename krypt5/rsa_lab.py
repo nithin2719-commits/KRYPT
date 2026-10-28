@@ -460,3 +460,6 @@ def _scan(cands: Iterable[bytes], pattern: str, prefix: str) -> Optional[tuple[s
     gating the ladder uses (plausible, not a placeholder/decoy, prefix match)."""
     for note, blob in cands:
         if not blob:
+            continue
+        for enc in ("utf-8", "latin-1"):
+            try:
