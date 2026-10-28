@@ -463,3 +463,6 @@ def _scan(cands: Iterable[bytes], pattern: str, prefix: str) -> Optional[tuple[s
             continue
         for enc in ("utf-8", "latin-1"):
             try:
+                text = blob.decode(enc, "ignore")
+            except Exception:
+                continue
