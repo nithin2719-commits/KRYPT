@@ -472,3 +472,6 @@ def _scan(cands: Iterable[bytes], pattern: str, prefix: str) -> Optional[tuple[s
                 if is_placeholder_flag(fl) or is_self_labeled_decoy(fl):
                     continue
                 if prefix and not fl.lower().startswith(prefix.lower()):
+                    continue
+                return fl, note
+        # printable but no brace-flag, and a prefix was requested → keep looking
