@@ -484,3 +484,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
     cs = b.cs or []
 
     # 0. factors or d handed to us directly
+    if b.ns and b.ds:
+        for n in b.ns:
+            for d in b.ds:
