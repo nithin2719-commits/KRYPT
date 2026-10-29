@@ -520,3 +520,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
         n = b.ns[0]
         out = _common_modulus(n, b.es[0], cs[0], b.es[1], cs[1])
         if out:
+            yield "common-modulus", out
+
+    # 3. Håstad broadcast (same small e across ≥e moduli)
