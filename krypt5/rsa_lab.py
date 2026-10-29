@@ -529,3 +529,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
             yield "hastad-broadcast", out
 
     # 4. shared-factor batch GCD across moduli
+    if len(b.ns) >= 2:
+        for i in range(len(b.ns)):
+            for j in range(i + 1, len(b.ns)):
