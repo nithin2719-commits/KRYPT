@@ -517,3 +517,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
 
     # 2. common modulus
     if b.ns and len(b.es) >= 2 and len(cs) >= 2:
+        n = b.ns[0]
+        out = _common_modulus(n, b.es[0], cs[0], b.es[1], cs[1])
+        if out:
