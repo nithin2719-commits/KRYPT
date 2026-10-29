@@ -499,3 +499,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
                     yield "given-factors", out
     if b.ps and b.ns:            # one factor given
         for n in b.ns:
+            for p in b.ps:
+                if 1 < p < n and n % p == 0:
+                    q = n // p
