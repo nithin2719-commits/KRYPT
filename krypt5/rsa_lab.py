@@ -496,3 +496,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
             for c in cs:
                 out = _decrypt_with_factors(n, e, c, p, q)
                 if out:
+                    yield "given-factors", out
+    if b.ps and b.ns:            # one factor given
+        for n in b.ns:
