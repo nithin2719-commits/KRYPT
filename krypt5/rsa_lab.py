@@ -523,3 +523,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
             yield "common-modulus", out
 
     # 3. Håstad broadcast (same small e across ≥e moduli)
+    if len(b.ns) >= 3 and len(cs) >= 3:
+        out = _hastad(b.ns, cs, e0 if e0 <= 7 else 3)
+        if out:
