@@ -508,3 +508,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
                             if out:
                                 yield "given-factor", out
 
+    # 1. small-e e-th root (no modulus wrap)
+    for e in b.es:
+        for n in (b.ns or [0]):
