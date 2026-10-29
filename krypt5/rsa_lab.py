@@ -511,3 +511,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
     # 1. small-e e-th root (no modulus wrap)
     for e in b.es:
         for n in (b.ns or [0]):
+            for c in cs:
+                for blob in _small_e_root(n or c, e, c):
+                    yield f"small-e-root(e={e})", blob
