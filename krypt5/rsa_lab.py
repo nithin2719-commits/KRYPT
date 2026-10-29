@@ -514,3 +514,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
             for c in cs:
                 for blob in _small_e_root(n or c, e, c):
                     yield f"small-e-root(e={e})", blob
+
+    # 2. common modulus
+    if b.ns and len(b.es) >= 2 and len(cs) >= 2:
