@@ -526,3 +526,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
     if len(b.ns) >= 3 and len(cs) >= 3:
         out = _hastad(b.ns, cs, e0 if e0 <= 7 else 3)
         if out:
+            yield "hastad-broadcast", out
+
+    # 4. shared-factor batch GCD across moduli
