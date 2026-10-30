@@ -544,3 +544,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
                                     yield "shared-factor-gcd", out
 
     # 5. dp CRT leak
+    if b.ns and b.dps and cs:
+        for n in b.ns:
+            for dp in b.dps:
