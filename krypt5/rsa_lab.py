@@ -556,3 +556,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
         for n in b.ns:
             out = _wiener(n, e0, cs[0])
             if out:
+                yield "wiener", out
+
+    # 7. general factorisation of each modulus → decrypt (the only slow part;
