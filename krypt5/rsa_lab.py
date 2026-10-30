@@ -547,3 +547,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
     if b.ns and b.dps and cs:
         for n in b.ns:
             for dp in b.dps:
+                out = _dp_leak(n, e0, cs[0], dp)
+                if out:
+                    yield "dp-crt-leak", out
