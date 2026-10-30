@@ -559,3 +559,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
                 yield "wiener", out
 
     # 7. general factorisation of each modulus → decrypt (the only slow part;
+    # bounded by the overall deadline so a big balanced semiprime can't stall us).
+    for n in (b.ns or []):
+        if deadline and time.time() > deadline:
