@@ -562,3 +562,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
     # bounded by the overall deadline so a big balanced semiprime can't stall us).
     for n in (b.ns or []):
         if deadline and time.time() > deadline:
+            return
+        pq = factor(n, allow_net=allow_net, deadline=deadline)
+        if pq:
