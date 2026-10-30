@@ -550,3 +550,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
                 out = _dp_leak(n, e0, cs[0], dp)
                 if out:
                     yield "dp-crt-leak", out
+
+    # 6. Wiener small-d
+    if b.ns and cs:
