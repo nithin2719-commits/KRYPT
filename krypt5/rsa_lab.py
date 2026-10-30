@@ -541,3 +541,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
                             for c in cs:
                                 out = _decrypt_with_factors(n, e, c, p, q)
                                 if out:
+                                    yield "shared-factor-gcd", out
+
+    # 5. dp CRT leak
