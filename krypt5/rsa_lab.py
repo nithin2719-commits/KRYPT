@@ -535,3 +535,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
                 g = math.gcd(b.ns[i], b.ns[j])
                 if 1 < g < b.ns[i]:
                     for idx, n in ((i, b.ns[i]), (j, b.ns[j])):
+                        p = g
+                        q = n // p
+                        for e in b.es:
