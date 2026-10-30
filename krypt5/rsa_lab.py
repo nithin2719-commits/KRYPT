@@ -553,3 +553,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
 
     # 6. Wiener small-d
     if b.ns and cs:
+        for n in b.ns:
+            out = _wiener(n, e0, cs[0])
+            if out:
