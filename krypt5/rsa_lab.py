@@ -595,3 +595,6 @@ def rsa_attack_files(workdir: str, challenge: str = "",
                      allow_net: bool = True,
                      time_budget: float = 25.0) -> Optional[tuple[str, str]]:
     """Gather challenge text + every text file in the workdir and run solve_rsa."""
+    parts = [challenge or ""]
+    for f in sorted(Path(workdir).rglob("*")):
+        if not f.is_file() or f.stat().st_size > 200_000:
