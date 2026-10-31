@@ -568,3 +568,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
             p, q = pq
             for e in b.es:
                 for c in cs:
+                    out = _decrypt_with_factors(n, e, c, p, q)
+                    if out:
+                        yield "factored", out
