@@ -604,3 +604,5 @@ def rsa_attack_files(workdir: str, challenge: str = "",
         except Exception:
             continue
     text = "\n".join(parts)
+    return solve_rsa(text, pattern, prefix, allow_net=allow_net, workdir=workdir,
+                     time_budget=time_budget)
