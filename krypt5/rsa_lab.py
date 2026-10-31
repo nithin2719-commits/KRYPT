@@ -598,3 +598,6 @@ def rsa_attack_files(workdir: str, challenge: str = "",
     parts = [challenge or ""]
     for f in sorted(Path(workdir).rglob("*")):
         if not f.is_file() or f.stat().st_size > 200_000:
+            continue
+        try:
+            parts.append(f.read_text("latin-1"))
