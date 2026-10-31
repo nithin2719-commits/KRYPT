@@ -580,3 +580,6 @@ def solve_rsa(text: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = "",
     attack suite. Returns (flag, method) or None. The whole pass is bounded by
     `time_budget` so a genuine (unfactorable) modulus can't stall the pipeline —
     the fast attacks still all run; only the general factoring is time-capped."""
+    b = parse_params(text)
+    if workdir:
+        _load_pem(workdir, b)
