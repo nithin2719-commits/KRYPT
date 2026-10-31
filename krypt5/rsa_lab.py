@@ -589,3 +589,6 @@ def solve_rsa(text: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = "",
     deadline = time.time() + time_budget if time_budget else 0.0
     return _scan(_candidate_plaintexts(b, allow_net, deadline), pattern, prefix)
 
+
+def rsa_attack_files(workdir: str, challenge: str = "",
+                     pattern: str = DEFAULT_FLAG_RE, prefix: str = "",
