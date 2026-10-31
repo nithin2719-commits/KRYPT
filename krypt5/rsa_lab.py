@@ -577,3 +577,6 @@ def solve_rsa(text: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = "",
               allow_net: bool = True, workdir: str = None,
               time_budget: float = 25.0) -> Optional[tuple[str, str]]:
     """Parse RSA params out of text (+ PEM/cipher files in workdir) and run the
+    attack suite. Returns (flag, method) or None. The whole pass is bounded by
+    `time_budget` so a genuine (unfactorable) modulus can't stall the pipeline —
+    the fast attacks still all run; only the general factoring is time-capped."""
