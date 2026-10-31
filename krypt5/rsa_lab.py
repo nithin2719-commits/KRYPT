@@ -586,3 +586,6 @@ def solve_rsa(text: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = "",
         _load_cipher_files(workdir, b)
     if not b.has_rsa():
         return None
+    deadline = time.time() + time_budget if time_budget else 0.0
+    return _scan(_candidate_plaintexts(b, allow_net, deadline), pattern, prefix)
+
