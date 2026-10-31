@@ -574,3 +574,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
 
 
 def solve_rsa(text: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = "",
+              allow_net: bool = True, workdir: str = None,
+              time_budget: float = 25.0) -> Optional[tuple[str, str]]:
+    """Parse RSA params out of text (+ PEM/cipher files in workdir) and run the
