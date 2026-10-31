@@ -592,3 +592,6 @@ def solve_rsa(text: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = "",
 
 def rsa_attack_files(workdir: str, challenge: str = "",
                      pattern: str = DEFAULT_FLAG_RE, prefix: str = "",
+                     allow_net: bool = True,
+                     time_budget: float = 25.0) -> Optional[tuple[str, str]]:
+    """Gather challenge text + every text file in the workdir and run solve_rsa."""
