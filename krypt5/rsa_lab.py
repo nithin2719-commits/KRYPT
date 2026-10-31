@@ -565,3 +565,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
             return
         pq = factor(n, allow_net=allow_net, deadline=deadline)
         if pq:
+            p, q = pq
+            for e in b.es:
+                for c in cs:
