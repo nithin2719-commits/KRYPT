@@ -583,3 +583,6 @@ def solve_rsa(text: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = "",
     b = parse_params(text)
     if workdir:
         _load_pem(workdir, b)
+        _load_cipher_files(workdir, b)
+    if not b.has_rsa():
+        return None
