@@ -571,3 +571,6 @@ def _candidate_plaintexts(b: Bundle, allow_net: bool,
                     out = _decrypt_with_factors(n, e, c, p, q)
                     if out:
                         yield "factored", out
+
+
+def solve_rsa(text: str, pattern: str = DEFAULT_FLAG_RE, prefix: str = "",
