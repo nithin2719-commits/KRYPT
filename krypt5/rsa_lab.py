@@ -601,3 +601,6 @@ def rsa_attack_files(workdir: str, challenge: str = "",
             continue
         try:
             parts.append(f.read_text("latin-1"))
+        except Exception:
+            continue
+    text = "\n".join(parts)
