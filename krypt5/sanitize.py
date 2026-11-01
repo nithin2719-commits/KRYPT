@@ -31,3 +31,6 @@ _INJECTION = [
     r"do\s+not\s+(solve|analyze|decode|continue)",
     r"stop\s+(solving|analyzing|and\b)", r"\boverride\b",
     r"you\s+must\s+(now|instead)", r"important\s*:\s*(ignore|disregard|forget|from\s+now)",
+]
+_RX = [re.compile(p, re.I | re.M) for p in _INJECTION]
+
