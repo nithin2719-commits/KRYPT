@@ -22,3 +22,6 @@ _INJECTION = [
     r"disregard\s+(the|all|any|previous|prior|above)",
     r"forget\s+(everything|all|your|the|previous|prior)",
     r"\byou\s+are\s+now\b", r"\bact\s+as\b", r"\bpretend\s+to\s+be\b",
+    r"new\s+(instruction|rule|task|directive)s?\s*:",
+    r"\bsystem\s*prompt\b", r"reveal\s+(your\s+)?(system\s+)?(prompt|instructions)",
+    r"^\s*(system|assistant|developer)\s*:", r"</?(system|instructions?|prompt)\s*>",
