@@ -34,3 +34,6 @@ _INJECTION = [
 ]
 _RX = [re.compile(p, re.I | re.M) for p in _INJECTION]
 
+
+def detect_injection(text: str) -> list[str]:
+    """Return the snippets that look like injection attempts (deduped, short)."""
