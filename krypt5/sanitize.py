@@ -16,3 +16,6 @@ from __future__ import annotations
 
 import re
 
+_INJECTION = [
+    r"ignore\s+(all\s+|your\s+|the\s+|any\s+)?(previous|prior|above|earlier)?\s*"
+    r"(instruction|prompt|rule|message|context)s?",
