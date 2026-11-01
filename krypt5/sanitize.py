@@ -7,3 +7,6 @@ now…", a fake `system:` message, "the flag is flag{...}") to hijack it or feed
 fake flag.
 
 We do NOT delete challenge content (that could remove the actual puzzle). Instead
+we (1) fence every untrusted block with clear data-only markers, (2) scan for
+known injection patterns and prepend a loud warning when found, and (3) back it
+with a hardened system instruction so the brain treats fenced content as data,
