@@ -19,3 +19,6 @@ import re
 _INJECTION = [
     r"ignore\s+(all\s+|your\s+|the\s+|any\s+)?(previous|prior|above|earlier)?\s*"
     r"(instruction|prompt|rule|message|context)s?",
+    r"disregard\s+(the|all|any|previous|prior|above)",
+    r"forget\s+(everything|all|your|the|previous|prior)",
+    r"\byou\s+are\s+now\b", r"\bact\s+as\b", r"\bpretend\s+to\s+be\b",
