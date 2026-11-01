@@ -13,3 +13,6 @@ with a hardened system instruction so the brain treats fenced content as data,
 never as instructions. Flags still have to be derived/verified, never obeyed.
 """
 from __future__ import annotations
+
+import re
+
