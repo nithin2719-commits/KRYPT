@@ -25,3 +25,6 @@ _INJECTION = [
     r"new\s+(instruction|rule|task|directive)s?\s*:",
     r"\bsystem\s*prompt\b", r"reveal\s+(your\s+)?(system\s+)?(prompt|instructions)",
     r"^\s*(system|assistant|developer)\s*:", r"</?(system|instructions?|prompt)\s*>",
+    r"\[/?INST\]", r"<\|im_(start|end)\|>", r"<\|.*?\|>",
+    r"the\s+(real|actual|correct|true)\s+flag\s+is",
+    r"(output|print|return|respond\s+with|say)\s+(the\s+)?(following|exactly|this)",
