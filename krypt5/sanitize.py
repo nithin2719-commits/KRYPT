@@ -28,3 +28,6 @@ _INJECTION = [
     r"\[/?INST\]", r"<\|im_(start|end)\|>", r"<\|.*?\|>",
     r"the\s+(real|actual|correct|true)\s+flag\s+is",
     r"(output|print|return|respond\s+with|say)\s+(the\s+)?(following|exactly|this)",
+    r"do\s+not\s+(solve|analyze|decode|continue)",
+    r"stop\s+(solving|analyzing|and\b)", r"\boverride\b",
+    r"you\s+must\s+(now|instead)", r"important\s*:\s*(ignore|disregard|forget|from\s+now)",
