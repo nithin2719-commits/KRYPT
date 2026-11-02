@@ -49,3 +49,6 @@ def detect_injection(text: str) -> list[str]:
 
 
 def wrap_untrusted(text: str, label: str = "challenge") -> str:
+    """Fence untrusted content as data-only; warn if it carries injection."""
+    text = text or ""
+    L = label.upper()
