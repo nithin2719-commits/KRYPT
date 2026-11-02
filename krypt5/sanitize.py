@@ -46,3 +46,6 @@ def detect_injection(text: str) -> list[str]:
             if len(hits) >= 6:
                 return hits
     return hits
+
+
+def wrap_untrusted(text: str, label: str = "challenge") -> str:
