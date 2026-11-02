@@ -40,3 +40,6 @@ def detect_injection(text: str) -> list[str]:
     hits = []
     for rx in _RX:
         for m in rx.finditer(text or ""):
+            s = m.group(0).strip()[:60]
+            if s and s.lower() not in (h.lower() for h in hits):
+                hits.append(s)
