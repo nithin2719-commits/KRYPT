@@ -43,3 +43,6 @@ def detect_injection(text: str) -> list[str]:
             s = m.group(0).strip()[:60]
             if s and s.lower() not in (h.lower() for h in hits):
                 hits.append(s)
+            if len(hits) >= 6:
+                return hits
+    return hits
