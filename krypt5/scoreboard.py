@@ -28,3 +28,6 @@ class Challenge:
     files: list[str] = field(default_factory=list)
     connection_info: str = ""
     solved: bool = False
+
+
+class CTFdAdapter:
