@@ -22,3 +22,6 @@ from .policy import assert_fairplay, scrub_detail
 class Challenge:
     id: int
     name: str
+    category: str
+    value: int = 0
+    description: str = ""
