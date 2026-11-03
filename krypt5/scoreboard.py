@@ -7,3 +7,6 @@ fair-play gate, so hint/unlock endpoints are refused. The User-Agent is a generi
 "KRYPT" — no personal info ever leaves the box.
 """
 from __future__ import annotations
+
+import os
+import re
