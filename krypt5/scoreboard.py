@@ -34,3 +34,6 @@ class CTFdAdapter:
     name = "ctfd"
 
     def __init__(self, base: str, token: str = None, cookie: str = None):
+        self.base = base.rstrip("/")
+        self.s = requests.Session()
+        self.s.headers["User-Agent"] = "KRYPT"
