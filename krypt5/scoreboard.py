@@ -1,3 +1,6 @@
 """Platform adapters — fetch challenges, download files, submit flags.
 
 CTFd is implemented (by far the most common platform); a generic probe detects
+it. Auth is a CTFd **API token** (Authorization: Token …, no CSRF needed) or a
+session cookie (CSRF nonce fetched from the page). Every request goes through the
+fair-play gate, so hint/unlock endpoints are refused. The User-Agent is a generic
