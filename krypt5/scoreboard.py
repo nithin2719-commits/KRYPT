@@ -13,3 +13,6 @@ import re
 from dataclasses import dataclass, field
 from typing import Optional
 
+import requests
+
+from .policy import assert_fairplay, scrub_detail
