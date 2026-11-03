@@ -19,3 +19,6 @@ from .policy import assert_fairplay, scrub_detail
 
 
 @dataclass
+class Challenge:
+    id: int
+    name: str
