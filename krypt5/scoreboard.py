@@ -25,3 +25,6 @@ class Challenge:
     category: str
     value: int = 0
     description: str = ""
+    files: list[str] = field(default_factory=list)
+    connection_info: str = ""
+    solved: bool = False
