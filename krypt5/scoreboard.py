@@ -31,3 +31,6 @@ class Challenge:
 
 
 class CTFdAdapter:
+    name = "ctfd"
+
+    def __init__(self, base: str, token: str = None, cookie: str = None):
