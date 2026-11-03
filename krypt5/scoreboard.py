@@ -16,3 +16,6 @@ from typing import Optional
 import requests
 
 from .policy import assert_fairplay, scrub_detail
+
+
+@dataclass
