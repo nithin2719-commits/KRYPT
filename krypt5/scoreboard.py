@@ -37,3 +37,6 @@ class CTFdAdapter:
         self.base = base.rstrip("/")
         self.s = requests.Session()
         self.s.headers["User-Agent"] = "KRYPT"
+        self.s.headers["Accept"] = "application/json"
+        if token:
+            self.s.headers["Authorization"] = f"Token {token}"
