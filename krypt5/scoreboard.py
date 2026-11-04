@@ -49,3 +49,6 @@ class CTFdAdapter:
     def _fetch_csrf(self):
         try:
             assert_fairplay(self.base + "/")
+            r = self.s.get(self.base + "/", timeout=20)
+            m = re.search(r"['\"]csrfNonce['\"]\s*:\s*['\"]([0-9a-fA-F]+)['\"]", r.text)
+            if m:
