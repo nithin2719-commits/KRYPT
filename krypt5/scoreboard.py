@@ -52,3 +52,6 @@ class CTFdAdapter:
             r = self.s.get(self.base + "/", timeout=20)
             m = re.search(r"['\"]csrfNonce['\"]\s*:\s*['\"]([0-9a-fA-F]+)['\"]", r.text)
             if m:
+                self._csrf = m.group(1)
+                self.s.headers["CSRF-Token"] = self._csrf
+        except Exception:
