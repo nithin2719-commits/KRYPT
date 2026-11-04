@@ -61,3 +61,6 @@ class CTFdAdapter:
         url = self.base + path
         assert_fairplay(url)
         r = self.s.get(url, timeout=30)
+        r.raise_for_status()
+        return r.json()
+
