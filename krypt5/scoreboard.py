@@ -43,3 +43,6 @@ class CTFdAdapter:
         if cookie:
             self.s.headers["Cookie"] = cookie
         self._csrf = None
+        if cookie and not token:
+            self._fetch_csrf()
+
