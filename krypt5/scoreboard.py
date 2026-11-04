@@ -64,3 +64,6 @@ class CTFdAdapter:
         r.raise_for_status()
         return r.json()
 
+    def whoami(self) -> str:
+        try:
+            return (self._get("/api/v1/users/me").get("data") or {}).get("name", "?")
