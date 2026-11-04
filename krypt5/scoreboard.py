@@ -40,3 +40,6 @@ class CTFdAdapter:
         self.s.headers["Accept"] = "application/json"
         if token:
             self.s.headers["Authorization"] = f"Token {token}"
+        if cookie:
+            self.s.headers["Cookie"] = cookie
+        self._csrf = None
