@@ -55,3 +55,6 @@ class CTFdAdapter:
                 self._csrf = m.group(1)
                 self.s.headers["CSRF-Token"] = self._csrf
         except Exception:
+            pass
+
+    def _get(self, path: str) -> dict:
