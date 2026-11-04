@@ -58,3 +58,6 @@ class CTFdAdapter:
             pass
 
     def _get(self, path: str) -> dict:
+        url = self.base + path
+        assert_fairplay(url)
+        r = self.s.get(url, timeout=30)
