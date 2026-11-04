@@ -67,3 +67,6 @@ class CTFdAdapter:
     def whoami(self) -> str:
         try:
             return (self._get("/api/v1/users/me").get("data") or {}).get("name", "?")
+        except Exception:
+            return "?"
+
