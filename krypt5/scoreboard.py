@@ -70,3 +70,6 @@ class CTFdAdapter:
         except Exception:
             return "?"
 
+    def challenges(self) -> list[Challenge]:
+        data = self._get("/api/v1/challenges").get("data") or []
+        out = []
