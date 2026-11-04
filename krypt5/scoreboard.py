@@ -46,3 +46,6 @@ class CTFdAdapter:
         if cookie and not token:
             self._fetch_csrf()
 
+    def _fetch_csrf(self):
+        try:
+            assert_fairplay(self.base + "/")
