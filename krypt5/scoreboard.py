@@ -73,3 +73,6 @@ class CTFdAdapter:
     def challenges(self) -> list[Challenge]:
         data = self._get("/api/v1/challenges").get("data") or []
         out = []
+        for c in data:
+            out.append(Challenge(
+                id=c.get("id"), name=c.get("name", ""), category=c.get("category", ""),
