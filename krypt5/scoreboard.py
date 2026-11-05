@@ -94,3 +94,6 @@ class CTFdAdapter:
         assert_fairplay(file_url)
         try:
             r = self.s.get(file_url, timeout=120)
+            r.raise_for_status()
+            with open(dest, "wb") as fh:
+                fh.write(r.content)
