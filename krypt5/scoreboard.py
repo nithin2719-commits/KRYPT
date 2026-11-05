@@ -76,3 +76,6 @@ class CTFdAdapter:
         for c in data:
             out.append(Challenge(
                 id=c.get("id"), name=c.get("name", ""), category=c.get("category", ""),
+                value=c.get("value", 0) or 0,
+                solved=bool(c.get("solved_by_me")) or c.get("solved_by_me") == "solved"))
+        return out
