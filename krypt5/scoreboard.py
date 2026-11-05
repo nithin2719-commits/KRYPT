@@ -91,3 +91,6 @@ class CTFdAdapter:
             solved=False)
 
     def download(self, file_url: str, dest: str) -> bool:
+        assert_fairplay(file_url)
+        try:
+            r = self.s.get(file_url, timeout=120)
