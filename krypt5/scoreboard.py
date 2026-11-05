@@ -88,3 +88,6 @@ class CTFdAdapter:
             id=d.get("id", cid), name=d.get("name", ""), category=d.get("category", ""),
             value=d.get("value", 0) or 0, description=d.get("description", "") or "",
             files=files, connection_info=d.get("connection_info", "") or "",
+            solved=False)
+
+    def download(self, file_url: str, dest: str) -> bool:
