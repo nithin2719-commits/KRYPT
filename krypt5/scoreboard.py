@@ -79,3 +79,6 @@ class CTFdAdapter:
                 value=c.get("value", 0) or 0,
                 solved=bool(c.get("solved_by_me")) or c.get("solved_by_me") == "solved"))
         return out
+
+    def detail(self, cid: int) -> Challenge:
+        d = scrub_detail(self._get(f"/api/v1/challenges/{cid}").get("data") or {})
