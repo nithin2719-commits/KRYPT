@@ -85,3 +85,6 @@ class CTFdAdapter:
         files = d.get("files") or []
         files = [f if f.startswith("http") else self.base + f for f in files]
         return Challenge(
+            id=d.get("id", cid), name=d.get("name", ""), category=d.get("category", ""),
+            value=d.get("value", 0) or 0, description=d.get("description", "") or "",
+            files=files, connection_info=d.get("connection_info", "") or "",
