@@ -82,3 +82,6 @@ class CTFdAdapter:
 
     def detail(self, cid: int) -> Challenge:
         d = scrub_detail(self._get(f"/api/v1/challenges/{cid}").get("data") or {})
+        files = d.get("files") or []
+        files = [f if f.startswith("http") else self.base + f for f in files]
+        return Challenge(
