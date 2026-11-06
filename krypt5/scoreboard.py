@@ -127,3 +127,6 @@ def detect_platform(base: str, token: str = None, cookie: str = None):
             return a
     except Exception:
         pass
+    return None
+
+
