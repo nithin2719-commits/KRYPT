@@ -97,3 +97,6 @@ class CTFdAdapter:
             r.raise_for_status()
             with open(dest, "wb") as fh:
                 fh.write(r.content)
+            return True
+        except Exception:
+            return False
