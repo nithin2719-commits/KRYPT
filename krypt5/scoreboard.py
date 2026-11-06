@@ -106,3 +106,6 @@ class CTFdAdapter:
         url = self.base + "/api/v1/challenges/attempt"
         assert_fairplay(url, "POST")
         try:
+            r = self.s.post(url, json={"challenge_id": cid, "submission": flag}, timeout=30)
+            if r.status_code == 429:
+                return "ratelimited"
