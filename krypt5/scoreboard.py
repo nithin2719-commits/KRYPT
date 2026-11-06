@@ -112,3 +112,6 @@ class CTFdAdapter:
             return ((r.json().get("data") or {}).get("status") or "error").lower()
         except Exception as e:
             return f"error:{str(e)[:40]}"
+
+
+def detect_platform(base: str, token: str = None, cookie: str = None):
