@@ -130,3 +130,6 @@ def detect_platform(base: str, token: str = None, cookie: str = None):
     return None
 
 
+def load_creds() -> dict:
+    """CTF creds from env or ~/.config/krypt/campaign.env (CTFD_URL/CTFD_TOKEN/CTF_COOKIE)."""
+    from .config import getkey
