@@ -124,3 +124,6 @@ def detect_platform(base: str, token: str = None, cookie: str = None):
         r = a.s.get(base + "/api/v1/challenges", timeout=20)
         if r.status_code in (200, 403) and "application/json" in r.headers.get("content-type", ""):
             # 403 = auth needed but endpoint exists (CTFd); 200 = open
+            return a
+    except Exception:
+        pass
