@@ -115,3 +115,6 @@ class CTFdAdapter:
 
 
 def detect_platform(base: str, token: str = None, cookie: str = None):
+    """Return a working adapter for the URL, or None."""
+    base = base.rstrip("/")
+    # CTFd exposes /api/v1/challenges
