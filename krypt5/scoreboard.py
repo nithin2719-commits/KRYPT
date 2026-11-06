@@ -100,3 +100,6 @@ class CTFdAdapter:
             return True
         except Exception:
             return False
+
+    def submit(self, cid: int, flag: str) -> str:
+        """Return 'correct' | 'incorrect' | 'already_solved' | 'ratelimited' | 'error'."""
