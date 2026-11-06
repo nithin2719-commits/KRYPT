@@ -118,3 +118,6 @@ def detect_platform(base: str, token: str = None, cookie: str = None):
     """Return a working adapter for the URL, or None."""
     base = base.rstrip("/")
     # CTFd exposes /api/v1/challenges
+    try:
+        a = CTFdAdapter(base, token, cookie)
+        assert_fairplay(base + "/api/v1/challenges")
