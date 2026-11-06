@@ -109,3 +109,6 @@ class CTFdAdapter:
             r = self.s.post(url, json={"challenge_id": cid, "submission": flag}, timeout=30)
             if r.status_code == 429:
                 return "ratelimited"
+            return ((r.json().get("data") or {}).get("status") or "error").lower()
+        except Exception as e:
+            return f"error:{str(e)[:40]}"
