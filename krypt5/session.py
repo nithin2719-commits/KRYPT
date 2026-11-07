@@ -16,3 +16,6 @@ TEXT_EXT = {".txt", ".md", ".py", ".c", ".cpp", ".h", ".js", ".ts", ".java",
             ".go", ".rs", ".sh", ".asm", ".s", ".html", ".xml", ".json", ".yaml",
             ".yml", ".toml", ".ini", ".cfg", ".log", ".csv", ".sql", ".php",
             ".rb", ".pl", ".lua", ".dockerfile", ".env", ".pem", ".crt"}
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"}
+MAX_TEXT = 60_000  # chars of a text file to inline
+
