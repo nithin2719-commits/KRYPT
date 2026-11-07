@@ -10,3 +10,6 @@ from __future__ import annotations
 import base64
 import mimetypes
 from dataclasses import dataclass, field
+from pathlib import Path
+
+TEXT_EXT = {".txt", ".md", ".py", ".c", ".cpp", ".h", ".js", ".ts", ".java",
