@@ -136,3 +136,5 @@ def load_creds() -> dict:
     return {
         "url": getkey("CTFD_URL", "CTF_URL"),
         "token": getkey("CTFD_TOKEN", "CTF_TOKEN"),
+        "cookie": getkey("CTF_COOKIE", "CTFD_COOKIE"),
+    }
