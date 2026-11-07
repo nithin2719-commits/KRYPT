@@ -22,3 +22,6 @@ MAX_TEXT = 60_000  # chars of a text file to inline
 
 @dataclass
 class Attachment:
+    kind: str   # "text" | "image" | "binary"
+    name: str
+    block: dict  # OpenAI content block
