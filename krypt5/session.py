@@ -4,3 +4,6 @@ The Conversation is the single source of truth the Router replays to whichever
 brain is alive. Attachments you add with `/add` or `/img` ride along with your
 next message as OpenAI-format content blocks (text for files, base64 image_url
 for pictures), so a vision-capable brain can see them.
+"""
+from __future__ import annotations
+
