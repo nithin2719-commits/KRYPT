@@ -7,3 +7,6 @@ for pictures), so a vision-capable brain can see them.
 """
 from __future__ import annotations
 
+import base64
+import mimetypes
+from dataclasses import dataclass, field
