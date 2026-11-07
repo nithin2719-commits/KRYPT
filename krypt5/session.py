@@ -19,3 +19,6 @@ TEXT_EXT = {".txt", ".md", ".py", ".c", ".cpp", ".h", ".js", ".ts", ".java",
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"}
 MAX_TEXT = 60_000  # chars of a text file to inline
 
+
+@dataclass
+class Attachment:
