@@ -55,3 +55,6 @@ class Conversation:
         if not is_text:
             # sniff: treat as text if it decodes cleanly and is mostly printable
             try:
+                sample = raw[:4096].decode("utf-8")
+                printable = sum(c.isprintable() or c in "\n\r\t" for c in sample)
+                is_text = printable / max(len(sample), 1) > 0.9
