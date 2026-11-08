@@ -43,3 +43,6 @@ class Conversation:
     def add_file(self, path: str) -> str:
         p = Path(path).expanduser()
         if not p.exists():
+            return f"no such file: {p}"
+        ext = p.suffix.lower()
+        if ext in IMAGE_EXT:
