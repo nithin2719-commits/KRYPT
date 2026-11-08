@@ -40,3 +40,6 @@ class Conversation:
         out.extend(self.messages)
         return out
 
+    def add_file(self, path: str) -> str:
+        p = Path(path).expanduser()
+        if not p.exists():
