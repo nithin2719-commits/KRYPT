@@ -61,3 +61,6 @@ class Conversation:
             except UnicodeDecodeError:
                 is_text = False
         if is_text:
+            from . import sanitize
+            text = raw.decode("utf-8", "replace")
+            truncated = ""
