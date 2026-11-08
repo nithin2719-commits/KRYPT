@@ -64,3 +64,6 @@ class Conversation:
             from . import sanitize
             text = raw.decode("utf-8", "replace")
             truncated = ""
+            if len(text) > MAX_TEXT:
+                text = text[:MAX_TEXT]
+                truncated = f"\n…[truncated at {MAX_TEXT} chars]"
