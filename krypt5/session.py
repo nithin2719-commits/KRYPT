@@ -52,3 +52,6 @@ class Conversation:
         except Exception as e:
             return f"cannot read {p.name}: {e}"
         is_text = ext in TEXT_EXT
+        if not is_text:
+            # sniff: treat as text if it decodes cleanly and is mostly printable
+            try:
