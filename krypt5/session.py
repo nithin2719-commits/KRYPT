@@ -28,3 +28,6 @@ class Attachment:
 
 
 @dataclass
+class Conversation:
+    system: str = ""
+    messages: list[dict] = field(default_factory=list)
