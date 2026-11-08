@@ -46,3 +46,6 @@ class Conversation:
             return f"no such file: {p}"
         ext = p.suffix.lower()
         if ext in IMAGE_EXT:
+            return self.add_image(str(p))
+        try:
+            raw = p.read_bytes()
