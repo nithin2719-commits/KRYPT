@@ -49,3 +49,6 @@ class Conversation:
             return self.add_image(str(p))
         try:
             raw = p.read_bytes()
+        except Exception as e:
+            return f"cannot read {p.name}: {e}"
+        is_text = ext in TEXT_EXT
