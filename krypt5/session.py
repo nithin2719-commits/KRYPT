@@ -25,3 +25,6 @@ class Attachment:
     kind: str   # "text" | "image" | "binary"
     name: str
     block: dict  # OpenAI content block
+
+
+@dataclass
