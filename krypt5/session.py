@@ -31,3 +31,6 @@ class Attachment:
 class Conversation:
     system: str = ""
     messages: list[dict] = field(default_factory=list)
+    pending: list[Attachment] = field(default_factory=list)
+
+    def to_messages(self) -> list[dict]:
