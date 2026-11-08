@@ -34,3 +34,6 @@ class Conversation:
     pending: list[Attachment] = field(default_factory=list)
 
     def to_messages(self) -> list[dict]:
+        out = []
+        if self.system:
+            out.append({"role": "system", "content": self.system})
