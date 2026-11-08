@@ -37,3 +37,6 @@ class Conversation:
         out = []
         if self.system:
             out.append({"role": "system", "content": self.system})
+        out.extend(self.messages)
+        return out
+
