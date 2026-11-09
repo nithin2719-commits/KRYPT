@@ -73,3 +73,6 @@ class Conversation:
             return f"attached text file {p.name} ({len(raw)} bytes)"
         # binary: give the brain a path + hexdump preview rather than raw bytes
         preview = raw[:256]
+        hexdump = " ".join(f"{b:02x}" for b in preview)
+        block = {"type": "text",
+                 "text": (f"===== BINARY FILE: {p.name} ({len(raw)} bytes) at {p} =====\n"
