@@ -70,3 +70,6 @@ class Conversation:
             block = {"type": "text",
                      "text": f"file {p.name}:\n" + sanitize.wrap_untrusted(text + truncated, f"file {p.name}")}
             self.pending.append(Attachment("text", p.name, block))
+            return f"attached text file {p.name} ({len(raw)} bytes)"
+        # binary: give the brain a path + hexdump preview rather than raw bytes
+        preview = raw[:256]
