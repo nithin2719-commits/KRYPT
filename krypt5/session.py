@@ -67,3 +67,6 @@ class Conversation:
             if len(text) > MAX_TEXT:
                 text = text[:MAX_TEXT]
                 truncated = f"\n…[truncated at {MAX_TEXT} chars]"
+            block = {"type": "text",
+                     "text": f"file {p.name}:\n" + sanitize.wrap_untrusted(text + truncated, f"file {p.name}")}
+            self.pending.append(Attachment("text", p.name, block))
