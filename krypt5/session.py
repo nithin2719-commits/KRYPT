@@ -79,3 +79,6 @@ class Conversation:
                           f"first 256 bytes (hex):\n{hexdump}\n"
                           f"Use shell/python tools on the path above to analyse it.")}
         self.pending.append(Attachment("binary", p.name, block))
+        return f"attached binary file {p.name} ({len(raw)} bytes) — path given to brain"
+
+    def add_image(self, path: str) -> str:
