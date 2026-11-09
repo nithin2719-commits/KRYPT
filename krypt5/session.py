@@ -91,3 +91,6 @@ class Conversation:
             return f"cannot read {p.name}: {e}"
         mime = mimetypes.guess_type(str(p))[0] or "image/png"
         b64 = base64.b64encode(raw).decode()
+        block = {"type": "image_url",
+                 "image_url": {"url": f"data:{mime};base64,{b64}"}}
+        self.pending.append(Attachment("image", p.name, block))
