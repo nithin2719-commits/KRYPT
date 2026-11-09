@@ -76,3 +76,6 @@ class Conversation:
         hexdump = " ".join(f"{b:02x}" for b in preview)
         block = {"type": "text",
                  "text": (f"===== BINARY FILE: {p.name} ({len(raw)} bytes) at {p} =====\n"
+                          f"first 256 bytes (hex):\n{hexdump}\n"
+                          f"Use shell/python tools on the path above to analyse it.")}
+        self.pending.append(Attachment("binary", p.name, block))
