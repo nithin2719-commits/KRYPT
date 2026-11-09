@@ -85,3 +85,6 @@ class Conversation:
         p = Path(path).expanduser()
         if not p.exists():
             return f"no such file: {p}"
+        try:
+            raw = p.read_bytes()
+        except Exception as e:
