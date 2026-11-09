@@ -88,3 +88,6 @@ class Conversation:
         try:
             raw = p.read_bytes()
         except Exception as e:
+            return f"cannot read {p.name}: {e}"
+        mime = mimetypes.guess_type(str(p))[0] or "image/png"
+        b64 = base64.b64encode(raw).decode()
