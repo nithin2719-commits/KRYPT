@@ -82,3 +82,6 @@ class Conversation:
         return f"attached binary file {p.name} ({len(raw)} bytes) — path given to brain"
 
     def add_image(self, path: str) -> str:
+        p = Path(path).expanduser()
+        if not p.exists():
+            return f"no such file: {p}"
