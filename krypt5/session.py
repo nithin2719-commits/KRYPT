@@ -94,3 +94,6 @@ class Conversation:
         block = {"type": "image_url",
                  "image_url": {"url": f"data:{mime};base64,{b64}"}}
         self.pending.append(Attachment("image", p.name, block))
+        return f"attached image {p.name} ({len(raw)} bytes) — needs a vision brain"
+
+    def user(self, text: str):
