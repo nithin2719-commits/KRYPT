@@ -109,3 +109,6 @@ class Conversation:
 
     def assistant(self, text: str):
         self.messages.append({"role": "assistant", "content": text})
+
+    def reset(self):
+        self.messages.clear()
