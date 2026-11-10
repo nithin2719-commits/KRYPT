@@ -106,3 +106,6 @@ class Conversation:
             self.pending.clear()
         else:
             self.messages.append({"role": "user", "content": text})
+
+    def assistant(self, text: str):
+        self.messages.append({"role": "assistant", "content": text})
