@@ -103,3 +103,6 @@ class Conversation:
             if text:
                 blocks.insert(0, {"type": "text", "text": text})
             self.messages.append({"role": "user", "content": blocks})
+            self.pending.clear()
+        else:
+            self.messages.append({"role": "user", "content": text})
