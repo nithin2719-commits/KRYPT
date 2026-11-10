@@ -97,3 +97,6 @@ class Conversation:
         return f"attached image {p.name} ({len(raw)} bytes) — needs a vision brain"
 
     def user(self, text: str):
+        """Append a user turn, folding in any pending attachments as blocks."""
+        if self.pending:
+            blocks = [a.block for a in self.pending]
