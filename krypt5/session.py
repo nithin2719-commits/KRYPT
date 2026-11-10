@@ -112,3 +112,4 @@ class Conversation:
 
     def reset(self):
         self.messages.clear()
+        self.pending.clear()
