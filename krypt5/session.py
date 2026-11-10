@@ -100,3 +100,6 @@ class Conversation:
         """Append a user turn, folding in any pending attachments as blocks."""
         if self.pending:
             blocks = [a.block for a in self.pending]
+            if text:
+                blocks.insert(0, {"type": "text", "text": text})
+            self.messages.append({"role": "user", "content": blocks})
