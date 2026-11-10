@@ -13,3 +13,6 @@ from pathlib import Path
 
 # Default flag shape: prefix{...}. Covers flag{}, CSSA{}, picoCTF{}, etc.
 DEFAULT_FLAG_RE = r"[A-Za-z0-9_]{2,}\{[^}\r\n]{1,160}\}"
+
+_DANGER = [
+    r"rm\s+-rf?\s+(/|~|\$HOME|/\*|\.\s*$)",
