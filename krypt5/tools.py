@@ -52,3 +52,6 @@ def run_shell(cmd: str, workdir: str, timeout: int = 40) -> str:
         return f"[timeout after {timeout}s]"
     except Exception as e:
         return f"[exec error: {e}]"
+    out = (p.stdout or "") + (("\n[stderr]\n" + p.stderr) if p.stderr.strip() else "")
+    if p.returncode != 0 and not out.strip():
+        out = f"[exit {p.returncode}, no output]"
