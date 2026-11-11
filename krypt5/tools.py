@@ -46,3 +46,6 @@ def run_shell(cmd: str, workdir: str, timeout: int = 40) -> str:
     if bad:
         return bad
     try:
+        p = subprocess.run(["bash", "-c", cmd], cwd=workdir, capture_output=True,
+                           text=True, timeout=timeout, errors="replace")
+    except subprocess.TimeoutExpired:
