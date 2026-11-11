@@ -22,3 +22,6 @@ _DANGER = [
     r"\bchmod\s+-R\s+0*7*\s+/\b",
     r"/dev/(sd|nvme|mmcblk)",
     r"\b(curl|wget)\b[^\n]*\|\s*(ba)?sh",   # pipe-to-shell from the net
+]
+_DANGER_RE = [re.compile(p, re.I) for p in _DANGER]
+
