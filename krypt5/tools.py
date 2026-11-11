@@ -19,3 +19,6 @@ _DANGER = [
     r"\bmkfs\b", r"\bdd\b[^|]*of=/dev/", r">\s*/dev/sd",
     r":\(\)\s*\{.*\};:",            # fork bomb
     r"\b(shutdown|reboot|halt|poweroff)\b",
+    r"\bchmod\s+-R\s+0*7*\s+/\b",
+    r"/dev/(sd|nvme|mmcblk)",
+    r"\b(curl|wget)\b[^\n]*\|\s*(ba)?sh",   # pipe-to-shell from the net
