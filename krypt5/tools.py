@@ -31,3 +31,6 @@ MAX_OUT = 8000  # chars of tool output fed back to the brain
 def is_dangerous(cmd: str) -> str | None:
     for rx in _DANGER_RE:
         if rx.search(cmd):
+            return f"refused: command matches a destructive pattern ({rx.pattern})"
+    return None
+
