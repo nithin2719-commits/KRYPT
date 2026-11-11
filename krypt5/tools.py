@@ -34,3 +34,6 @@ def is_dangerous(cmd: str) -> str | None:
             return f"refused: command matches a destructive pattern ({rx.pattern})"
     return None
 
+
+def _cap(s: str) -> str:
+    if len(s) > MAX_OUT:
