@@ -43,3 +43,6 @@ def _cap(s: str) -> str:
 
 def run_shell(cmd: str, workdir: str, timeout: int = 40) -> str:
     bad = is_dangerous(cmd)
+    if bad:
+        return bad
+    try:
