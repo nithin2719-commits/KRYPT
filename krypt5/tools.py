@@ -40,3 +40,6 @@ def _cap(s: str) -> str:
         return s[:MAX_OUT] + f"\n…[output truncated at {MAX_OUT} chars]"
     return s
 
+
+def run_shell(cmd: str, workdir: str, timeout: int = 40) -> str:
+    bad = is_dangerous(cmd)
