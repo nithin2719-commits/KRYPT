@@ -25,3 +25,6 @@ _DANGER = [
 ]
 _DANGER_RE = [re.compile(p, re.I) for p in _DANGER]
 
+MAX_OUT = 8000  # chars of tool output fed back to the brain
+
+
