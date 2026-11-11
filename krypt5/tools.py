@@ -37,3 +37,6 @@ def is_dangerous(cmd: str) -> str | None:
 
 def _cap(s: str) -> str:
     if len(s) > MAX_OUT:
+        return s[:MAX_OUT] + f"\n…[output truncated at {MAX_OUT} chars]"
+    return s
+
