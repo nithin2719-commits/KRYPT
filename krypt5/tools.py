@@ -70,3 +70,6 @@ def run_python(code: str, workdir: str, timeout: int = 40) -> str:
     return _cap(out.strip() or "[no output]")
 
 
+_PLACEHOLDER = re.compile(
+    r"^(x+|\.+|_+|reference|flag|redacted|redact|your[_-]?flag?|example|placeholder|"
+    r"answer|the[_-]?flag|secret|key|value|name|input|data|todo|changeme|xxx+|"
