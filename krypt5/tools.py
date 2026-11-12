@@ -61,3 +61,6 @@ def run_shell(cmd: str, workdir: str, timeout: int = 40) -> str:
 def run_python(code: str, workdir: str, timeout: int = 40) -> str:
     try:
         p = subprocess.run(["python3", "-I", "-c", code], cwd=workdir,
+                           capture_output=True, text=True, timeout=timeout, errors="replace")
+    except subprocess.TimeoutExpired:
+        return f"[timeout after {timeout}s]"
