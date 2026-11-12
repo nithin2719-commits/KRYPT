@@ -82,3 +82,6 @@ _SELF_DECOY = re.compile(
     r"(not[_\s-]?(the[_\s-]?)?(real|right|it)|isnt[_\s-]?it|is[_\s-]?not[_\s-]?(it|real)|"
     r"keep[_\s-]?(looking|trying|going)|try[_\s-]?again|wrong[_\s-]?(flag|way)|"
     r"fake[_\s-]?flag|decoy|not[_\s-]?a[_\s-]?flag|nice[_\s-]?try|almost|nope|"
+    r"haha|gotcha|troll|bait)", re.I)
+
+
