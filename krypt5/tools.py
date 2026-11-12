@@ -58,3 +58,6 @@ def run_shell(cmd: str, workdir: str, timeout: int = 40) -> str:
     return _cap(out.strip() or "[no output]")
 
 
+def run_python(code: str, workdir: str, timeout: int = 40) -> str:
+    try:
+        p = subprocess.run(["python3", "-I", "-c", code], cwd=workdir,
