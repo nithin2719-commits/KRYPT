@@ -67,3 +67,6 @@ def run_python(code: str, workdir: str, timeout: int = 40) -> str:
     except Exception as e:
         return f"[exec error: {e}]"
     out = (p.stdout or "") + (("\n[stderr]\n" + p.stderr) if p.stderr.strip() else "")
+    return _cap(out.strip() or "[no output]")
+
+
