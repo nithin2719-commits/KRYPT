@@ -73,3 +73,6 @@ def run_python(code: str, workdir: str, timeout: int = 40) -> str:
 _PLACEHOLDER = re.compile(
     r"^(x+|\.+|_+|reference|flag|redacted|redact|your[_-]?flag?|example|placeholder|"
     r"answer|the[_-]?flag|secret|key|value|name|input|data|todo|changeme|xxx+|"
+    r"\.\.\.|\?+|format|sample)$", re.I)
+
+
