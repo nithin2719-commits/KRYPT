@@ -64,3 +64,6 @@ def run_python(code: str, workdir: str, timeout: int = 40) -> str:
                            capture_output=True, text=True, timeout=timeout, errors="replace")
     except subprocess.TimeoutExpired:
         return f"[timeout after {timeout}s]"
+    except Exception as e:
+        return f"[exec error: {e}]"
+    out = (p.stdout or "") + (("\n[stderr]\n" + p.stderr) if p.stderr.strip() else "")
