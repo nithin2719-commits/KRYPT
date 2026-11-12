@@ -55,3 +55,6 @@ def run_shell(cmd: str, workdir: str, timeout: int = 40) -> str:
     out = (p.stdout or "") + (("\n[stderr]\n" + p.stderr) if p.stderr.strip() else "")
     if p.returncode != 0 and not out.strip():
         out = f"[exit {p.returncode}, no output]"
+    return _cap(out.strip() or "[no output]")
+
+
