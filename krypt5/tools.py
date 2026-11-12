@@ -79,3 +79,6 @@ _PLACEHOLDER = re.compile(
 # a flag whose OWN inner text announces it is fake — challenges love planting
 # CTF{NOT_THE_REAL_FLAG_KEEP_LOOKING}, flag{this_is_not_it}, flag{try_again}, …
 _SELF_DECOY = re.compile(
+    r"(not[_\s-]?(the[_\s-]?)?(real|right|it)|isnt[_\s-]?it|is[_\s-]?not[_\s-]?(it|real)|"
+    r"keep[_\s-]?(looking|trying|going)|try[_\s-]?again|wrong[_\s-]?(flag|way)|"
+    r"fake[_\s-]?flag|decoy|not[_\s-]?a[_\s-]?flag|nice[_\s-]?try|almost|nope|"
