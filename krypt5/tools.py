@@ -76,3 +76,6 @@ _PLACEHOLDER = re.compile(
     r"\.\.\.|\?+|format|sample)$", re.I)
 
 
+# a flag whose OWN inner text announces it is fake — challenges love planting
+# CTF{NOT_THE_REAL_FLAG_KEEP_LOOKING}, flag{this_is_not_it}, flag{try_again}, …
+_SELF_DECOY = re.compile(
