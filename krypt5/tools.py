@@ -118,3 +118,6 @@ def is_wellformed_flag(flag: str) -> bool:
     if not (1 <= len(inner) <= 160):
         return False
     if any(ord(c) < 33 or ord(c) > 126 for c in inner):   # space/control/non-ascii
+        return False
+    wordish = sum(c.isalnum() or c in "_-" for c in inner)
+    return wordish >= 0.5 * len(inner) and any(c.isalnum() for c in inner)
