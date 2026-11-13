@@ -85,3 +85,6 @@ _SELF_DECOY = re.compile(
     r"haha|gotcha|troll|bait)", re.I)
 
 
+def is_self_labeled_decoy(flag: str) -> bool:
+    """True if the flag's inner text says it is fake (CTF{NOT_THE_REAL_FLAG_…})."""
+    try:
