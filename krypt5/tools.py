@@ -88,3 +88,6 @@ _SELF_DECOY = re.compile(
 def is_self_labeled_decoy(flag: str) -> bool:
     """True if the flag's inner text says it is fake (CTF{NOT_THE_REAL_FLAG_…})."""
     try:
+        inner = flag[flag.index("{") + 1:flag.rindex("}")]
+    except ValueError:
+        return False
