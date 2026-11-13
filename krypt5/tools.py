@@ -109,3 +109,6 @@ def is_placeholder_flag(flag: str) -> bool:
 def is_wellformed_flag(flag: str) -> bool:
     """A real CTF flag's inner text is clean printable ASCII with no spaces, control
     bytes or non-ASCII. The loose `word{...}` regex otherwise accepts binary garbage
+    (`nH{^HW\\ufffd…}` from a PDF/PNG/zip) and code (`Point{int x; int y;}`) — this
+    gate rejects both while keeping normal flags, even oddly-punctuated ones."""
+    try:
