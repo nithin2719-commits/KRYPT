@@ -121,3 +121,6 @@ def is_wellformed_flag(flag: str) -> bool:
         return False
     wordish = sum(c.isalnum() or c in "_-" for c in inner)
     return wordish >= 0.5 * len(inner) and any(c.isalnum() for c in inner)
+
+
+def extract_flags(text: str, pattern: str = DEFAULT_FLAG_RE) -> list[str]:
