@@ -94,3 +94,6 @@ def is_self_labeled_decoy(flag: str) -> bool:
     return bool(_SELF_DECOY.search(inner))
 
 
+def is_placeholder_flag(flag: str) -> bool:
+    """True if a flag's inner content is a template/placeholder, e.g. L3m0n{...},
+    flag{reference}, CTF{your_flag} — these are format examples, not real flags."""
