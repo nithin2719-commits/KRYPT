@@ -106,3 +106,6 @@ def is_placeholder_flag(flag: str) -> bool:
     return bool(_PLACEHOLDER.fullmatch(inner))
 
 
+def is_wellformed_flag(flag: str) -> bool:
+    """A real CTF flag's inner text is clean printable ASCII with no spaces, control
+    bytes or non-ASCII. The loose `word{...}` regex otherwise accepts binary garbage
