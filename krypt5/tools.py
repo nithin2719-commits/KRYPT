@@ -103,3 +103,6 @@ def is_placeholder_flag(flag: str) -> bool:
         return False
     if re.fullmatch(r"[.\s_]*", inner):
         return True
+    return bool(_PLACEHOLDER.fullmatch(inner))
+
+
