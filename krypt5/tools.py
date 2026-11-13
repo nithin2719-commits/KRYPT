@@ -112,3 +112,6 @@ def is_wellformed_flag(flag: str) -> bool:
     (`nH{^HW\\ufffd…}` from a PDF/PNG/zip) and code (`Point{int x; int y;}`) — this
     gate rejects both while keeping normal flags, even oddly-punctuated ones."""
     try:
+        inner = flag[flag.index("{") + 1:flag.rindex("}")]
+    except ValueError:
+        return False
