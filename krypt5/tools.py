@@ -91,3 +91,6 @@ def is_self_labeled_decoy(flag: str) -> bool:
         inner = flag[flag.index("{") + 1:flag.rindex("}")]
     except ValueError:
         return False
+    return bool(_SELF_DECOY.search(inner))
+
+
