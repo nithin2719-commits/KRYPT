@@ -100,3 +100,6 @@ def is_placeholder_flag(flag: str) -> bool:
     try:
         inner = flag[flag.index("{") + 1:flag.rindex("}")].strip()
     except ValueError:
+        return False
+    if re.fullmatch(r"[.\s_]*", inner):
+        return True
