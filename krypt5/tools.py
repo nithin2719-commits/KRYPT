@@ -115,3 +115,6 @@ def is_wellformed_flag(flag: str) -> bool:
         inner = flag[flag.index("{") + 1:flag.rindex("}")]
     except ValueError:
         return False
+    if not (1 <= len(inner) <= 160):
+        return False
+    if any(ord(c) < 33 or ord(c) > 126 for c in inner):   # space/control/non-ascii
