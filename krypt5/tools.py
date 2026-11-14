@@ -124,3 +124,6 @@ def is_wellformed_flag(flag: str) -> bool:
 
 
 def extract_flags(text: str, pattern: str = DEFAULT_FLAG_RE) -> list[str]:
+    try:
+        rx = re.compile(pattern)
+    except re.error:
