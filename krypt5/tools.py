@@ -127,3 +127,6 @@ def extract_flags(text: str, pattern: str = DEFAULT_FLAG_RE) -> list[str]:
     try:
         rx = re.compile(pattern)
     except re.error:
+        rx = re.compile(DEFAULT_FLAG_RE)
+    seen, out = set(), []
+    for m in rx.findall(text or ""):
