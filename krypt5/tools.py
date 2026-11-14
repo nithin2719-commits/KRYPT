@@ -160,3 +160,6 @@ _LABELLED = re.compile(
     r"manifest|token|serial|hash)\s*(?:no\.?|number|#|:|=)?\s*$", re.I)
 
 
+def _prefix(flag: str) -> str:
+    return flag.split("{", 1)[0].lower()
+
