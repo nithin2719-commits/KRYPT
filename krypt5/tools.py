@@ -133,3 +133,6 @@ def extract_flags(text: str, pattern: str = DEFAULT_FLAG_RE) -> list[str]:
         if m not in seen:
             seen.add(m)
             out.append(m)
+    return out
+
+
