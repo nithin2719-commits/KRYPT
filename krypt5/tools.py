@@ -142,3 +142,6 @@ _ANNOUNCE = re.compile(
     r"reference|ref|note|register|check)\s*"
     r"(?:is|are|=|:|->|=>|➜)\s*$", re.I)
 
+# troll / decoy text planted around a fake flag ("for the agent who finally opens
+# this :)", "nothing here has changed", "see what you want to see"). A real flag is
+# earned by solving; one sitting in readable content next to self-referential prose
