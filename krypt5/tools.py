@@ -130,3 +130,6 @@ def extract_flags(text: str, pattern: str = DEFAULT_FLAG_RE) -> list[str]:
         rx = re.compile(DEFAULT_FLAG_RE)
     seen, out = set(), []
     for m in rx.findall(text or ""):
+        if m not in seen:
+            seen.add(m)
+            out.append(m)
