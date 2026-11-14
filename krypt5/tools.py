@@ -145,3 +145,6 @@ _ANNOUNCE = re.compile(
 # troll / decoy text planted around a fake flag ("for the agent who finally opens
 # this :)", "nothing here has changed", "see what you want to see"). A real flag is
 # earned by solving; one sitting in readable content next to self-referential prose
+# is almost always a plant meant to catch grep-only solvers.
+_DECOY_CTX = re.compile(
+    r"(for the (?:agent|one|reader)|who (?:finally )?(?:opens|reads|gets|solves)|"
