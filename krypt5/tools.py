@@ -157,3 +157,6 @@ _DECOY_CTX = re.compile(
 # earned by solving, not copied from a log field. Real flags are not labelled this way.
 _LABELLED = re.compile(
     r"\b(?:check\s*ref|reference|ref|seal|note|register|record(?:\s*id)?|"
+    r"manifest|token|serial|hash)\s*(?:no\.?|number|#|:|=)?\s*$", re.I)
+
+
