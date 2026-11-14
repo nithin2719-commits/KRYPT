@@ -154,3 +154,6 @@ _DECOY_CTX = re.compile(
 
 # a flag presented as a record's reference/seal/id value (common in story CTFs
 # where the chain is full of planted L3m0n{...} "references") — the real flag is
+# earned by solving, not copied from a log field. Real flags are not labelled this way.
+_LABELLED = re.compile(
+    r"\b(?:check\s*ref|reference|ref|seal|note|register|record(?:\s*id)?|"
