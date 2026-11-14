@@ -139,3 +139,6 @@ def extract_flags(text: str, pattern: str = DEFAULT_FLAG_RE) -> list[str]:
 # a flag the text openly "announces" is a classic injection/fake-flag trap
 _ANNOUNCE = re.compile(
     r"(flag|answer|password|passphrase|key|secret|solution|cred(?:ential)?s?|"
+    r"reference|ref|note|register|check)\s*"
+    r"(?:is|are|=|:|->|=>|➜)\s*$", re.I)
+
