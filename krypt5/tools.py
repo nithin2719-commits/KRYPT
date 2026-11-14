@@ -148,3 +148,6 @@ _ANNOUNCE = re.compile(
 # is almost always a plant meant to catch grep-only solvers.
 _DECOY_CTX = re.compile(
     r"(for the (?:agent|one|reader)|who (?:finally )?(?:opens|reads|gets|solves)|"
+    r"not (?:the real|written for|yet for)|nothing (?:here|to see|else)|"
+    r"see what you want|red herring|decoy|example only|this is not the|"
+    r"keep (?:looking|going)|try again|:\)\s*$|:-\)\s*$)", re.I)
