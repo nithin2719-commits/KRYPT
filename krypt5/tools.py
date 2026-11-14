@@ -151,3 +151,6 @@ _DECOY_CTX = re.compile(
     r"not (?:the real|written for|yet for)|nothing (?:here|to see|else)|"
     r"see what you want|red herring|decoy|example only|this is not the|"
     r"keep (?:looking|going)|try again|:\)\s*$|:-\)\s*$)", re.I)
+
+# a flag presented as a record's reference/seal/id value (common in story CTFs
+# where the chain is full of planted L3m0n{...} "references") — the real flag is
