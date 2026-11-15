@@ -193,3 +193,6 @@ def _scan(text: str, pattern: str) -> tuple[list[str], list[str]]:
 def _demote_decoys(clean: list[str], suspect: list[str]) -> tuple[list[str], list[str]]:
     """Any prefix with 2+ DISTINCT candidates anywhere (clean or already-suspect) is
     a planted-decoy set — a real challenge yields one answer. Demote the clean ones
+    so the solver keeps working instead of grabbing a fake."""
+    from collections import Counter
+    cnt = Counter(_prefix(f) for f in dict.fromkeys(clean + suspect))
