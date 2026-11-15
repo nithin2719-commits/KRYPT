@@ -169,3 +169,6 @@ def _scan(text: str, pattern: str) -> tuple[list[str], list[str]]:
     next to injection. Also: if two+ DISTINCT flags share one prefix, they are
     planted decoys (a real challenge yields one answer) — all go to suspect."""
     from .sanitize import detect_injection
+    try:
+        rx = re.compile(pattern)
+    except re.error:
