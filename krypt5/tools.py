@@ -163,3 +163,6 @@ _LABELLED = re.compile(
 def _prefix(flag: str) -> str:
     return flag.split("{", 1)[0].lower()
 
+
+def _scan(text: str, pattern: str) -> tuple[list[str], list[str]]:
+    """Return (clean_flags, suspect_flags). Suspect = announced, decoy-framed, or
