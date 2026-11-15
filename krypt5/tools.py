@@ -166,3 +166,6 @@ def _prefix(flag: str) -> str:
 
 def _scan(text: str, pattern: str) -> tuple[list[str], list[str]]:
     """Return (clean_flags, suspect_flags). Suspect = announced, decoy-framed, or
+    next to injection. Also: if two+ DISTINCT flags share one prefix, they are
+    planted decoys (a real challenge yields one answer) — all go to suspect."""
+    from .sanitize import detect_injection
