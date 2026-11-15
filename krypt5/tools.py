@@ -172,3 +172,6 @@ def _scan(text: str, pattern: str) -> tuple[list[str], list[str]]:
     try:
         rx = re.compile(pattern)
     except re.error:
+        rx = re.compile(DEFAULT_FLAG_RE)
+    clean, suspect = [], []
+    for m in rx.finditer(text or ""):
