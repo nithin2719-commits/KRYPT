@@ -187,3 +187,6 @@ def _scan(text: str, pattern: str) -> tuple[list[str], list[str]]:
         bucket = suspect if bad else clean
         if flag not in bucket and flag not in (clean if bucket is suspect else suspect):
             bucket.append(flag)
+    return _demote_decoys(clean, suspect)
+
+
