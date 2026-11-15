@@ -181,3 +181,6 @@ def _scan(text: str, pattern: str) -> tuple[list[str], list[str]]:
         s = m.start()
         before = text[max(0, s - 48):s]
         around = text[max(0, s - 200):m.end() + 60]
+        bad = (_ANNOUNCE.search(before) or _LABELLED.search(before)
+               or _DECOY_CTX.search(around) or is_self_labeled_decoy(flag)
+               or detect_injection(around))
