@@ -178,3 +178,6 @@ def _scan(text: str, pattern: str) -> tuple[list[str], list[str]]:
         flag = m.group(0)
         if not is_wellformed_flag(flag):   # binary garbage / code — not a flag
             continue
+        s = m.start()
+        before = text[max(0, s - 48):s]
+        around = text[max(0, s - 200):m.end() + 60]
