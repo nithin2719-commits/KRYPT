@@ -175,3 +175,6 @@ def _scan(text: str, pattern: str) -> tuple[list[str], list[str]]:
         rx = re.compile(DEFAULT_FLAG_RE)
     clean, suspect = [], []
     for m in rx.finditer(text or ""):
+        flag = m.group(0)
+        if not is_wellformed_flag(flag):   # binary garbage / code — not a flag
+            continue
