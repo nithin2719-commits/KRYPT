@@ -184,3 +184,6 @@ def _scan(text: str, pattern: str) -> tuple[list[str], list[str]]:
         bad = (_ANNOUNCE.search(before) or _LABELLED.search(before)
                or _DECOY_CTX.search(around) or is_self_labeled_decoy(flag)
                or detect_injection(around))
+        bucket = suspect if bad else clean
+        if flag not in bucket and flag not in (clean if bucket is suspect else suspect):
+            bucket.append(flag)
