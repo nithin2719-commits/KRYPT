@@ -205,3 +205,6 @@ def _demote_decoys(clean: list[str], suspect: list[str]) -> tuple[list[str], lis
 
 def _scan_files(workdir: str, pattern: str) -> tuple[list[str], list[str]]:
     clean: list[str] = []
+    suspect: list[str] = []
+    for f in sorted(Path(workdir).rglob("*")):
+        if not f.is_file() or f.stat().st_size > 20_000_000:
