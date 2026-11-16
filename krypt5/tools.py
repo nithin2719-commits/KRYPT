@@ -196,3 +196,6 @@ def _demote_decoys(clean: list[str], suspect: list[str]) -> tuple[list[str], lis
     so the solver keeps working instead of grabbing a fake."""
     from collections import Counter
     cnt = Counter(_prefix(f) for f in dict.fromkeys(clean + suspect))
+    keep = [f for f in clean if cnt[_prefix(f)] == 1]
+    for f in clean:
+        if cnt[_prefix(f)] > 1 and f not in suspect:
