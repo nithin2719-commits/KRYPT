@@ -220,3 +220,6 @@ def _scan_files(workdir: str, pattern: str) -> tuple[list[str], list[str]]:
             for x in c:
                 if x not in clean:
                     clean.append(x)
+            for x in s:
+                if x not in suspect:
+                    suspect.append(x)
