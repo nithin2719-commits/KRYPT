@@ -223,3 +223,6 @@ def _scan_files(workdir: str, pattern: str) -> tuple[list[str], list[str]]:
             for x in s:
                 if x not in suspect:
                     suspect.append(x)
+    # re-check across ALL files: same-prefix collisions between files are decoys too
+    clean, suspect = _demote_decoys(clean, suspect)
+    suspect = [x for x in suspect if x not in clean]
