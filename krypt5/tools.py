@@ -232,3 +232,6 @@ def _scan_files(workdir: str, pattern: str) -> tuple[list[str], list[str]]:
 def auto_extract(workdir: str, pattern: str = DEFAULT_FLAG_RE) -> list[str]:
     """Instant-win pre-pass: real flags found in files/strings, EXCLUDING ones a
     malicious challenge announces ('the flag is …') or plants next to injection
+    text — those are returned only by auto_extract_suspect, as a last resort."""
+    return _scan_files(workdir, pattern)[0]
+
