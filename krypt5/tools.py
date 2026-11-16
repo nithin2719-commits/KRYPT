@@ -214,3 +214,6 @@ def _scan_files(workdir: str, pattern: str) -> tuple[list[str], list[str]]:
         except Exception:
             continue
         texts = [raw.decode("utf-8", "replace"),
+                 bytes(b if 32 <= b < 127 else 10 for b in raw).decode("ascii", "replace")]
+        for t in texts:
+            c, s = _scan(t, pattern)
