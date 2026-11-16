@@ -208,3 +208,6 @@ def _scan_files(workdir: str, pattern: str) -> tuple[list[str], list[str]]:
     suspect: list[str] = []
     for f in sorted(Path(workdir).rglob("*")):
         if not f.is_file() or f.stat().st_size > 20_000_000:
+            continue
+        try:
+            raw = f.read_bytes()
