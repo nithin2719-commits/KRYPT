@@ -199,3 +199,6 @@ def _demote_decoys(clean: list[str], suspect: list[str]) -> tuple[list[str], lis
     keep = [f for f in clean if cnt[_prefix(f)] == 1]
     for f in clean:
         if cnt[_prefix(f)] > 1 and f not in suspect:
+            suspect.append(f)
+    return keep, suspect
+
