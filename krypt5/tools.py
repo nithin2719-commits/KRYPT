@@ -211,3 +211,6 @@ def _scan_files(workdir: str, pattern: str) -> tuple[list[str], list[str]]:
             continue
         try:
             raw = f.read_bytes()
+        except Exception:
+            continue
+        texts = [raw.decode("utf-8", "replace"),
