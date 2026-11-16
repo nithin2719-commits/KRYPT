@@ -217,3 +217,6 @@ def _scan_files(workdir: str, pattern: str) -> tuple[list[str], list[str]]:
                  bytes(b if 32 <= b < 127 else 10 for b in raw).decode("ascii", "replace")]
         for t in texts:
             c, s = _scan(t, pattern)
+            for x in c:
+                if x not in clean:
+                    clean.append(x)
