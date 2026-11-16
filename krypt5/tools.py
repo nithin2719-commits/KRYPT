@@ -202,3 +202,6 @@ def _demote_decoys(clean: list[str], suspect: list[str]) -> tuple[list[str], lis
             suspect.append(f)
     return keep, suspect
 
+
+def _scan_files(workdir: str, pattern: str) -> tuple[list[str], list[str]]:
+    clean: list[str] = []
