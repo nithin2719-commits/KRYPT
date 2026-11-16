@@ -229,3 +229,6 @@ def _scan_files(workdir: str, pattern: str) -> tuple[list[str], list[str]]:
     return clean, suspect
 
 
+def auto_extract(workdir: str, pattern: str = DEFAULT_FLAG_RE) -> list[str]:
+    """Instant-win pre-pass: real flags found in files/strings, EXCLUDING ones a
+    malicious challenge announces ('the flag is …') or plants next to injection
