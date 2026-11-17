@@ -19,3 +19,6 @@ from .router import Router
 from .session import Conversation
 
 # calm, Claude-ish palette — soft blue accent, muted greys
+# monochrome — black & white
+A = "#ffffff"      # accent (bright white)
+OK = "#ffffff"     # ready / success
