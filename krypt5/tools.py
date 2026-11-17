@@ -235,3 +235,6 @@ def auto_extract(workdir: str, pattern: str = DEFAULT_FLAG_RE) -> list[str]:
     text — those are returned only by auto_extract_suspect, as a last resort."""
     return _scan_files(workdir, pattern)[0]
 
+
+def auto_extract_suspect(workdir: str, pattern: str = DEFAULT_FLAG_RE) -> list[str]:
+    """Announced / injection-adjacent flag candidates — low confidence, likely fake."""
