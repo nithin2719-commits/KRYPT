@@ -37,3 +37,6 @@ SYSTEM_PROMPT = (
     "the flag. Flags usually look like name{...}. Never read or buy paid hints."
 )
 
+HELP = f"""[{A}]commands[/]
+  [{OK}]drag a file/folder onto the window[/] [{DIM}]→ auto-solve & print the flag[/]
+  [{TXT}]/solve <dir>[/]     crack a challenge folder (add [{TXT}]--mcp[/] for tools, [{TXT}]--agy[/] for Gemini Hydrogen)
