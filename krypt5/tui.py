@@ -40,3 +40,6 @@ SYSTEM_PROMPT = (
 HELP = f"""[{A}]commands[/]
   [{OK}]drag a file/folder onto the window[/] [{DIM}]→ auto-solve & print the flag[/]
   [{TXT}]/solve <dir>[/]     crack a challenge folder (add [{TXT}]--mcp[/] for tools, [{TXT}]--agy[/] for Gemini Hydrogen)
+  [{TXT}]/mcp[/]             show connected MCP servers + tools
+  [{TXT}]/brains[/]          show the brain stack and status
+  [{TXT}]/model <name>[/]    force one brain (e.g. /model agy-hydrogen); /model auto to restore failover
