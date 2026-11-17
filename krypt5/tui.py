@@ -7,3 +7,6 @@ from __future__ import annotations
 
 import sys
 
+from rich.align import Align
+from rich.console import Console, Group
+from rich.panel import Panel
