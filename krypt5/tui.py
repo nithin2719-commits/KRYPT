@@ -28,3 +28,6 @@ DIM = "#7a7a7a"    # muted grey
 TXT = "#e6e6e6"    # body text
 MARK = "✦"
 
+console = Console()
+
+SYSTEM_PROMPT = (
