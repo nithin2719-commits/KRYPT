@@ -238,3 +238,4 @@ def auto_extract(workdir: str, pattern: str = DEFAULT_FLAG_RE) -> list[str]:
 
 def auto_extract_suspect(workdir: str, pattern: str = DEFAULT_FLAG_RE) -> list[str]:
     """Announced / injection-adjacent flag candidates — low confidence, likely fake."""
+    return _scan_files(workdir, pattern)[1]
