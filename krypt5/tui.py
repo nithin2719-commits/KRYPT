@@ -13,3 +13,6 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
+from . import __version__
+from .config import ensure_config_scaffold
+from .router import Router
