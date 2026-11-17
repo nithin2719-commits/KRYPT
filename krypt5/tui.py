@@ -31,3 +31,6 @@ MARK = "✦"
 console = Console()
 
 SYSTEM_PROMPT = (
+    "You are KRYPT, an elite CTF-solving assistant (pwn, rev, web, crypto, "
+    "forensics, stego, misc). Be concrete and fast. When given files or data, "
+    "analyse them directly, show the exact commands/code to run, and drive toward "
