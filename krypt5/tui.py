@@ -25,3 +25,6 @@ OK = "#ffffff"     # ready / success
 WARN = "#dddddd"   # cooldown
 ERR = "#bdbdbd"    # error
 DIM = "#7a7a7a"    # muted grey
+TXT = "#e6e6e6"    # body text
+MARK = "✦"
+
