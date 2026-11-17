@@ -16,3 +16,6 @@ from rich.text import Text
 from . import __version__
 from .config import ensure_config_scaffold
 from .router import Router
+from .session import Conversation
+
+# calm, Claude-ish palette — soft blue accent, muted greys
