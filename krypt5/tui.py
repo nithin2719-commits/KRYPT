@@ -46,3 +46,6 @@ HELP = f"""[{A}]commands[/]
   [{TXT}]/add <path>[/]      attach a file   ·   [{TXT}]/img <path>[/]  attach an image
   [{TXT}]/system <text>[/]   set the system prompt   ·   [{TXT}]/reset[/]  clear the chat
   [{TXT}]/help[/]  ·  [{TXT}]/quit[/]
+[{DIM}]anything else is a message to KRYPT.[/]"""
+
+
