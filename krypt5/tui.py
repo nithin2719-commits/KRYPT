@@ -55,3 +55,6 @@ def _roster_table(router: Router) -> Table:
     t.add_column("model", style=DIM)
     t.add_column("status")
     for p, status in router.roster():
+        head = status.split()[0]
+        col = {"ready": OK, "cooldown": WARN, "no-key": DIM, "off": DIM, "disabled": ERR}.get(head, DIM)
+        dot = "●" if head == "ready" else "○"
