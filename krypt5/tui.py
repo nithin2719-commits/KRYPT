@@ -52,3 +52,6 @@ HELP = f"""[{A}]commands[/]
 def _roster_table(router: Router) -> Table:
     t = Table(show_header=True, header_style=DIM, box=None, pad_edge=False, padding=(0, 2, 0, 0))
     t.add_column("brain", style=TXT)
+    t.add_column("model", style=DIM)
+    t.add_column("status")
+    for p, status in router.roster():
