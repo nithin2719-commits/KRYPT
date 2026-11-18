@@ -70,3 +70,6 @@ def _welcome(router: Router):
         Text.from_markup(f"[bold {A}]{MARK} KRYPT[/]  [{DIM}]multi-brain CTF solver[/]  [{DIM}]v{__version__}[/]"),
         Text(""),
         Text.from_markup(f"[{DIM}]⬦ drag a challenge file onto this window[/] [{TXT}]→ it auto-solves & prints the flag[/]"),
+        Text.from_markup(f"[{DIM}]⬦ or:[/] [{TXT}]/solve <dir>[/] [{DIM}]·[/] [{TXT}]--mcp[/] [{DIM}]for 150 tools ·[/] [{TXT}]--agy[/] [{DIM}]for Gemini Hydrogen[/]"),
+        Text(""),
+        Text.from_markup(f"[{DIM}]brains[/] [{OK}]●[/] {shown or '[yellow]none — start ollama[/]'}"),
