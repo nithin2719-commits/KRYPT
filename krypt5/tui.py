@@ -49,3 +49,6 @@ HELP = f"""[{A}]commands[/]
 [{DIM}]anything else is a message to KRYPT.[/]"""
 
 
+def _roster_table(router: Router) -> Table:
+    t = Table(show_header=True, header_style=DIM, box=None, pad_edge=False, padding=(0, 2, 0, 0))
+    t.add_column("brain", style=TXT)
