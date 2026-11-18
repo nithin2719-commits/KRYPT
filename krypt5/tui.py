@@ -67,3 +67,6 @@ def _welcome(router: Router):
     ready = [p.name for p, s in router.roster() if s == "ready"]
     shown = ", ".join(ready[:4]) + (f"  [dim]+{len(ready) - 4}[/]" if len(ready) > 4 else "")
     body = Group(
+        Text.from_markup(f"[bold {A}]{MARK} KRYPT[/]  [{DIM}]multi-brain CTF solver[/]  [{DIM}]v{__version__}[/]"),
+        Text(""),
+        Text.from_markup(f"[{DIM}]⬦ drag a challenge file onto this window[/] [{TXT}]→ it auto-solves & prints the flag[/]"),
