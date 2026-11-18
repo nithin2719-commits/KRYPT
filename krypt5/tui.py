@@ -43,3 +43,6 @@ HELP = f"""[{A}]commands[/]
   [{TXT}]/mcp[/]             show connected MCP servers + tools
   [{TXT}]/brains[/]          show the brain stack and status
   [{TXT}]/model <name>[/]    force one brain (e.g. /model agy-hydrogen); /model auto to restore failover
+  [{TXT}]/add <path>[/]      attach a file   ·   [{TXT}]/img <path>[/]  attach an image
+  [{TXT}]/system <text>[/]   set the system prompt   ·   [{TXT}]/reset[/]  clear the chat
+  [{TXT}]/help[/]  ·  [{TXT}]/quit[/]
