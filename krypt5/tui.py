@@ -61,3 +61,6 @@ def _roster_table(router: Router) -> Table:
         pin = f"  [{A}]pinned[/]" if router.pinned == p.name else ""
         t.add_row(f"[{col}]{dot}[/] {p.name}{pin}", p.model or "—", f"[{col}]{status}[/]")
     return t
+
+
+def _welcome(router: Router):
