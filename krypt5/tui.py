@@ -64,3 +64,6 @@ def _roster_table(router: Router) -> Table:
 
 
 def _welcome(router: Router):
+    ready = [p.name for p, s in router.roster() if s == "ready"]
+    shown = ", ".join(ready[:4]) + (f"  [dim]+{len(ready) - 4}[/]" if len(ready) > 4 else "")
+    body = Group(
