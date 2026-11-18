@@ -73,3 +73,6 @@ def _welcome(router: Router):
         Text.from_markup(f"[{DIM}]⬦ or:[/] [{TXT}]/solve <dir>[/] [{DIM}]·[/] [{TXT}]--mcp[/] [{DIM}]for 150 tools ·[/] [{TXT}]--agy[/] [{DIM}]for Gemini Hydrogen[/]"),
         Text(""),
         Text.from_markup(f"[{DIM}]brains[/] [{OK}]●[/] {shown or '[yellow]none — start ollama[/]'}"),
+    )
+    console.print(Panel(body, border_style=A, padding=(1, 3), title=f"[{DIM}]welcome[/]",
+                        title_align="left", width=78))
