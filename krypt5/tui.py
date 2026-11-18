@@ -58,3 +58,6 @@ def _roster_table(router: Router) -> Table:
         head = status.split()[0]
         col = {"ready": OK, "cooldown": WARN, "no-key": DIM, "off": DIM, "disabled": ERR}.get(head, DIM)
         dot = "●" if head == "ready" else "○"
+        pin = f"  [{A}]pinned[/]" if router.pinned == p.name else ""
+        t.add_row(f"[{col}]{dot}[/] {p.name}{pin}", p.model or "—", f"[{col}]{status}[/]")
+    return t
