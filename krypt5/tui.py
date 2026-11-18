@@ -76,3 +76,6 @@ def _welcome(router: Router):
     )
     console.print(Panel(body, border_style=A, padding=(1, 3), title=f"[{DIM}]welcome[/]",
                         title_align="left", width=78))
+    console.print()
+
+
