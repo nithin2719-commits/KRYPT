@@ -118,3 +118,6 @@ def _dropped_paths(line: str) -> list[str]:
     s = line.strip()
     if not s or s.startswith("/") and not os.path.exists(os.path.expanduser(s.split()[0])):
         # a slash-command (not an absolute path that exists)
+        if s.startswith("/") and " " in s and s.split()[0] in (
+                "/solve", "/add", "/img", "/model", "/system", "/mcp", "/help",
+                "/brains", "/reset", "/quit"):
