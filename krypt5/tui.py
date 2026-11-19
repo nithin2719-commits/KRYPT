@@ -97,3 +97,6 @@ def extract_local_paths(text: str) -> list[str]:
         p = os.path.expanduser(cand)
         if os.path.exists(p):
             if p not in out:
+                out.append(p)
+            continue
+        # the regex may have grabbed leading words before the real path — trim
