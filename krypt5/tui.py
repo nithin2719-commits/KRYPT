@@ -109,3 +109,6 @@ def extract_local_paths(text: str) -> list[str]:
                     out.append(sub)
                 break
     return out
+
+
+def _dropped_paths(line: str) -> list[str]:
