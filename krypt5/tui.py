@@ -112,3 +112,6 @@ def extract_local_paths(text: str) -> list[str]:
 
 
 def _dropped_paths(line: str) -> list[str]:
+    """If the line is purely dragged-in file path(s), return them (else [])."""
+    import os
+    import shlex
