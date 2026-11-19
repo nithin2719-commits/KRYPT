@@ -115,3 +115,6 @@ def _dropped_paths(line: str) -> list[str]:
     """If the line is purely dragged-in file path(s), return them (else [])."""
     import os
     import shlex
+    s = line.strip()
+    if not s or s.startswith("/") and not os.path.exists(os.path.expanduser(s.split()[0])):
+        # a slash-command (not an absolute path that exists)
