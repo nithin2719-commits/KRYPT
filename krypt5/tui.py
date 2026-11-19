@@ -121,3 +121,6 @@ def _dropped_paths(line: str) -> list[str]:
         if s.startswith("/") and " " in s and s.split()[0] in (
                 "/solve", "/add", "/img", "/model", "/system", "/mcp", "/help",
                 "/brains", "/reset", "/quit"):
+            return []
+    try:
+        parts = shlex.split(s)
