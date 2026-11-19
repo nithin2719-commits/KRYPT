@@ -88,3 +88,6 @@ _PATH_RE = __import__("re").compile(r"((?:~|/)[^\n\r]*?\.(?:" + _PATH_EXT + r"))
 
 def extract_local_paths(text: str) -> list[str]:
     """Find existing local file paths embedded in a message (handles spaces, e.g.
+    '/home/nithin/Downloads/The_List (3).zip'). This lets a pasted challenge that
+    references a file auto-solve on Enter."""
+    import os
