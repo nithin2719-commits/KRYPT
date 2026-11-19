@@ -94,3 +94,6 @@ def extract_local_paths(text: str) -> list[str]:
     out = []
     for m in _PATH_RE.finditer(text or ""):
         cand = m.group(1).strip().strip("'\"")
+        p = os.path.expanduser(cand)
+        if os.path.exists(p):
+            if p not in out:
