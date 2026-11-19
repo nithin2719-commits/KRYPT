@@ -106,3 +106,6 @@ def extract_local_paths(text: str) -> list[str]:
             sub = os.path.expanduser(" ".join(parts[i:]))
             if (sub.startswith("/") or sub.startswith(os.path.expanduser("~"))) and os.path.exists(sub):
                 if sub not in out:
+                    out.append(sub)
+                break
+    return out
