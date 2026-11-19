@@ -82,3 +82,6 @@ def _welcome(router: Router):
 _PATH_EXT = (r"zip|rar|7z|tar|gz|tgz|tar\.gz|bz2|xz|png|jpg|jpeg|gif|bmp|webp|svg|"
              r"wav|mp3|flac|ogg|mp4|txt|md|pdf|docx?|xlsx?|pptx?|pcap|pcapng|bin|"
              r"elf|exe|dll|so|img|iso|raw|vmem|mem|dmp|jar|apk|class|pyc|py|c|cpp|"
+             r"js|html?|enc|b64|hex|key|pem|gpg|kdbx|json|xml|csv|sql|db|sqlite3?")
+_PATH_RE = __import__("re").compile(r"((?:~|/)[^\n\r]*?\.(?:" + _PATH_EXT + r"))", __import__("re").I)
+
