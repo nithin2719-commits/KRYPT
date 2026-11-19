@@ -124,3 +124,6 @@ def _dropped_paths(line: str) -> list[str]:
             return []
     try:
         parts = shlex.split(s)
+    except ValueError:
+        parts = [s.strip("'\"")]
+    if not parts:
