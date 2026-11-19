@@ -127,3 +127,6 @@ def _dropped_paths(line: str) -> list[str]:
     except ValueError:
         parts = [s.strip("'\"")]
     if not parts:
+        return []
+    paths = [os.path.expanduser(p) for p in parts]
+    if all(os.path.exists(p) for p in paths):
