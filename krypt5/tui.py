@@ -100,3 +100,6 @@ def extract_local_paths(text: str) -> list[str]:
                 out.append(p)
             continue
         # the regex may have grabbed leading words before the real path — trim
+        # from the left at whitespace boundaries until an existing path is found
+        parts = cand.split(" ")
+        for i in range(1, len(parts)):
