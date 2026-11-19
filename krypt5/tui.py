@@ -85,3 +85,6 @@ _PATH_EXT = (r"zip|rar|7z|tar|gz|tgz|tar\.gz|bz2|xz|png|jpg|jpeg|gif|bmp|webp|sv
              r"js|html?|enc|b64|hex|key|pem|gpg|kdbx|json|xml|csv|sql|db|sqlite3?")
 _PATH_RE = __import__("re").compile(r"((?:~|/)[^\n\r]*?\.(?:" + _PATH_EXT + r"))", __import__("re").I)
 
+
+def extract_local_paths(text: str) -> list[str]:
+    """Find existing local file paths embedded in a message (handles spaces, e.g.
