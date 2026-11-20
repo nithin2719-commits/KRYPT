@@ -163,3 +163,6 @@ def looks_like_challenge(text: str) -> bool:
     challenge vocabulary."""
     t = (text or "").strip()
     if len(t) < 40 or t.startswith("/"):
+        return False
+    low = t.lower()
+    nlines = t.count("\n")
