@@ -160,3 +160,6 @@ def looks_like_challenge(text: str) -> bool:
     """True when a no-path paste should be auto-classified and SOLVED rather than sent
     to chat. Conservative so ordinary questions ('what is RSA?') stay chat: it fires on
     a flag-format spec, a long encoded blob, or a substantial multi-line paste with
+    challenge vocabulary."""
+    t = (text or "").strip()
+    if len(t) < 40 or t.startswith("/"):
