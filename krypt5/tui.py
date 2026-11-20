@@ -139,3 +139,6 @@ import re as _re
 
 def detect_flag_format(text: str) -> str:
     """Pull the flag's prefix out of a pasted challenge. Prefer an explicit
+    'Format: NAME{}' declaration (the authoritative spec) over any filled NAME{...}
+    in the body — that filled one is often a decoy (e.g. CTF{NOT_THE_REAL_FLAG})."""
+    for pat in (r"[Ff]ormat[^A-Za-z0-9]{0,6}([A-Za-z0-9_]{2,15})\s*\{\s*\}",
