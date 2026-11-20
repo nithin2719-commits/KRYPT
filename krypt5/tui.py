@@ -151,3 +151,6 @@ def detect_flag_format(text: str) -> str:
 
 
 _CHAL_KW = ("cipher", "ciphertext", "encoded", "encode", "decode", "decrypt", "flag",
+            "base64", "base32", "hex", "xor", "vigen", "caesar", "rsa", "payload",
+            "ransom", "transmission", "fragment", "challenge", "rot13", "morse",
+            "exploit", "pcap", "forensic", "stego", "steg", "pwn", "reverse")
