@@ -136,3 +136,6 @@ def _dropped_paths(line: str) -> list[str]:
 
 import re as _re
 
+
+def detect_flag_format(text: str) -> str:
+    """Pull the flag's prefix out of a pasted challenge. Prefer an explicit
