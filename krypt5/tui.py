@@ -142,3 +142,6 @@ def detect_flag_format(text: str) -> str:
     'Format: NAME{}' declaration (the authoritative spec) over any filled NAME{...}
     in the body — that filled one is often a decoy (e.g. CTF{NOT_THE_REAL_FLAG})."""
     for pat in (r"[Ff]ormat[^A-Za-z0-9]{0,6}([A-Za-z0-9_]{2,15})\s*\{\s*\}",
+                r"\b([A-Za-z0-9_]{2,15})\s*\{\s*\}",          # empty braces = a spec
+                r"\b([A-Za-z0-9_]{2,15})\{[^}\r\n]{1,60}\}"):  # last resort: a filled one
+        m = _re.search(pat, text or "")
