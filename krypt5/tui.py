@@ -148,3 +148,6 @@ def detect_flag_format(text: str) -> str:
         if m:
             return m.group(1)
     return ""
+
+
+_CHAL_KW = ("cipher", "ciphertext", "encoded", "encode", "decode", "decrypt", "flag",
