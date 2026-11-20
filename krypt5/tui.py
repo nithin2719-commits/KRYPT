@@ -133,3 +133,6 @@ def _dropped_paths(line: str) -> list[str]:
         return paths
     return []
 
+
+import re as _re
+
