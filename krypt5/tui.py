@@ -154,3 +154,6 @@ _CHAL_KW = ("cipher", "ciphertext", "encoded", "encode", "decode", "decrypt", "f
             "base64", "base32", "hex", "xor", "vigen", "caesar", "rsa", "payload",
             "ransom", "transmission", "fragment", "challenge", "rot13", "morse",
             "exploit", "pcap", "forensic", "stego", "steg", "pwn", "reverse")
+
+
+def looks_like_challenge(text: str) -> bool:
