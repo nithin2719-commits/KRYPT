@@ -145,3 +145,6 @@ def detect_flag_format(text: str) -> str:
                 r"\b([A-Za-z0-9_]{2,15})\s*\{\s*\}",          # empty braces = a spec
                 r"\b([A-Za-z0-9_]{2,15})\{[^}\r\n]{1,60}\}"):  # last resort: a filled one
         m = _re.search(pat, text or "")
+        if m:
+            return m.group(1)
+    return ""
