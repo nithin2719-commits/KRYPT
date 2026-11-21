@@ -169,3 +169,6 @@ def looks_like_challenge(text: str) -> bool:
     # explicit flag format present -> it's a challenge
     if _re.search(r"\b[A-Za-z0-9_]{2,15}\s*\{[^}\r\n]{0,60}\}", t):
         return True
+    # a long base64/hex blob (the raw ciphertext dumped in)
+    if _re.search(r"[A-Za-z0-9+/]{40,}={0,2}", t) or _re.search(r"\b[A-Fa-f0-9]{32,}\b", t):
+        return True
