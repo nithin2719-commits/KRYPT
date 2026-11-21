@@ -187,3 +187,6 @@ def _drag_solve(router: Router, ctx: dict, paths: list[str]):
     """Copy dropped file(s) into a workdir and solve — the headline feature."""
     import shutil
     import tempfile
+    from pathlib import Path
+    from .agent import solve
+    if len(paths) == 1 and Path(paths[0]).is_dir():
