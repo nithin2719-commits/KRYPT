@@ -196,3 +196,6 @@ def _drag_solve(router: Router, ctx: dict, paths: list[str]):
         for p in paths:
             pp = Path(p)
             try:
+                if pp.is_dir():
+                    shutil.copytree(pp, Path(workdir) / pp.name, dirs_exist_ok=True)
+                else:
