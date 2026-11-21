@@ -175,3 +175,6 @@ def looks_like_challenge(text: str) -> bool:
     # a question is chat, even if long and keyword-y
     if nlines == 0 and t.endswith("?"):
         return False
+    kw = sum(1 for k in _CHAL_KW if k in low)
+    if nlines >= 2 and kw >= 1:
+        return True
