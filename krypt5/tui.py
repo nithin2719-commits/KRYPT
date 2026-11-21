@@ -178,3 +178,6 @@ def looks_like_challenge(text: str) -> bool:
     kw = sum(1 for k in _CHAL_KW if k in low)
     if nlines >= 2 and kw >= 1:
         return True
+    if nlines >= 5 and len(t) > 240:          # a big structured paste is a challenge
+        return True
+    return False
