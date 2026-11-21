@@ -172,3 +172,6 @@ def looks_like_challenge(text: str) -> bool:
     # a long base64/hex blob (the raw ciphertext dumped in)
     if _re.search(r"[A-Za-z0-9+/]{40,}={0,2}", t) or _re.search(r"\b[A-Fa-f0-9]{32,}\b", t):
         return True
+    # a question is chat, even if long and keyword-y
+    if nlines == 0 and t.endswith("?"):
+        return False
