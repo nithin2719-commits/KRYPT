@@ -184,3 +184,6 @@ def looks_like_challenge(text: str) -> bool:
 
 
 def _drag_solve(router: Router, ctx: dict, paths: list[str]):
+    """Copy dropped file(s) into a workdir and solve — the headline feature."""
+    import shutil
+    import tempfile
