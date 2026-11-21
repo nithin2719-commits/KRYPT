@@ -193,3 +193,6 @@ def _drag_solve(router: Router, ctx: dict, paths: list[str]):
         workdir = paths[0]
     else:
         workdir = tempfile.mkdtemp(prefix="krypt_drop_")
+        for p in paths:
+            pp = Path(p)
+            try:
