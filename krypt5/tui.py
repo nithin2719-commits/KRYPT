@@ -166,3 +166,6 @@ def looks_like_challenge(text: str) -> bool:
         return False
     low = t.lower()
     nlines = t.count("\n")
+    # explicit flag format present -> it's a challenge
+    if _re.search(r"\b[A-Za-z0-9_]{2,15}\s*\{[^}\r\n]{0,60}\}", t):
+        return True
