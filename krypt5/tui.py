@@ -181,3 +181,6 @@ def looks_like_challenge(text: str) -> bool:
     if nlines >= 5 and len(t) > 240:          # a big structured paste is a challenge
         return True
     return False
+
+
+def _drag_solve(router: Router, ctx: dict, paths: list[str]):
