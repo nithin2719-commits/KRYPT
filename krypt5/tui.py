@@ -190,3 +190,6 @@ def _drag_solve(router: Router, ctx: dict, paths: list[str]):
     from pathlib import Path
     from .agent import solve
     if len(paths) == 1 and Path(paths[0]).is_dir():
+        workdir = paths[0]
+    else:
+        workdir = tempfile.mkdtemp(prefix="krypt_drop_")
