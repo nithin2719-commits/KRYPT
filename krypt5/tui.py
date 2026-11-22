@@ -229,3 +229,6 @@ def _solve_text(router: Router, ctx: dict, text: str):
     through the planner — streaming progress. Flag format is read from the prompt."""
     import tempfile
     import re
+    from pathlib import Path
+    from .planner import run as plan_run
+    workdir = tempfile.mkdtemp(prefix="krypt_paste_")
