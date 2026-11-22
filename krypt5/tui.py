@@ -217,3 +217,6 @@ def _drag_solve(router: Router, ctx: dict, paths: list[str]):
         console.print(Panel(Text.from_markup(f"[bold {OK}]{res.flag}[/]"), title=f"[{OK}]flag[/]",
                             subtitle=f"[{DIM}]via {res.method}"
                             f"{' · ' + ','.join(res.brains_used) if res.brains_used else ''}[/]",
+                            border_style=OK, expand=False))
+    else:
+        console.print(f"[{ERR}]no flag after {res.steps} steps[/] "
