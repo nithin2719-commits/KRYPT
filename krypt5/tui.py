@@ -214,3 +214,6 @@ def _drag_solve(router: Router, ctx: dict, paths: list[str]):
                 on_event=ev, hub=ctx.get("hub"))
     console.print()
     if res.solved:
+        console.print(Panel(Text.from_markup(f"[bold {OK}]{res.flag}[/]"), title=f"[{OK}]flag[/]",
+                            subtitle=f"[{DIM}]via {res.method}"
+                            f"{' · ' + ','.join(res.brains_used) if res.brains_used else ''}[/]",
