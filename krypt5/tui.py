@@ -199,3 +199,6 @@ def _drag_solve(router: Router, ctx: dict, paths: list[str]):
                 if pp.is_dir():
                     shutil.copytree(pp, Path(workdir) / pp.name, dirs_exist_ok=True)
                 else:
+                    shutil.copy2(pp, workdir)
+            except Exception as e:
+                console.print(f"[{ERR}]could not copy {pp.name}: {e}[/]")
