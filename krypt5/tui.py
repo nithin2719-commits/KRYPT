@@ -202,3 +202,6 @@ def _drag_solve(router: Router, ctx: dict, paths: list[str]):
                     shutil.copy2(pp, workdir)
             except Exception as e:
                 console.print(f"[{ERR}]could not copy {pp.name}: {e}[/]")
+    names = ", ".join(Path(p).name for p in paths)
+    console.print(f"[{A}]{MARK} dropped:[/] [{TXT}]{names}[/] [{DIM}]— solving…[/]")
+
