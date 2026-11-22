@@ -205,3 +205,6 @@ def _drag_solve(router: Router, ctx: dict, paths: list[str]):
     names = ", ".join(Path(p).name for p in paths)
     console.print(f"[{A}]{MARK} dropped:[/] [{TXT}]{names}[/] [{DIM}]— solving…[/]")
 
+    def ev(kind, detail):
+        tag = {"auto-win": OK, "ladder-win": OK, "flag": OK, "giveup": ERR,
+               "filtered": WARN, "exhausted": ERR}.get(kind, DIM)
