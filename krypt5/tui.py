@@ -220,3 +220,6 @@ def _drag_solve(router: Router, ctx: dict, paths: list[str]):
                             border_style=OK, expand=False))
     else:
         console.print(f"[{ERR}]no flag after {res.steps} steps[/] "
+                      f"[{DIM}]— retry harder: drag again after `/model agy-hydrogen`[/]")
+    console.print()
+
