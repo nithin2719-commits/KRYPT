@@ -211,3 +211,6 @@ def _drag_solve(router: Router, ctx: dict, paths: list[str]):
         console.print(f"  [{tag}]{kind}[/] [{DIM}]{detail}[/]")
 
     res = solve("Recover the flag from these files.", workdir, router,
+                on_event=ev, hub=ctx.get("hub"))
+    console.print()
+    if res.solved:
