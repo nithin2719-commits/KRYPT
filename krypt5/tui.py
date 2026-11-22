@@ -226,3 +226,6 @@ def _drag_solve(router: Router, ctx: dict, paths: list[str]):
 
 def _solve_text(router: Router, ctx: dict, text: str):
     """A pasted CTF challenge with no file: write it to a workdir, classify, and solve
+    through the planner — streaming progress. Flag format is read from the prompt."""
+    import tempfile
+    import re
