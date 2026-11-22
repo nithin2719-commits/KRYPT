@@ -223,3 +223,6 @@ def _drag_solve(router: Router, ctx: dict, paths: list[str]):
                       f"[{DIM}]— retry harder: drag again after `/model agy-hydrogen`[/]")
     console.print()
 
+
+def _solve_text(router: Router, ctx: dict, text: str):
+    """A pasted CTF challenge with no file: write it to a workdir, classify, and solve
