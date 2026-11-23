@@ -259,3 +259,6 @@ def _solve_text(router: Router, ctx: dict, text: str):
 def _make_handlers(state: dict):
     def notify(event: str, name: str, detail: str):
         if event == "try":
+            state["label"], state["started"] = detail or name, False
+        elif event == "fail":
+            if state.get("started"):
