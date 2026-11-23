@@ -253,3 +253,6 @@ def _solve_text(router: Router, ctx: dict, text: str):
     else:
         console.print(f"[{ERR}]no verified flag after {res.attempts} attempts[/] "
                       f"[{DIM}]— paste again after `/model agy-hydrogen`[/]")
+    console.print()
+
+
