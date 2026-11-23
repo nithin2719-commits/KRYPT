@@ -256,3 +256,6 @@ def _solve_text(router: Router, ctx: dict, text: str):
     console.print()
 
 
+def _make_handlers(state: dict):
+    def notify(event: str, name: str, detail: str):
+        if event == "try":
