@@ -241,3 +241,6 @@ def _solve_text(router: Router, ctx: dict, text: str):
         tag = {"plan-verified": OK, "plan-resume": OK, "flag": OK,
                "plan-classify": A, "plan-giveup": ERR, "exhausted": ERR}.get(kind, DIM)
         console.print(f"  [{tag}]{kind}[/] [{DIM}]{detail}[/]")
+
+    kw = {"expect_prefix": prefix}
+    if prefix:
