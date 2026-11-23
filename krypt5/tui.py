@@ -244,3 +244,6 @@ def _solve_text(router: Router, ctx: dict, text: str):
 
     kw = {"expect_prefix": prefix}
     if prefix:
+        kw["flag_pattern"] = re.escape(prefix) + r"\{[^}\r\n]{1,160}\}"
+    res = plan_run(text.strip(), workdir, router, hub=ctx.get("hub"), on_event=ev, **kw)
+    console.print()
