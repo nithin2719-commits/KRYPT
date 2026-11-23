@@ -250,3 +250,6 @@ def _solve_text(router: Router, ctx: dict, text: str):
     if res.solved:
         console.print(Panel(Text.from_markup(f"[bold {OK}]{res.flag}[/]"), title=f"[{OK}]flag[/]",
                             subtitle=f"[{DIM}]via {res.method}[/]", border_style=OK, expand=False))
+    else:
+        console.print(f"[{ERR}]no verified flag after {res.attempts} attempts[/] "
+                      f"[{DIM}]— paste again after `/model agy-hydrogen`[/]")
