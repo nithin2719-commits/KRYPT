@@ -262,3 +262,6 @@ def _make_handlers(state: dict):
             state["label"], state["started"] = detail or name, False
         elif event == "fail":
             if state.get("started"):
+                console.print()
+            console.print(f"[{DIM}]↳ {name} unavailable · switching[/]")
+            state["started"] = False
