@@ -265,3 +265,6 @@ def _make_handlers(state: dict):
                 console.print()
             console.print(f"[{DIM}]↳ {name} unavailable · switching[/]")
             state["started"] = False
+        elif event == "exhausted":
+            console.print(f"[{ERR}]no brain could answer[/] [{DIM}]({detail})[/]")
+
