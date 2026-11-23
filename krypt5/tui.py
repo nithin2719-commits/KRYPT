@@ -235,3 +235,6 @@ def _solve_text(router: Router, ctx: dict, text: str):
     (Path(workdir) / "challenge.txt").write_text(text)
     prefix = detect_flag_format(text)
     console.print(f"[{A}]{MARK} pasted challenge[/] [{DIM}]({len(text)} chars) — classifying & solving"
+                  + (f" · format {prefix}{{…}}" if prefix else "") + "[/]")
+
+    def ev(kind, detail=""):
