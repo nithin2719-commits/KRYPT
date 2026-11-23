@@ -232,3 +232,6 @@ def _solve_text(router: Router, ctx: dict, text: str):
     from pathlib import Path
     from .planner import run as plan_run
     workdir = tempfile.mkdtemp(prefix="krypt_paste_")
+    (Path(workdir) / "challenge.txt").write_text(text)
+    prefix = detect_flag_format(text)
+    console.print(f"[{A}]{MARK} pasted challenge[/] [{DIM}]({len(text)} chars) — classifying & solving"
