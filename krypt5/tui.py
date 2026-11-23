@@ -247,3 +247,6 @@ def _solve_text(router: Router, ctx: dict, text: str):
         kw["flag_pattern"] = re.escape(prefix) + r"\{[^}\r\n]{1,160}\}"
     res = plan_run(text.strip(), workdir, router, hub=ctx.get("hub"), on_event=ev, **kw)
     console.print()
+    if res.solved:
+        console.print(Panel(Text.from_markup(f"[bold {OK}]{res.flag}[/]"), title=f"[{OK}]flag[/]",
+                            subtitle=f"[{DIM}]via {res.method}[/]", border_style=OK, expand=False))
