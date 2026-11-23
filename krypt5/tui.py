@@ -238,3 +238,6 @@ def _solve_text(router: Router, ctx: dict, text: str):
                   + (f" · format {prefix}{{…}}" if prefix else "") + "[/]")
 
     def ev(kind, detail=""):
+        tag = {"plan-verified": OK, "plan-resume": OK, "flag": OK,
+               "plan-classify": A, "plan-giveup": ERR, "exhausted": ERR}.get(kind, DIM)
+        console.print(f"  [{tag}]{kind}[/] [{DIM}]{detail}[/]")
