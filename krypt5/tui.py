@@ -274,3 +274,6 @@ def _make_handlers(state: dict):
             state["started"] = True
         sys.stdout.write(piece)
         sys.stdout.flush()
+
+    return notify, on_token
+
