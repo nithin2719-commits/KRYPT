@@ -292,3 +292,6 @@ def _do_solve(router: Router, arg: str, ctx: dict):
     parts = arg.split()
     if not parts:
         console.print(f"[{WARN}]usage: /solve <dir> [--mcp] [--brain <name>] [--prefix flag][/]")
+        return
+    path = parts[0]
+    brain = "agy-hydrogen" if "--agy" in parts else None
