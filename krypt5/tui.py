@@ -271,3 +271,6 @@ def _make_handlers(state: dict):
     def on_token(piece: str):
         if not state.get("started"):
             console.print(f"[bold {A}]{MARK} krypt[/] [{DIM}]· {state.get('label','')}[/]")
+            state["started"] = True
+        sys.stdout.write(piece)
+        sys.stdout.flush()
