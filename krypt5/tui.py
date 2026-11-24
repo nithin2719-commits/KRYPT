@@ -277,3 +277,6 @@ def _make_handlers(state: dict):
 
     return notify, on_token
 
+
+def _get_hub(ctx: dict):
+    if ctx.get("hub") is None:
