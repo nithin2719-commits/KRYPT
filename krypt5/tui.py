@@ -295,3 +295,6 @@ def _do_solve(router: Router, arg: str, ctx: dict):
         return
     path = parts[0]
     brain = "agy-hydrogen" if "--agy" in parts else None
+    prefix = ""
+    if "--brain" in parts:
+        brain = parts[parts.index("--brain") + 1]
