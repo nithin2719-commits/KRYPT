@@ -298,3 +298,6 @@ def _do_solve(router: Router, arg: str, ctx: dict):
     prefix = ""
     if "--brain" in parts:
         brain = parts[parts.index("--brain") + 1]
+    if "--prefix" in parts:
+        prefix = parts[parts.index("--prefix") + 1]
+    if not Path(path).expanduser().exists():
