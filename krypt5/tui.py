@@ -301,3 +301,6 @@ def _do_solve(router: Router, arg: str, ctx: dict):
     if "--prefix" in parts:
         prefix = parts[parts.index("--prefix") + 1]
     if not Path(path).expanduser().exists():
+        console.print(f"[{ERR}]no such path: {path}[/]")
+        return
+    if brain and not router.pin(brain):
