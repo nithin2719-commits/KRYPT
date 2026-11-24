@@ -280,3 +280,6 @@ def _make_handlers(state: dict):
 
 def _get_hub(ctx: dict):
     if ctx.get("hub") is None:
+        from .mcp_hub import MCPHub
+        console.print(f"[{DIM}]connecting MCP hub …[/]")
+        ctx["hub"] = MCPHub()
