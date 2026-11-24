@@ -310,3 +310,6 @@ def _do_solve(router: Router, arg: str, ctx: dict):
 
     console.print(f"[{DIM}]solving [{TXT}]{path}[/] …[/]")
 
+    def ev(kind, detail):
+        tag = {"auto-win": OK, "ladder-win": OK, "flag": OK, "giveup": ERR,
+               "filtered": WARN, "exhausted": ERR}.get(kind, DIM)
