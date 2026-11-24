@@ -268,3 +268,6 @@ def _make_handlers(state: dict):
         elif event == "exhausted":
             console.print(f"[{ERR}]no brain could answer[/] [{DIM}]({detail})[/]")
 
+    def on_token(piece: str):
+        if not state.get("started"):
+            console.print(f"[bold {A}]{MARK} krypt[/] [{DIM}]· {state.get('label','')}[/]")
