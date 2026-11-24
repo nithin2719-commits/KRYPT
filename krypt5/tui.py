@@ -286,3 +286,6 @@ def _get_hub(ctx: dict):
     return ctx["hub"]
 
 
+def _do_solve(router: Router, arg: str, ctx: dict):
+    from pathlib import Path
+    from .agent import solve
