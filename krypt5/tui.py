@@ -283,3 +283,6 @@ def _get_hub(ctx: dict):
         from .mcp_hub import MCPHub
         console.print(f"[{DIM}]connecting MCP hub …[/]")
         ctx["hub"] = MCPHub()
+    return ctx["hub"]
+
+
