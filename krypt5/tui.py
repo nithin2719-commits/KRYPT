@@ -289,3 +289,6 @@ def _get_hub(ctx: dict):
 def _do_solve(router: Router, arg: str, ctx: dict):
     from pathlib import Path
     from .agent import solve
+    parts = arg.split()
+    if not parts:
+        console.print(f"[{WARN}]usage: /solve <dir> [--mcp] [--brain <name>] [--prefix flag][/]")
