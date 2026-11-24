@@ -307,3 +307,6 @@ def _do_solve(router: Router, arg: str, ctx: dict):
         console.print(f"[{ERR}]no brain '{brain}'[/]")
         return
     hub = _get_hub(ctx) if "--mcp" in parts else None
+
+    console.print(f"[{DIM}]solving [{TXT}]{path}[/] …[/]")
+
