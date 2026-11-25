@@ -313,3 +313,6 @@ def _do_solve(router: Router, arg: str, ctx: dict):
     def ev(kind, detail):
         tag = {"auto-win": OK, "ladder-win": OK, "flag": OK, "giveup": ERR,
                "filtered": WARN, "exhausted": ERR}.get(kind, DIM)
+        console.print(f"  [{tag}]{kind}[/] [{DIM}]{detail}[/]")
+
+    res = solve("Recover the flag from these files.", str(Path(path).expanduser()),
