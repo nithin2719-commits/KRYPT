@@ -319,3 +319,6 @@ def _do_solve(router: Router, arg: str, ctx: dict):
                 router, expect_prefix=prefix, on_event=ev, hub=hub)
     if brain:
         router.pin(None)
+    console.print()
+    if res.solved:
+        console.print(Panel(Text.from_markup(f"[bold {OK}]{res.flag}[/]"),
