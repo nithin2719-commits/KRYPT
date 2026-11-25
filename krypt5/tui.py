@@ -325,3 +325,6 @@ def _do_solve(router: Router, arg: str, ctx: dict):
                             title=f"[{OK}]flag[/]", subtitle=f"[{DIM}]via {res.method}"
                             f"{' · ' + ','.join(res.brains_used) if res.brains_used else ''}[/]",
                             border_style=OK, expand=False))
+    else:
+        console.print(f"[{ERR}]no flag after {res.steps} steps[/] [{DIM}]— try /solve {path} --brain agy-hydrogen[/]")
+    console.print()
