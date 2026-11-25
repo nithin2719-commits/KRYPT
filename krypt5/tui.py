@@ -337,3 +337,6 @@ def run():
 
     _welcome(router)
     ctx: dict = {}
+
+    try:
+        from prompt_toolkit import PromptSession
