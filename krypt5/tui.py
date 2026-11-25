@@ -331,3 +331,6 @@ def _do_solve(router: Router, arg: str, ctx: dict):
 
 
 def run():
+    ensure_config_scaffold()
+    router = Router()
+    conv = Conversation(system=SYSTEM_PROMPT)
