@@ -316,3 +316,6 @@ def _do_solve(router: Router, arg: str, ctx: dict):
         console.print(f"  [{tag}]{kind}[/] [{DIM}]{detail}[/]")
 
     res = solve("Recover the flag from these files.", str(Path(path).expanduser()),
+                router, expect_prefix=prefix, on_event=ev, hub=hub)
+    if brain:
+        router.pin(None)
