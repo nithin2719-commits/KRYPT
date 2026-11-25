@@ -334,3 +334,6 @@ def run():
     ensure_config_scaffold()
     router = Router()
     conv = Conversation(system=SYSTEM_PROMPT)
+
+    _welcome(router)
+    ctx: dict = {}
