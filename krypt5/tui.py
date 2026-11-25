@@ -328,3 +328,6 @@ def _do_solve(router: Router, arg: str, ctx: dict):
     else:
         console.print(f"[{ERR}]no flag after {res.steps} steps[/] [{DIM}]— try /solve {path} --brain agy-hydrogen[/]")
     console.print()
+
+
+def run():
