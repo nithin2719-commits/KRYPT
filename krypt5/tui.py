@@ -370,3 +370,6 @@ def run():
             if ctx.get("hub"):
                 ctx["hub"].shutdown()
             console.print(f"[{DIM}]bye[/]")
+            return
+        if not line:
+            continue
