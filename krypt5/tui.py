@@ -358,3 +358,6 @@ def run():
                         f"  ·  mcp: {mcp}    drag a file to solve  ·  /solve  ·  /help  ·  /quit")
 
         sess = PromptSession(history=FileHistory(str(CONFIG_DIR / "history")),
+                             style=pt_style, bottom_toolbar=toolbar)
+        ask = lambda: sess.prompt(HTML(f'<prompt>{MARK} </prompt>'))
+    except Exception:
