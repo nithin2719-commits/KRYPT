@@ -361,3 +361,6 @@ def run():
                              style=pt_style, bottom_toolbar=toolbar)
         ask = lambda: sess.prompt(HTML(f'<prompt>{MARK} </prompt>'))
     except Exception:
+        ask = lambda: input("> ")
+
+    while True:
