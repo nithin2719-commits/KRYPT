@@ -385,3 +385,6 @@ def run():
             cmd, arg = cmd.lower(), arg.strip()
             if cmd in ("quit", "exit", "q"):
                 if ctx.get("hub"):
+                    ctx["hub"].shutdown()
+                console.print(f"[{DIM}]bye[/]"); return
+            elif cmd in ("help", "h", "?"):
