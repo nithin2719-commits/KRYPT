@@ -355,3 +355,6 @@ def run():
             pinned = router.pinned or "auto"
             mcp = "on" if (ctx.get("hub") and ctx["hub"].active) else "off"
             return HTML(f"  <bt-ok>⚡ {n} brains</bt-ok>  ·  brain: <bt-accent>{pinned}</bt-accent>"
+                        f"  ·  mcp: {mcp}    drag a file to solve  ·  /solve  ·  /help  ·  /quit")
+
+        sess = PromptSession(history=FileHistory(str(CONFIG_DIR / "history")),
