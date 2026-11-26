@@ -349,3 +349,6 @@ def run():
             "bottom-toolbar": f"bg:#1e2030 {DIM}",
             "bt-accent": A, "bt-ok": OK,
         })
+
+        def toolbar():
+            n = sum(1 for _, s in router.roster() if s == "ready")
