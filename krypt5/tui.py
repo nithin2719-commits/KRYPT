@@ -379,3 +379,6 @@ def run():
         if dropped:
             _drag_solve(router, ctx, dropped)
             continue
+
+        if line.startswith("/"):
+            cmd, _, arg = line[1:].partition(" ")
