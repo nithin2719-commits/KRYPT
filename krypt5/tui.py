@@ -352,3 +352,6 @@ def run():
 
         def toolbar():
             n = sum(1 for _, s in router.roster() if s == "ready")
+            pinned = router.pinned or "auto"
+            mcp = "on" if (ctx.get("hub") and ctx["hub"].active) else "off"
+            return HTML(f"  <bt-ok>⚡ {n} brains</bt-ok>  ·  brain: <bt-accent>{pinned}</bt-accent>"
