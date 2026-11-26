@@ -367,3 +367,6 @@ def run():
         try:
             line = ask().strip()
         except (EOFError, KeyboardInterrupt):
+            if ctx.get("hub"):
+                ctx["hub"].shutdown()
+            console.print(f"[{DIM}]bye[/]")
