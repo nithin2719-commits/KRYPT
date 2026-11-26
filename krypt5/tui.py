@@ -382,3 +382,6 @@ def run():
 
         if line.startswith("/"):
             cmd, _, arg = line[1:].partition(" ")
+            cmd, arg = cmd.lower(), arg.strip()
+            if cmd in ("quit", "exit", "q"):
+                if ctx.get("hub"):
