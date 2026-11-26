@@ -364,3 +364,6 @@ def run():
         ask = lambda: input("> ")
 
     while True:
+        try:
+            line = ask().strip()
+        except (EOFError, KeyboardInterrupt):
