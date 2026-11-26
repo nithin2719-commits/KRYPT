@@ -376,3 +376,6 @@ def run():
 
         # drag-and-drop: the line is just file path(s) → solve them
         dropped = _dropped_paths(line)
+        if dropped:
+            _drag_solve(router, ctx, dropped)
+            continue
