@@ -373,3 +373,6 @@ def run():
             return
         if not line:
             continue
+
+        # drag-and-drop: the line is just file path(s) → solve them
+        dropped = _dropped_paths(line)
