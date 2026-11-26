@@ -346,3 +346,6 @@ def run():
         from .config import CONFIG_DIR
         pt_style = Style.from_dict({
             "prompt": f"{A} bold",
+            "bottom-toolbar": f"bg:#1e2030 {DIM}",
+            "bt-accent": A, "bt-ok": OK,
+        })
