@@ -343,3 +343,6 @@ def run():
         from prompt_toolkit.formatted_text import HTML
         from prompt_toolkit.history import FileHistory
         from prompt_toolkit.styles import Style
+        from .config import CONFIG_DIR
+        pt_style = Style.from_dict({
+            "prompt": f"{A} bold",
