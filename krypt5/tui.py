@@ -409,3 +409,6 @@ def run():
                     console.print(f"[{A}]pinned → {arg}[/]")
                 else:
                     console.print(f"[{ERR}]no brain '{arg}'[/] [{DIM}]— /brains[/]")
+            elif cmd == "add":
+                console.print(f"[{DIM}]{conv.add_file(arg)}[/]")
+            elif cmd == "img":
