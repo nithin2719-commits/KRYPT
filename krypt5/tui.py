@@ -415,3 +415,6 @@ def run():
                 console.print(f"[{DIM}]{conv.add_image(arg)}[/]")
             elif cmd == "system":
                 conv.system = arg; console.print(f"[{DIM}]system prompt set[/]")
+            elif cmd == "reset":
+                conv.reset(); console.print(f"[{DIM}]chat cleared[/]")
+            else:
