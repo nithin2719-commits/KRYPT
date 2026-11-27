@@ -421,3 +421,6 @@ def run():
                 console.print(f"[{ERR}]unknown /{cmd}[/] [{DIM}]— /help[/]")
             continue
 
+        # a pasted path that references a file, or a pasted challenge → classify & solve
+        paths = extract_local_paths(line)
+        if paths:
