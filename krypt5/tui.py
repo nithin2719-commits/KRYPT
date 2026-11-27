@@ -391,3 +391,6 @@ def run():
                 console.print(HELP)
             elif cmd == "solve":
                 _do_solve(router, arg, ctx)
+            elif cmd == "mcp":
+                hub = _get_hub(ctx)
+                if hub.active:
