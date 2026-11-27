@@ -403,3 +403,6 @@ def run():
             elif cmd in ("brains", "models") or (cmd == "model" and not arg):
                 console.print(_roster_table(router))
             elif cmd == "model":
+                if arg in ("auto", "off", "none"):
+                    router.pin(None); console.print(f"[{DIM}]failover restored[/]")
+                elif router.pin(arg):
