@@ -406,3 +406,6 @@ def run():
                 if arg in ("auto", "off", "none"):
                     router.pin(None); console.print(f"[{DIM}]failover restored[/]")
                 elif router.pin(arg):
+                    console.print(f"[{A}]pinned → {arg}[/]")
+                else:
+                    console.print(f"[{ERR}]no brain '{arg}'[/] [{DIM}]— /brains[/]")
