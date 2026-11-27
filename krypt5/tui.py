@@ -400,3 +400,6 @@ def run():
                 else:
                     console.print(f"[{WARN}]no MCP servers connected[/] [{DIM}]{hub.errors}[/]")
                     console.print(f"[{DIM}]start hexstrike: ~/tools/hexstrike-ai/start-hexstrike.sh[/]")
+            elif cmd in ("brains", "models") or (cmd == "model" and not arg):
+                console.print(_roster_table(router))
+            elif cmd == "model":
