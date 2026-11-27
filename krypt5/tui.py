@@ -424,3 +424,6 @@ def run():
         # a pasted path that references a file, or a pasted challenge → classify & solve
         paths = extract_local_paths(line)
         if paths:
+            _drag_solve(router, ctx, paths)
+            continue
+        if looks_like_challenge(line):
