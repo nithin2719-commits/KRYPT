@@ -427,3 +427,6 @@ def run():
             _drag_solve(router, ctx, paths)
             continue
         if looks_like_challenge(line):
+            _solve_text(router, ctx, line)
+            continue
+
