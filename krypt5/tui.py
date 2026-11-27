@@ -412,3 +412,6 @@ def run():
             elif cmd == "add":
                 console.print(f"[{DIM}]{conv.add_file(arg)}[/]")
             elif cmd == "img":
+                console.print(f"[{DIM}]{conv.add_image(arg)}[/]")
+            elif cmd == "system":
+                conv.system = arg; console.print(f"[{DIM}]system prompt set[/]")
