@@ -397,3 +397,6 @@ def run():
                     for srv, tools in hub.tool_index().items():
                         console.print(f"[{OK}]● {srv}[/] [{DIM}]{len(tools)} tools[/]  "
                                       f"[{DIM}]{', '.join(tools[:10])}…[/]")
+                else:
+                    console.print(f"[{WARN}]no MCP servers connected[/] [{DIM}]{hub.errors}[/]")
+                    console.print(f"[{DIM}]start hexstrike: ~/tools/hexstrike-ai/start-hexstrike.sh[/]")
