@@ -335,6 +335,8 @@ def xor_bruteforce(b: bytes) -> list[dict]:
     hits = []
     for k in range(256):
         dec = bytes(c ^ k for c in b)
+        if _printable_ratio(dec) < 1.0:
+            continue
         fl = scan_text(dec.decode("latin-1", "replace"), strict=True)
         if fl:
             hits.append({"key": k, "text": dec.decode("latin-1", "replace"),
@@ -491,13 +493,13 @@ def xor_repeating_crib(b: bytes) -> list[dict]:
     (CTF xor keys are words; non-printable keys are covered by single-byte brute)
     and the full plaintext must be text. Returns at most one hit.
     """
-    if len(b) < 5:
+    if len(b) < 6:
         return []
     for crib in _xor_cribs():
         clen = len(crib)
-        if len(b) < clen + 1:  # need ≥1 byte beyond the key to verify
+        if len(b) < clen + 2 or clen < 3:  # need >=2 bytes beyond key to verify
             continue
-        for klen in range(1, clen):
+        for klen in range(1, clen - 1):
             key = bytes(b[i] ^ crib[i] for i in range(klen))
             # the repeating key must reproduce the WHOLE crib, and be printable
             if any(b[i] ^ key[i % klen] != crib[i] for i in range(clen)):
@@ -505,12 +507,15 @@ def xor_repeating_crib(b: bytes) -> list[dict]:
             if not all(32 <= k <= 126 for k in key):
                 continue
             dec = bytes(b[i] ^ key[i % klen] for i in range(len(b)))
-            if _printable_ratio(dec) < 0.9:
+            if _printable_ratio(dec) < 1.0:
                 continue
-            fl = scan_text(dec.decode("latin-1", "replace"), strict=True)
+            text = dec.decode("latin-1", "replace")
+            fl = [
+                f for f in scan_text(text, strict=True)
+                if "{" in f["flag"] and len(f["flag"].split("{", 1)[1].rstrip("}")) >= 3
+            ]
             if fl:
-                return [{"key": key, "text": dec.decode("latin-1", "replace"),
-                         "flags": fl}]
+                return [{"key": key, "text": text, "flags": fl}]
     return []
 
 

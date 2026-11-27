@@ -85,6 +85,27 @@ class CTFTask:
         self.stages_run: List[str] = []
         self.report_md: str = ""
         self.workdir: str = os.path.join(WORKSPACE, "tasks", self.id)
+        self.retry_count: int = 0
+        self.max_retries: int = 1
+        self.next_retry_at: float = 0.0
+        self.execution_log: List[dict] = []
+
+    def add_log(self, stage: str, message: str, level: str = "info") -> None:
+        entry = {
+            "ts": dt.datetime.now().isoformat(timespec="seconds"),
+            "stage": stage,
+            "level": level,
+            "message": message,
+        }
+        self.execution_log.append(entry)
+        if len(self.execution_log) > 200:
+            self.execution_log = self.execution_log[-200:]
+        try:
+            os.makedirs(self.workdir, exist_ok=True)
+            with open(os.path.join(self.workdir, "execution.log"), "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(entry, default=str) + "\n")
+        except OSError:
+            pass
 
     def to_dict(self) -> dict:
         return {
@@ -110,6 +131,10 @@ class CTFTask:
             "error": self.error,
             "stages_run": self.stages_run,
             "workdir": self.workdir,
+            "retry_count": self.retry_count,
+            "max_retries": self.max_retries,
+            "next_retry_at": self.next_retry_at,
+            "execution_log": self.execution_log[-40:],
         }
 
     @classmethod
@@ -138,6 +163,10 @@ class CTFTask:
         t.error = data.get("error", "")
         t.stages_run = data.get("stages_run", [])
         t.workdir = data.get("workdir", os.path.join(WORKSPACE, "tasks", t.id))
+        t.retry_count = int(data.get("retry_count", 0) or 0)
+        t.max_retries = int(data.get("max_retries", 1) or 1)
+        t.next_retry_at = float(data.get("next_retry_at", 0.0) or 0.0)
+        t.execution_log = list(data.get("execution_log") or [])
         return t
 
 
@@ -156,11 +185,20 @@ class CTFWorker:
         on_event: Optional[Callable[[str, Any], None]] = None,
         workdir: Optional[str] = None,
         strategy: str = "fifo",
+        concurrency: int = 1,
+        max_retries: int = 1,
+        retry_backoff_sec: float = 2.0,
+        dry_run: bool = False,
+        allow_mcp: bool = True,
+        allow_active: bool = False,
+        min_submit_confidence: int = 85,
+        sync_interval_sec: float = 0.0,
     ):
         self.event = event or "default"
         self.strategy = strategy or "fifo"
         self.workdir = os.path.abspath(workdir) if workdir else WORKSPACE
         self.queue_file = os.path.join(self.workdir, "worker_queue.json")
+        self.completed_file = os.path.join(self.workdir, "worker_completed.json")
         self.stats_file = os.path.join(self.workdir, "worker_stats.json")
         self.tasks_dir = os.path.join(self.workdir, "tasks")
 
@@ -172,9 +210,20 @@ class CTFWorker:
         self.poll_interval = max(0.2, float(poll_interval))
         self.on_event = on_event
 
+        self.concurrency = max(1, min(4, int(concurrency or 1)))
+        self.max_retries = max(0, int(max_retries))
+        self.retry_backoff_sec = max(0.01, float(retry_backoff_sec))
+        self.dry_run = bool(dry_run)
+        self.allow_mcp = bool(allow_mcp)
+        self.allow_active = bool(allow_active)
+        self.min_submit_confidence = max(0, min(100, int(min_submit_confidence)))
+        self.sync_interval_sec = max(0.0, float(sync_interval_sec))
+        self._last_sync_at = 0.0
+
         self._queue: List[CTFTask] = []
         self._completed: List[CTFTask] = []
         self._current_task: Optional[CTFTask] = None
+        self._active_tasks: Dict[str, CTFTask] = {}
         self._seen_inbox_files: Set[str] = set()
 
         self._lock = threading.Lock()
@@ -210,6 +259,12 @@ class CTFWorker:
                     json.dump(q_data, fh, indent=2)
                 os.replace(tmp, self.queue_file)
 
+                c_data = [t.to_dict() for t in self._completed[-200:]]
+                c_tmp = self.completed_file + ".tmp"
+                with open(c_tmp, "w", encoding="utf-8") as fh:
+                    json.dump(c_data, fh, indent=2)
+                os.replace(c_tmp, self.completed_file)
+
                 stats = {
                     "total_points": self.total_points,
                     "solves_count": self.solves_count,
@@ -229,7 +284,17 @@ class CTFWorker:
             if os.path.exists(self.queue_file):
                 with open(self.queue_file, "r", encoding="utf-8") as fh:
                     raw = json.load(fh)
-                    self._queue = [CTFTask.from_dict(d) for d in raw if isinstance(d, dict)]
+                    loaded = [CTFTask.from_dict(d) for d in raw if isinstance(d, dict)]
+                    # Crash recovery: reset interrupted in-progress tasks back to pending
+                    for t in loaded:
+                        if t.status in ("triage", "solving", "escalating", "submitting", "running"):
+                            t.status = "pending"
+                            t.add_log("recovery", "Recovered interrupted task back to pending after restart", level="warn")
+                    self._queue = loaded
+            if os.path.exists(self.completed_file):
+                with open(self.completed_file, "r", encoding="utf-8") as fh:
+                    raw_c = json.load(fh)
+                    self._completed = [CTFTask.from_dict(d) for d in raw_c if isinstance(d, dict)]
             if os.path.exists(self.stats_file):
                 with open(self.stats_file, "r", encoding="utf-8") as fh:
                     st = json.load(fh)
@@ -248,8 +313,9 @@ class CTFWorker:
         points: int = 0,
         challenge_id: str = "",
         files: Optional[List[str]] = None,
+        force: bool = False,
     ) -> CTFTask:
-        """Enqueue a new challenge into the worker queue."""
+        """Enqueue a new challenge into the worker queue (deduplicated across active and solved)."""
         task = CTFTask(
             target=target,
             name=name,
@@ -261,14 +327,23 @@ class CTFWorker:
             flag_format=self.flag_format,
             files=files,
         )
+        task.max_retries = self.max_retries
+        task.workdir = os.path.join(self.tasks_dir, task.id)
         with self._lock:
-            # Check duplicate by challenge_id or target
-            for existing in self._queue:
-                if challenge_id and existing.challenge_id == challenge_id:
-                    return existing
-                if target and existing.target == target and not briefing:
-                    return existing
+            if not force:
+                for existing in self._queue:
+                    if challenge_id and existing.challenge_id == challenge_id:
+                        return existing
+                    if target and existing.target == target and existing.briefing == (briefing or "").strip():
+                        return existing
+                for done_t in self._completed:
+                    if done_t.status == "solved":
+                        if challenge_id and done_t.challenge_id == challenge_id:
+                            return done_t
+                        if target and done_t.target == target and done_t.briefing == (briefing or "").strip():
+                            return done_t
             self._queue.append(task)
+        task.add_log("enqueue", f"Enqueued {task.name} ({task.category}, pts={task.points})")
         self._save_state()
         self._emit("task_enqueued", task.to_dict())
         return task
@@ -372,20 +447,29 @@ class CTFWorker:
 
                 self._seen_inbox_files.add(full_path)
 
-                # Auto-unpack archives
+                # Auto-unpack archives safely (Zip-Slip protected)
+                from .automation import get_automation_engine
+                auto_eng = get_automation_engine()
                 if zipfile.is_zipfile(full_path):
-                    extract_dir = os.path.join(WORKSPACE, "extracted", os.path.splitext(item)[0])
+                    extract_dir = os.path.join(self.workdir, "extracted", os.path.splitext(item)[0])
                     os.makedirs(extract_dir, exist_ok=True)
+                    real_base = os.path.realpath(extract_dir)
                     try:
                         with zipfile.ZipFile(full_path, "r") as zf:
+                            for member in zf.infolist():
+                                target_path = os.path.realpath(os.path.join(real_base, member.filename))
+                                if not (target_path == real_base or target_path.startswith(real_base + os.sep)):
+                                    raise ValueError(f"Blocked unsafe zip path: {member.filename}")
                             zf.extractall(extract_dir)
-                        # Find primary file inside archive
                         candidates = [os.path.join(extract_dir, f) for f in os.listdir(extract_dir) if not f.startswith(".")]
                         for cand in candidates:
+                            auto_eng.dispatch("on_file_drop", {"path": cand}, dedup_key=cand)
                             self.enqueue(target=cand, name=f"{item}::{os.path.basename(cand)}")
                     except Exception:
+                        auto_eng.dispatch("on_file_drop", {"path": full_path}, dedup_key=full_path)
                         self.enqueue(target=full_path, name=item)
                 else:
+                    auto_eng.dispatch("on_file_drop", {"path": full_path}, dedup_key=full_path)
                     self.enqueue(target=full_path, name=item)
 
     # -------------------------------------------------------------------------
@@ -583,8 +667,29 @@ class CTFWorker:
                 except Exception:
                     pass
 
-        # WEB: SSTI / SQLi automated probes and JWT attacks
+        # REV: symbolic.py (deadline-aware crackme recovery)
+        if (cat in ("rev", "pwn", "binary", "auto")) and target and os.path.isfile(target):
+            try:
+                from .solvers import symbolic
+                if symbolic.static_precheck(target).get("candidate"):
+                    sym_res = symbolic.solve(target, task.workdir)
+                    for f in sym_res.get("flags", []):
+                        f["source"] = "symbolic_crackme"
+                        found_flags.append(f)
+            except Exception:
+                pass
+
+        # WEB: Fingerprinting, SSTI / SQLi automated probes and JWT attacks
         if (cat in ("web", "url", "auto")) and target and target.startswith(("http://", "https://")):
+            try:
+                from .solvers import web_fingerprint
+                fp_res = web_fingerprint.solve(target, task.workdir)
+                for f in fp_res.get("flags", []):
+                    f["source"] = "web_fingerprint"
+                    found_flags.append(f)
+            except Exception:
+                pass
+
             try:
                 from .solvers import jwt_web
                 web_probe = jwt_web.probe_ssti_sqli(target)
@@ -606,15 +711,23 @@ class CTFWorker:
         return found_flags
 
     def _execute_tier3_agent_escalation(self, task: CTFTask) -> List[dict]:
-        """Tier 3: Autonomous AI Agent Escalation (ALL.AUTO / Claude MCP / AGY)."""
+        """Tier 3: Autonomous AI Agent Escalation (ALL.AUTO / GOD / Swarm / Claude MCP / AGY)."""
         task.stages_run.append("tier3_agent_escalation")
         from gui import server as gui_server
 
         engine = self.escalate_engine
-        if engine == "none":
+        if engine in ("none", "off", "triage"):
             return []
 
-        if engine == "swarm":
+        if engine == "god":
+            from .god import GodSolver
+            res = GodSolver(event="", flag_format=task.flag_format, auto_submit=False).solve(
+                target=task.target,
+                briefing=task.briefing,
+                category=task.category,
+                flag_format=task.flag_format,
+            )
+        elif engine == "swarm":
             from .swarm import get_swarm
             res = get_swarm(event=task.event, flag_format=task.flag_format).solve(
                 target=task.target,
@@ -653,140 +766,206 @@ class CTFWorker:
         task.report_md = res.get("markdown", "") or task.report_md
         return res.get("flags") or []
 
-    def _validate_and_filter_flags(self, flags: List[dict], flag_format: str = "") -> List[dict]:
-        """Strict validation: ensure format matches, exclude placeholders and noise."""
+    def _validate_and_filter_flags(self, flags: List[dict], flag_format: str = "", target: str = "") -> List[dict]:
+        """Strict validation: ensure format matches, exclude placeholders, and calibrate confidence."""
+        from .planner import verify_flag_candidate
+
         valid: List[dict] = []
         fmt = flag_format or self.flag_format
-        fmt_regex = re.compile(fmt) if fmt else None
-
+        seen: set[str] = set()
         for f in flags:
-            candidate = f.get("flag", "").strip()
-            if not candidate:
+            vf = verify_flag_candidate(f, fmt, target=target)
+            cand = vf.get("flag", "")
+            if not cand or not vf.get("verified") or cand in seen:
                 continue
-            # Filter obvious placeholder junk
-            if any(p in candidate.lower() for p in ("flag{here", "flag{test", "flag{password", "flag{your_flag")):
-                continue
-            if fmt_regex and not fmt_regex.search(candidate):
-                continue
-            valid.append(f)
+            seen.add(cand)
+            clean = dict(f)
+            clean["flag"] = cand
+            clean["confidence"] = vf["confidence"]
+            valid.append(clean)
+        valid.sort(key=lambda d: (-int(d.get("confidence", 50)), -len(d.get("flag", ""))))
         return valid
 
     def process_task(self, task: CTFTask) -> bool:
-        """Execute active worker solving cycle on a single challenge."""
+        """Execute active worker solving cycle on a single challenge with retry & recovery."""
+        from .automation import get_automation_engine
+
         task.started_at = time.time()
         task.status = "triage"
         os.makedirs(task.workdir, exist_ok=True)
-        self._current_task = task
+        task.add_log("start", f"Starting attempt {task.retry_count + 1}/{task.max_retries + 1} (engine={self.escalate_engine}, dry_run={self.dry_run})")
+        with self._lock:
+            self._current_task = task
+            self._active_tasks[task.id] = task
         self._emit("task_started", task.to_dict())
+
+        requeue_for_retry = False
+        auto_eng = get_automation_engine()
 
         try:
             # 1. Tier 1: Instant Triage
             flags = self._execute_tier1_triage(task)
-            flags = self._validate_and_filter_flags(flags, task.flag_format)
+            flags = self._validate_and_filter_flags(flags, task.flag_format, target=task.target)
+            task.add_log("tier1", f"Tier 1 triage produced {len(flags)} verified candidate(s)")
 
             # 2. Tier 2: Heuristic Domain Solvers
             if not flags:
                 task.status = "solving"
                 self._emit("task_phase_change", {"task": task.id, "phase": "tier2_solvers"})
                 t2_flags = self._execute_tier2_solvers(task)
-                flags.extend(self._validate_and_filter_flags(t2_flags, task.flag_format))
+                flags.extend(self._validate_and_filter_flags(t2_flags, task.flag_format, target=task.target))
+                task.add_log("tier2", f"Tier 2 solvers produced {len(flags)} candidate(s)")
 
             # 3. Tier 3: AI Agent Escalation
-            if not flags and self.escalate_engine != "none":
+            if not flags and self.escalate_engine not in ("none", "off", "triage"):
                 task.status = "escalating"
                 self._emit("task_phase_change", {"task": task.id, "phase": "tier3_agent_escalation"})
                 t3_flags = self._execute_tier3_agent_escalation(task)
-                flags.extend(self._validate_and_filter_flags(t3_flags, task.flag_format))
+                flags.extend(self._validate_and_filter_flags(t3_flags, task.flag_format, target=task.target))
+                task.add_log("tier3", f"Tier 3 ({self.escalate_engine}) produced {len(flags)} candidate(s)")
 
             task.flags = flags
 
-            # 4. Handle flag discovery & auto-submission
+            # 4. Handle flag discovery & permission-gated auto-submission
             if flags:
-                top_flag = flags[0]["flag"]
+                top_entry = flags[0]
+                top_flag = top_entry["flag"]
+                top_conf = int(top_entry.get("confidence", 50))
                 task.solved_flag = top_flag
-                task.solved_by = flags[0].get("source", "worker")
+                task.solved_by = top_entry.get("source", "worker")
+                task.add_log("captured", f"Captured flag via {task.solved_by} (conf={top_conf})")
 
-                # Auto-submit if configured and linked to scoreboard
                 if self.auto_submit and task.challenge_id:
-                    task.status = "submitting"
-                    self._emit("task_phase_change", {"task": task.id, "phase": "submitting_flag"})
-                    verdict = self.scoreboard.submit_flag(top_flag, task.challenge_id)
-                    task.submission_verdict = verdict
-                    if verdict.get("status") == "correct":
-                        self.total_points += task.points
-                        self._emit("flag_submitted_correct", {"task": task.id, "flag": top_flag, "points": task.points})
-                    elif verdict.get("status") == "already_solved":
-                        self._emit("flag_already_solved", {"task": task.id, "flag": top_flag})
+                    if self.dry_run:
+                        task.submission_verdict = {"status": "dry_run", "message": "Skipped submission (dry_run=True)"}
+                        task.add_log("submit", "Skipped scoreboard submit (dry_run=True)")
+                    elif top_conf < self.min_submit_confidence:
+                        task.submission_verdict = {
+                            "status": "skipped_low_confidence",
+                            "message": f"Confidence {top_conf} < min_submit_confidence {self.min_submit_confidence}",
+                        }
+                        task.add_log("submit", task.submission_verdict["message"], level="warn")
                     else:
-                        self._emit("flag_submission_rejected", {"task": task.id, "verdict": verdict})
+                        task.status = "submitting"
+                        self._emit("task_phase_change", {"task": task.id, "phase": "submitting_flag"})
+                        verdict = self.scoreboard.submit_flag(top_flag, task.challenge_id)
+                        task.submission_verdict = verdict
+                        task.add_log("submit", f"Scoreboard verdict: {verdict.get('status')} — {verdict.get('message')}")
+                        if verdict.get("status") == "correct":
+                            self.total_points += task.points
+                            self._emit("flag_submitted_correct", {"task": task.id, "flag": top_flag, "points": task.points})
+                        elif verdict.get("status") == "already_solved":
+                            self._emit("flag_already_solved", {"task": task.id, "flag": top_flag})
+                        else:
+                            self._emit("flag_submission_rejected", {"task": task.id, "verdict": verdict})
 
                 # Vault save & writeup generation
                 try:
                     ensure_event(task.event)
                     add_solve(
                         event_name=task.event,
-                        triage_result={"target": {"raw": task.target or task.name}, "workdir": task.workdir, "steps": []},
+                        res={
+                            "target": {"kind": "worker", "subkind": task.category, "raw": task.target or task.name},
+                            "workdir": task.workdir,
+                            "briefing": task.briefing,
+                            "steps": [{"step": task.solved_by or "worker",
+                                       "summary": f"Solved {task.name} ({task.category})",
+                                       "output": task.report_md[:2000],
+                                       "flags": flags}],
+                        },
                         flag=top_flag,
                         engine=task.solved_by,
                     )
-                except Exception:
-                    pass
+                except Exception as ve:
+                    task.add_log("vault", f"Vault save warning: {ve}", level="warn")
 
-                # Webhook alert (Discord / Slack / Telegram)
-                webhook_url = os.environ.get("CTF_WEBHOOK_URL", "")
-                if webhook_url:
-                    try:
-                        import urllib.request
-                        msg = {
-                            "content": f"🚩 **[KRYPT] FLAG CAPTURED!**\n> Challenge: `{task.name}` ({task.category})\n> Points: `+{task.points}`\n> Solved by: `{task.solved_by}`\n```\n{top_flag}\n```"
-                        }
-                        req = urllib.request.Request(
-                            webhook_url,
-                            data=json.dumps(msg).encode("utf-8"),
-                            headers={"Content-Type": "application/json", "User-Agent": "KRYPT/2.2"}
-                        )
-                        urllib.request.urlopen(req, timeout=5)
-                    except Exception:
-                        pass
+                auto_eng.dispatch(
+                    "on_flag_captured",
+                    {
+                        "task_id": task.id,
+                        "name": task.name,
+                        "category": task.category,
+                        "points": task.points,
+                        "flag": top_flag,
+                        "confidence": top_conf,
+                        "solved_by": task.solved_by,
+                    },
+                    dedup_key=f"{task.id}:{top_flag}",
+                )
 
                 task.status = "solved"
-                self.solves_count += 1
+                with self._lock:
+                    self.solves_count += 1
                 self._emit("task_solved", task.to_dict())
                 return True
             else:
                 task.status = "failed"
                 task.error = "No flag captured within available solver budget"
-                self.fails_count += 1
+                task.add_log("failed", task.error, level="warn")
+                with self._lock:
+                    self.fails_count += 1
                 self._emit("task_failed", task.to_dict())
                 return False
 
         except Exception as e:
+            err_msg = f"Worker exception: {e}"
+            task.add_log("error", err_msg, level="error")
+            auto_eng.dispatch("on_task_failure", {"task_id": task.id, "name": task.name, "error": str(e)})
+            if task.retry_count < task.max_retries:
+                task.retry_count += 1
+                backoff = self.retry_backoff_sec * task.retry_count
+                task.next_retry_at = time.time() + backoff
+                task.status = "pending"
+                task.error = err_msg
+                requeue_for_retry = True
+                task.add_log("retry", f"Scheduled retry {task.retry_count}/{task.max_retries} in {backoff:.1f}s", level="warn")
+                self._emit("task_retry_scheduled", task.to_dict())
+                return False
             task.status = "failed"
-            task.error = f"Worker exception: {e}"
-            self.fails_count += 1
+            task.error = err_msg
+            with self._lock:
+                self.fails_count += 1
             self._emit("task_error", {"task": task.id, "error": str(e)})
             return False
         finally:
             task.finished_at = time.time()
             task.duration_sec = round(task.finished_at - task.started_at, 2)
-            self._current_task = None
             with self._lock:
-                if task in self._queue:
-                    self._queue.remove(task)
-                self._completed.append(task)
+                self._active_tasks.pop(task.id, None)
+                if self._current_task is task:
+                    self._current_task = None
+                if not requeue_for_retry:
+                    if task in self._queue:
+                        self._queue.remove(task)
+                    if task not in self._completed:
+                        self._completed.append(task)
             self._save_state()
 
-    def process_next(self) -> Optional[CTFTask]:
-        """Pops and executes the highest-priority queued challenge according to strategy."""
+    def _claim_next_task(self) -> Optional[CTFTask]:
+        now = time.time()
         with self._lock:
-            if not self._queue:
+            eligible = [
+                t for t in self._queue
+                if t.status == "pending" and t.id not in self._active_tasks and t.next_retry_at <= now
+            ]
+            if not eligible:
                 return None
             if self.strategy == "easy-first":
-                self._queue.sort(key=lambda t: (t.points if t.points > 0 else 999999, t.created_at))
+                eligible.sort(key=lambda t: (t.points if t.points > 0 else 999999, t.created_at))
             elif self.strategy == "high-points":
-                self._queue.sort(key=lambda t: (-t.points, t.created_at))
-            task = self._queue[0]
+                eligible.sort(key=lambda t: (-t.points, t.created_at))
+            else:
+                eligible.sort(key=lambda t: t.created_at)
+            task = eligible[0]
+            task.status = "triage"
+            self._active_tasks[task.id] = task
+            return task
 
+    def process_next(self) -> Optional[CTFTask]:
+        """Pops and executes the highest-priority eligible challenge according to strategy."""
+        task = self._claim_next_task()
+        if not task:
+            return None
         self.process_task(task)
         return task
 
@@ -811,14 +990,39 @@ class CTFWorker:
         self._emit("worker_stopped")
 
     def _worker_loop(self) -> None:
-        while not self._stop_event.is_set():
-            self._scan_inbox()
-            task = self.process_next()
-            if not task:
-                self.state = "idle"
-                time.sleep(self.poll_interval)
-            else:
-                self.state = "running"
+        import concurrent.futures
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=self.concurrency) as pool:
+            inflight: set[concurrent.futures.Future] = set()
+            while not self._stop_event.is_set():
+                self._scan_inbox()
+                if (
+                    self.sync_interval_sec > 0
+                    and self.scoreboard
+                    and self.scoreboard.is_configured
+                    and time.time() - self._last_sync_at >= self.sync_interval_sec
+                ):
+                    self._last_sync_at = time.time()
+                    try:
+                        self.sync_scoreboard()
+                    except Exception:
+                        pass
+
+                inflight = {f for f in inflight if not f.done()}
+                dispatched = False
+                while len(inflight) < self.concurrency and not self._stop_event.is_set():
+                    task = self._claim_next_task()
+                    if not task:
+                        break
+                    inflight.add(pool.submit(self.process_task, task))
+                    dispatched = True
+
+                if not inflight and not dispatched:
+                    self.state = "idle"
+                    self._stop_event.wait(self.poll_interval)
+                else:
+                    self.state = "running"
+                    self._stop_event.wait(0.15)
 
     def status(self) -> dict:
         """Return live health and statistics."""
@@ -828,7 +1032,10 @@ class CTFWorker:
                 "ok": True,
                 "state": self.state,
                 "event": self.event,
+                "strategy": self.strategy,
+                "flag_format": self.flag_format,
                 "queue_length": len(self._queue),
+                "active_count": len(self._active_tasks),
                 "completed_count": len(self._completed),
                 "solves_count": self.solves_count,
                 "fails_count": self.fails_count,
@@ -837,6 +1044,13 @@ class CTFWorker:
                 "inbox_dirs": self.inbox_dirs,
                 "auto_submit": self.auto_submit,
                 "escalate_engine": self.escalate_engine,
+                "concurrency": self.concurrency,
+                "max_retries": self.max_retries,
+                "dry_run": self.dry_run,
+                "allow_mcp": self.allow_mcp,
+                "allow_active": self.allow_active,
+                "min_submit_confidence": self.min_submit_confidence,
+                "sync_interval_sec": self.sync_interval_sec,
             }
 
 
@@ -848,6 +1062,8 @@ def get_worker(event: str = "default") -> CTFWorker:
     global _WORKER_INSTANCE
     if _WORKER_INSTANCE is None:
         _WORKER_INSTANCE = CTFWorker(event=event)
+    elif event and event != "default":
+        _WORKER_INSTANCE.event = event
     return _WORKER_INSTANCE
 
 
@@ -869,6 +1085,8 @@ def run_cli(worker: CTFWorker, continuous: bool = True) -> int:
                   f"{_C['d']}[{data.get('target') or data.get('briefing')[:40]}]{_C['x']}")
         elif ev == "task_phase_change":
             print(f"{_C['d']}[{ts}]{_C['x']} {_C['y']}[~]{_C['x']} Phase: {_C['b']}{data.get('phase')}{_C['x']}")
+        elif ev == "task_retry_scheduled":
+            print(f"{_C['d']}[{ts}]{_C['x']} {_C['y']}[↻]{_C['x']} Retry {data.get('retry_count')}/{data.get('max_retries')} scheduled for {data.get('name')}")
         elif ev == "task_solved":
             print(f"{_C['d']}[{ts}]{_C['x']} {_C['g']}[✓] SOLVED:{_C['x']} {_C['b']}{data.get('name')}{_C['x']} "
                   f"in {data.get('duration_sec')}s! Flag: {_C['g']}{_C['b']}{data.get('solved_flag')}{_C['x']}")

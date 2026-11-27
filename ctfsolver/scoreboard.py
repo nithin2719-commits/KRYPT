@@ -8,6 +8,7 @@ Supports:
 """
 from __future__ import annotations
 
+import http.cookiejar
 import json
 import os
 import re
@@ -16,7 +17,14 @@ import urllib.parse
 import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
 
+from . import policy
+
 CFG_PATH = os.path.expanduser("~/.config/krypt/config.json")
+
+# Shared cookie-aware opener so username/password session login works end-to-end
+# (CTFd/rCTF set a session cookie that authenticates every subsequent API call).
+_COOKIES = http.cookiejar.CookieJar()
+_OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(_COOKIES))
 
 # Regex for generic scoreboard response parsing
 _GEN_OK = re.compile(r"(?i)\b(correct|success|congrat|flag\s*accepted|points?\s*awarded|well\s*done)\b")
@@ -79,7 +87,12 @@ def _token(given: str = "") -> str:
 
 
 def _http_request(url: str, method: str = "GET", body: Optional[dict] = None,
-                  headers: Optional[dict] = None, timeout: int = 25) -> Tuple[int, Any]:
+                  headers: Optional[dict] = None, timeout: int = 25,
+                  form: Optional[dict] = None) -> Tuple[int, Any]:
+    # HARD FAIR-PLAY GATE: refuse any request that would unlock, buy, or read a
+    # hint before it ever leaves the process. See ctfsolver/policy.py.
+    policy.assert_fairplay(url, method, body if body is not None else form)
+
     hdr = {
         "User-Agent": "KRYPT-Active-CTF-Worker/2.0",
         "Accept": "application/json",
@@ -88,13 +101,16 @@ def _http_request(url: str, method: str = "GET", body: Optional[dict] = None,
         hdr.update(headers)
 
     data = None
-    if body is not None:
+    if form is not None:
+        hdr["Content-Type"] = "application/x-www-form-urlencoded"
+        data = urllib.parse.urlencode(form).encode("utf-8")
+    elif body is not None:
         hdr["Content-Type"] = "application/json"
         data = json.dumps(body).encode("utf-8")
 
     req = urllib.request.Request(url, data=data, headers=hdr, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with _OPENER.open(req, timeout=timeout) as resp:
             raw = resp.read().decode("utf-8", "replace")
             code = resp.getcode()
     except urllib.error.HTTPError as e:
@@ -107,6 +123,29 @@ def _http_request(url: str, method: str = "GET", body: Optional[dict] = None,
         return code, json.loads(raw)
     except ValueError:
         return code, raw
+
+
+def _extract_ctfd_nonce(html: str) -> str:
+    """Pull the CSRF nonce CTFd embeds in its login page / JS init blob."""
+    for pat in (r'name=["\']nonce["\'][^>]*value=["\']([0-9a-fA-F]+)["\']',
+                r'["\']csrfNonce["\']\s*[:=]\s*["\']([0-9a-fA-F]+)["\']'):
+        m = re.search(pat, html)
+        if m:
+            return m.group(1)
+    return ""
+
+
+def _http_text(url: str, timeout: int = 25) -> Tuple[int, str]:
+    """GET raw text (login pages) through the shared cookie opener + fair-play gate."""
+    policy.assert_fairplay(url, "GET")
+    req = urllib.request.Request(url, headers={"User-Agent": "KRYPT-Active-CTF-Worker/2.0"})
+    try:
+        with _OPENER.open(req, timeout=timeout) as resp:
+            return resp.getcode(), resp.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, (e.read().decode("utf-8", "replace") if e.fp else "")
+    except (urllib.error.URLError, OSError, ValueError):
+        return 0, ""
 
 
 def _result(status: str, message: str, platform: str, http: int = 0, raw=None, points: int = 0) -> dict:
@@ -135,6 +174,64 @@ class Scoreboard:
     @property
     def is_configured(self) -> bool:
         return bool(self.url and self.token)
+
+    def login(self, username: str = "", password: str = "", persist: bool = True) -> dict:
+        """Take remote access from just a URL + credentials.
+
+        CTFd: performs a real session login (CSRF nonce + form POST), then mints an
+        API token so every later call is cleanly authenticated.
+        rCTF: exchanges a team token (pass it as ``password``) — or email/password —
+        for a bearer authToken.
+
+        On success the token is stored on this client and (by default) persisted to
+        ~/.config/krypt/config.json. Never touches a hint endpoint.
+        """
+        if not self.url:
+            return {"ok": False, "error": "No scoreboard URL set"}
+
+        if self.platform == "ctfd":
+            _, html = _http_text(f"{self.url}/login")
+            nonce = _extract_ctfd_nonce(html)
+            if not nonce:
+                return {"ok": False, "error": "Could not read CTFd login nonce (is the URL right?)"}
+            _http_request(f"{self.url}/login", "POST",
+                          form={"name": username, "password": password, "nonce": nonce, "_submit": "Submit"})
+            code, me = _http_request(f"{self.url}/api/v1/users/me")
+            if not (code == 200 and isinstance(me, dict) and me.get("success")):
+                return {"ok": False, "error": "CTFd login failed (check username/password)"}
+            user = (me.get("data") or {}).get("name", "")
+            # Mint an API token with a fresh nonce from a logged-in page.
+            _, page = _http_text(f"{self.url}/settings")
+            nonce2 = _extract_ctfd_nonce(page) or nonce
+            tcode, tok = _http_request(f"{self.url}/api/v1/tokens", "POST",
+                                       body={"description": "KRYPT god-mode"},
+                                       headers={"CSRF-Token": nonce2})
+            token = ""
+            if tcode in (200, 201) and isinstance(tok, dict) and tok.get("success"):
+                token = ((tok.get("data") or {}).get("value") or "").strip()
+            if not token:
+                return {"ok": False, "user": user,
+                        "error": "Logged in, but could not mint an API token automatically. "
+                                 "Create one in CTFd Settings → Access Tokens and pass it with --token."}
+            self.token = token
+            if persist:
+                save_scoreboard_config("ctfd", self.url, token=token)
+            return {"ok": True, "platform": "ctfd", "user": user, "token_minted": True}
+
+        elif self.platform == "rctf":
+            payload = {"teamToken": password} if not username else {"email": username, "password": password}
+            code, body = _http_request(f"{self.url}/api/v1/auth/login", "POST", body=payload)
+            if code == 200 and isinstance(body, dict) and str(body.get("kind", "")).startswith("good"):
+                token = ((body.get("data") or {}).get("authToken") or "").strip()
+                if token:
+                    self.token = token
+                    if persist:
+                        save_scoreboard_config("rctf", self.url, token=token)
+                    return {"ok": True, "platform": "rctf", "token_set": True}
+            msg = body.get("message") if isinstance(body, dict) else f"HTTP {code}"
+            return {"ok": False, "error": f"rCTF login failed: {msg}"}
+
+        return {"ok": False, "error": f"Interactive login not supported for platform '{self.platform}'; pass --token"}
 
     def test_connection(self) -> dict:
         """Verify scoreboard reachability and credentials."""
@@ -246,7 +343,10 @@ class Scoreboard:
                     loc = f["location"]
                     f_url = loc if loc.startswith("http") else f"{self.url}{loc}"
                     files.append(f_url)
-            return {
+            # Hints are intentionally passed through policy.scrub_challenge_detail,
+            # which drops their content and keeps only a count. KRYPT never reads a
+            # hint — the flag is earned without spending hint points.
+            return policy.scrub_challenge_detail({
                 "id": str(data.get("id")),
                 "name": data.get("name", ""),
                 "category": (data.get("category") or "misc").lower(),
@@ -254,9 +354,30 @@ class Scoreboard:
                 "description": data.get("description", ""),
                 "connection_info": data.get("connection_info", ""),
                 "files": files,
-                "hints": [h.get("content") if isinstance(h, dict) else str(h) for h in (data.get("hints") or [])],
+                "hints": data.get("hints") or [],
                 "solved": bool(data.get("solved_by_me")),
-            }
+            })
+
+        elif self.platform == "rctf":
+            # rCTF ships description + files inside the challenge listing itself.
+            for c in self.fetch_challenges():
+                if str(c.get("id")) == str(challenge_id):
+                    files = []
+                    for f in c.get("files") or []:
+                        if isinstance(f, str):
+                            files.append(f if f.startswith("http") else f"{self.url}{f}")
+                    return policy.scrub_challenge_detail({
+                        "id": str(c.get("id")),
+                        "name": c.get("name", ""),
+                        "category": (c.get("category") or "misc").lower(),
+                        "value": int(c.get("value") or 0),
+                        "description": c.get("description", ""),
+                        "connection_info": "",
+                        "files": files,
+                        "hints": [],
+                        "solved": bool(c.get("solved")),
+                    })
+            return {}
 
         return {}
 

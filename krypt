@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# KRYPT launcher. Opens the interactive TUI with no args, or forwards CLI args.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY="${CTF_PYTHON:-python3}"
+cd "$HERE"
+if [ "$#" -eq 0 ]; then
+  exec "$PY" -m ctfsolver --tui
+fi
+exec "$PY" -m ctfsolver "$@"

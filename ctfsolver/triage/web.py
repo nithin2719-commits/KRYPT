@@ -6,12 +6,13 @@ CTF paths; it does not brute-force or exploit anything on its own.
 """
 from __future__ import annotations
 
+import concurrent.futures
 import os
 import re
 import shutil
 from urllib.parse import urljoin
 
-from ..flags import scan_text
+from ..flags import scan_encoded, scan_text
 from ..runner import have, run
 
 
@@ -36,8 +37,8 @@ COMMON_PATHS = [
     "/robots.txt", "/sitemap.xml", "/.git/HEAD", "/.env", "/flag",
     "/flag.txt", "/admin", "/backup", "/.htaccess", "/index.php.bak",
     "/api", "/status", "/debug", "/.svn/entries", "/config.php.bak",
-    "/server-status", "/.DS_Store", "/swagger.json", "/graphql",
-    "/.well-known/security.txt",
+    "/server-status", "/.DS_Store", "/swagger.json", "/openapi.json",
+    "/graphql", "/.well-known/security.txt",
 ]
 _FORM = re.compile(r"<form[^>]*>(.*?)</form>", re.I | re.S)
 _ACTION = re.compile(r'action\s*=\s*["\']([^"\']*)', re.I)
@@ -51,14 +52,32 @@ def _curl(url: str, args: list[str], timeout: int = 20):
                 *args, url], timeout=timeout)
 
 
+def _probe_path(base_url: str, path: str) -> tuple[str, str, str, list[dict]]:
+    u = urljoin(base_url, path)
+    code = run([_CURL, "-s", "-k", "-o", "/dev/null", "-w", "%{http_code}",
+                "--max-time", "5", u], timeout=8).stdout.strip()
+    if not code or code in ("404", "000"):
+        return ("", "", "", [])
+    flags: list[dict] = []
+    snippet = ""
+    if code == "200":
+        r = run([_CURL, "-s", "-k", "-L", "--max-time", "5", u], timeout=8)
+        body = (r.stdout or "")[:32768]
+        if body:
+            flags = scan_text(body) + scan_encoded(body.encode("utf-8", "replace"))
+            snippet = body.strip().splitlines()[0][:120] if body.strip() else ""
+    return (code, u, snippet, flags)
+
+
 def triage(url: str, workdir: str) -> list[dict]:
     steps: list[dict] = []
 
     # Headers
-    r = _curl(url, ["-D", "-", "-o", "/dev/null"])
+    r_hdr = _curl(url, ["-D", "-", "-o", "/dev/null"])
+    hdr_text = r_hdr.stdout or r_hdr.stderr
     steps.append({"step": "headers", "summary": "response headers",
-                  "output": (r.stdout or r.stderr)[:2000],
-                  "flags": scan_text(r.stdout)})
+                  "output": hdr_text[:2000],
+                  "flags": scan_text(r_hdr.stdout)})
 
     # Body + flag sweep + comment/hint extraction
     r = _curl(url, [])
@@ -67,21 +86,35 @@ def triage(url: str, workdir: str) -> list[dict]:
              if any(k in ln.lower() for k in
                     ("<!--", "flag", "todo", "password", "secret", "api",
                      "hidden", "debug"))][:40]
+    body_flags = scan_text(body) + scan_encoded(body.encode("utf-8", "replace"))
     steps.append({"step": "body",
                   "summary": f"{len(body)} bytes; {len(hints)} hint line(s)",
-                  "output": "\n".join(hints), "flags": scan_text(body)})
+                  "output": "\n".join(hints), "flags": body_flags})
 
-    # Conventional CTF paths
-    hits = []
-    for p in COMMON_PATHS:
-        u = urljoin(url, p)
-        code = run([_CURL, "-s", "-k", "-o", "/dev/null", "-w", "%{http_code}",
-                    "--max-time", "8", u], timeout=12).stdout.strip()
-        if code and code not in ("404", "000"):
-            hits.append(f"{code}  {u}")
+    # Stack, Framework, WAF/CDN & Cookie Fingerprinting
+    try:
+        from ..solvers import web_fingerprint
+        fp_step = web_fingerprint.fingerprint_response(url, r_hdr.stdout, body)
+        steps.append(fp_step)
+    except Exception:
+        pass
+
+    # Concurrent Conventional CTF paths + 200-OK body sweep
+    hits: list[str] = []
+    path_flags: list[dict] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        futs = [pool.submit(_probe_path, url, p) for p in COMMON_PATHS]
+        for fut in futs:
+            try:
+                code, u, snippet, pflags = fut.result()
+                if code:
+                    hits.append(f"{code}  {u}" + (f"  ({snippet})" if snippet else ""))
+                    path_flags.extend(pflags)
+            except Exception:
+                pass
     steps.append({"step": "common-paths",
                   "summary": f"{len(hits)} interesting path(s)",
-                  "output": "\n".join(hits), "flags": []})
+                  "output": "\n".join(hits), "flags": path_flags})
 
     # Forms & inputs — the attack surface (SQLi / XSS / SSTI / upload targets)
     forms = []
@@ -96,8 +129,7 @@ def triage(url: str, workdir: str) -> list[dict]:
                       "output": "\n".join(forms[:20]), "flags": []})
 
     # JWT in body/headers? Auto-decode and sweep payload
-    jwts = set(_COOKIE_JWT.findall(body)) | set(_COOKIE_JWT.findall(
-        _curl(url, ["-D", "-", "-o", "/dev/null"]).stdout))
+    jwts = set(_COOKIE_JWT.findall(body)) | set(_COOKIE_JWT.findall(r_hdr.stdout))
     if jwts:
         jwt_details, jwt_flags = [], []
         try:
@@ -145,11 +177,16 @@ def triage(url: str, workdir: str) -> list[dict]:
                           "summary": "hidden parameter discovery",
                           "output": out.stdout[:2000], "flags": []})
 
-    # Weaponized Exploit Payload Forge (Pickle, Node-serialize, Jinja2 SSTI)
+    # Weaponized Exploit Payload Forge — only when stack or probe hints at SSTI/Pickle/Node
     try:
-        from ..solvers import payload_forge
-        forge_res = payload_forge.solve("cat flag*")
-        steps.append(forge_res)
+        cue_blob = (r_hdr.stdout + "\n" + body[:16000]).lower()
+        has_ssti_or_deser = any(
+            k in cue_blob for k in ("werkzeug", "flask", "jinja", "pickle", "express", "connect.sid", "serialize")
+        ) or any("ssti" in str(st.get("output", "")).lower() for st in steps)
+        if has_ssti_or_deser:
+            from ..solvers import payload_forge
+            forge_res = payload_forge.solve("cat flag*")
+            steps.append(forge_res)
     except Exception:
         pass
 

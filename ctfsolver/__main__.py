@@ -155,7 +155,7 @@ def to_markdown(res: dict) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="ctf-solver")
     ap.add_argument("target", nargs="*",
-                    help="file path, http(s) URL, host:port, or command ('worker', 'queue [list|clear|add]', 'submit <flag>', 'sync')")
+                    help="file path, http(s) URL, host:port, or command ('worker', 'god', 'plan', 'mcp', 'mcp-server', 'triggers', 'queue [list|clear|add]', 'submit <flag>', 'sync')")
     ap.add_argument("--ai", action="store_true",
                     help="also ask the local Ollama model for a hypothesis")
     ap.add_argument("--json", action="store_true",
@@ -182,17 +182,23 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--flag-format", default="",
                     help="custom flag format (e.g. picoCTF{...})")
 
-    # Active CTF Worker arguments
+    # Active CTF Worker & Automation arguments
     ap.add_argument("--worker", action="store_true",
-                    help="run ACTIVE CTF WORKER: autonomous multi-tier solving loop & queue manager")
+                    help="run ACTIVE CTF WORKER: autonomous multi-tier solver loop & queue manager")
     ap.add_argument("--inbox", nargs="+", metavar="DIR",
                     help="inbox directories to monitor for challenge drops in worker mode")
     ap.add_argument("--ctfd", default="",
                     help="CTFd scoreboard URL (e.g. https://demo.ctfd.io)")
     ap.add_argument("--token", default="",
                     help="scoreboard API token")
+    ap.add_argument("--platform", choices=["ctfd", "rctf", "generic"], default="ctfd",
+                    help="scoreboard platform for campaign/worker (ctfd, rctf, generic)")
+    ap.add_argument("--login", default="",
+                    help="campaign login as USER:PASS (CTFd) or TEAMTOKEN (rCTF) — KRYPT takes access from just the URL")
+    ap.add_argument("--limit", type=int, default=0,
+                    help="campaign: only attempt the first N challenges (0 = all)")
     ap.add_argument("--no-submit", action="store_true",
-                    help="disable automatic scoreboard submission in worker mode")
+                    help="disable automatic scoreboard submission in worker/campaign mode")
     ap.add_argument("--once", action="store_true",
                     help="worker single pass over inbox/queue then exit")
     ap.add_argument("--status", action="store_true",
@@ -215,20 +221,154 @@ def main(argv: list[str] | None = None) -> int:
                     help="challenge points for queueing")
     ap.add_argument("--strategy", choices=["fifo", "easy-first", "high-points"], default="fifo",
                     help="worker queue priority strategy (fifo, easy-first [lowest points first], high-points [highest points first])")
+    ap.add_argument("--concurrency", type=int, default=1,
+                    help="worker parallel task concurrency (1-4)")
+    ap.add_argument("--max-retries", type=int, default=1,
+                    help="max retries for transient worker task failures")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="worker dry-run mode (solves locally without scoreboard submission)")
+    ap.add_argument("--allow-active", action="store_true",
+                    help="permit active/exploitation MCP tools (disabled by default)")
+    ap.add_argument("--sync-interval", type=float, default=0.0,
+                    help="periodic scoreboard sync interval in seconds in worker mode")
     ap.add_argument("--god", action="store_true",
-                    help="run autonomous multi-engine solver across all tiers")
+                    help="(default) run the autonomous multi-engine god-mode solver across all tiers")
+    ap.add_argument("--basic", "--triage", action="store_true", dest="basic",
+                    help="opt OUT of god mode: run only the lightweight first-pass triage")
+    ap.add_argument("--tui", action="store_true",
+                    help="launch the interactive KRYPT Terminal UI (also default when run with no args in a TTY)")
     args = ap.parse_args(argv)
 
     # Subcommand normalization
     raw_targets = args.target if isinstance(args.target, list) else ([args.target] if args.target else [])
     cmd = raw_targets[0].lower().strip() if raw_targets else ""
 
-    if cmd == "worker":
+    if cmd == "tui":
+        args.tui = True
+        args.target = ""
+    elif cmd in ("mcp-server", "mcp_server"):
+        from .mcp_server import main as mcp_srv_main
+        return mcp_srv_main()
+    elif cmd == "mcp":
+        from .mcp_hub import get_mcp_hub
+        hub = get_mcp_hub()
+        sub = raw_targets[1].lower().strip() if len(raw_targets) > 1 else "list"
+        if sub in ("list", "check"):
+            srvs = hub.list_servers(check_health=(sub == "check"))
+            if args.json:
+                print(json.dumps({"sdk_available": hub.sdk_available(), "servers": srvs}, indent=2))
+            else:
+                print(f"MCP Python SDK: {'ready' if hub.sdk_available() else 'missing'}")
+                for s in srvs:
+                    mark = "✓" if s["ready"] else "○"
+                    print(f"  {mark} {s['name']:20s} [{s['permission_tier']:9s}] {s['reason']} — {s['description']}")
+            return 0
+        if sub == "export":
+            print(json.dumps(hub.export_client_config(), indent=2))
+            return 0
+        if sub == "tools" and len(raw_targets) > 2:
+            res = hub.list_tools(raw_targets[2])
+            print(json.dumps(res, indent=2))
+            return 0 if res.get("ok") else 1
+        if sub == "call" and len(raw_targets) > 3:
+            srv, tool = raw_targets[2], raw_targets[3]
+            raw_json = raw_targets[4] if len(raw_targets) > 4 else "{}"
+            try:
+                call_args = json.loads(raw_json)
+            except ValueError as e:
+                print(f"Invalid JSON args: {e}", file=sys.stderr)
+                return 2
+            res = hub.call_tool(srv, tool, call_args, allow_active=args.allow_active)
+            print(json.dumps(res, indent=2))
+            return 0 if res.get("ok") else 1
+        if sub == "server":
+            from .mcp_server import main as mcp_srv_main
+            return mcp_srv_main()
+        print("Usage: ctf mcp [list|check|tools <server>|call <server> <tool> [json]|export|server]")
+        return 0
+    elif cmd == "plan":
+        from .planner import build_plan
+        tgt = raw_targets[1] if len(raw_targets) > 1 else ""
+        plan = build_plan(
+            target=tgt,
+            briefing=args.briefing,
+            category=args.category,
+            flag_format=args.flag_format,
+            allow_active=args.allow_active,
+        )
+        print(json.dumps(plan.to_dict(), indent=2) if args.json else plan.summary())
+        return 0
+    elif cmd == "triggers":
+        from .automation import get_automation_engine
+        st = get_automation_engine().status()
+        if args.json:
+            print(json.dumps(st, indent=2))
+        else:
+            print("Automation Policy:", json.dumps(st["policy"]))
+            print("Trigger Rules:")
+            for r in st["rules"]:
+                mark = "✓" if r["enabled"] else "○"
+                print(f"  {mark} {r['id']} ({r['event']} -> {r['action']}, perm={r['require_permission']})")
+            if st["recent_audit"]:
+                print(f"Recent audit entries: {len(st['recent_audit'])}")
+        return 0
+    elif cmd == "worker":
         args.worker = True
         args.target = ""
     elif cmd == "god":
         args.god = True
-        args.target = raw_targets[1] if len(raw_targets) > 1 else ""
+        args.target = " ".join(raw_targets[1:]) if len(raw_targets) > 1 else ""
+    elif cmd == "campaign":
+        # krypt campaign <url> [--platform ctfd] [--token T | --login USER:PASS]
+        #                      [--strategy easy-first] [--concurrency 3] [--limit N]
+        url = raw_targets[1] if len(raw_targets) > 1 else (args.ctfd or "")
+        if not url:
+            print("Usage: krypt campaign <scoreboard-url> [--token T | --login USER:PASS] "
+                  "[--platform ctfd|rctf|generic] [--strategy easy-first] [--concurrency 3]", file=sys.stderr)
+            return 2
+        username, password = "", ""
+        if args.login:
+            if ":" in args.login:
+                username, password = args.login.split(":", 1)
+            else:
+                password = args.login  # rCTF team token
+        from .campaign import Campaign
+
+        def _prog(kind: str, payload):
+            if kind == "start":
+                print(f"[campaign] authenticated as {payload.get('user')} @ {payload.get('url')}")
+            elif kind == "enumerated":
+                print(f"[campaign] {payload['pending']} unsolved of {payload['total']} "
+                      f"({payload['already_solved']} already solved) — fair play, no hints")
+            elif kind == "challenge_start":
+                print(f"[campaign] → solving [{payload['category']}] {payload['name']} ({payload['value']} pts)")
+            elif kind == "challenge_done":
+                st = payload.get("status")
+                mark = "✓" if st == "solved" else ("◆" if st == "flag_found" else "○")
+                extra = f" {payload.get('flag')}" if payload.get("flag") else ""
+                print(f"[campaign] {mark} [{payload.get('category')}] {payload.get('name')}: {st}{extra}")
+
+        camp = Campaign(
+            url, platform=args.platform, token=args.token,
+            username=username, password=password,
+            concurrency=max(1, args.concurrency),
+            strategy=(args.strategy if args.strategy != "fifo" else "easy-first"),
+            flag_format=args.flag_format, event=args.event,
+            auto_submit=not args.no_submit,
+            categories=[args.category] if args.category not in ("", "auto") else None,
+            on_progress=_prog,
+        )
+        summary = camp.run(limit=args.limit)
+        if args.json:
+            print(json.dumps(summary, indent=2))
+        elif summary.get("ok"):
+            print(f"\n[campaign] DONE — solved {summary['solved']}/{summary['attempted']} "
+                  f"({summary['flags_found']} flags found), {summary['points_scored']} pts, "
+                  f"hints used: {summary['hints_used']}")
+        else:
+            print(f"[campaign] failed: {summary.get('error')}", file=sys.stderr)
+            return 1
+        return 0
     elif cmd == "sync":
         args.sync = True
         args.target = ""
@@ -249,6 +389,15 @@ def main(argv: list[str] | None = None) -> int:
             args.submit = args.briefing
     else:
         args.target = raw_targets[0] if raw_targets else ""
+
+    if args.tui:
+        from .tui import run_tui
+        return run_tui(
+            engine=args.agent or ("local" if args.ai else "god"),
+            category=args.category,
+            event=args.event or "default",
+            flag_format=args.flag_format,
+        )
 
     if args.doctor:
         from . import doctor
@@ -373,6 +522,16 @@ def main(argv: list[str] | None = None) -> int:
             w.poll_interval = args.interval
         if args.strategy:
             w.strategy = args.strategy
+        if args.concurrency:
+            w.concurrency = max(1, min(4, int(args.concurrency)))
+        if args.max_retries is not None:
+            w.max_retries = max(0, int(args.max_retries))
+        if args.dry_run:
+            w.dry_run = True
+        if args.allow_active:
+            w.allow_active = True
+        if args.sync_interval:
+            w.sync_interval_sec = max(0.0, float(args.sync_interval))
 
         if args.status:
             st = w.status()
@@ -456,7 +615,38 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"\n>>> TOP CANDIDATE: {top['flag']}", file=sys.stderr)
                 return 0
             return 2
-        ap.error("a target is required (or use --watch DIR ... for watch mode)")
+        if sys.stdin.isatty() and sys.stdout.isatty():
+            from .tui import run_tui
+            return run_tui(
+                engine="local" if args.ai else "god",
+                category=args.category,
+                event=args.event or "default",
+                flag_format=args.flag_format,
+            )
+        ap.error("a target is required (or use --tui / --watch DIR ...)")
+
+    # ---------------------------------------------------------------------
+    # GOD MODE IS THE DEFAULT. A plain `krypt <target>` runs the full
+    # autonomous multi-tier solver (magic decoders -> plugin solvers ->
+    # local-first reasoning brain -> multi-agent swarm). Pass --basic for the
+    # old lightweight first-pass triage only.
+    # ---------------------------------------------------------------------
+    if not args.basic:
+        from .god import solve as god_solve
+        res = god_solve(target=args.target, briefing=args.briefing, category=args.category,
+                        flag_format=args.flag_format, event=args.event or "god-tier")
+        if args.json:
+            print(json.dumps(res, indent=2, default=str))
+        else:
+            print("\n=== KRYPT GOD MODE · Autonomous Multi-Engine Solver ===")
+            print(f"Status: {'SOLVED' if res.get('solved') else 'EXHAUSTED'} | Duration: {res.get('duration')}s")
+            if res.get('flag'):
+                print(f"\033[92mFLAG CAPTURED:\033[0m {res['flag']}")
+                print(f"Engine: {res.get('engine')}")
+            for finding in (res.get('findings') or [])[:8]:
+                print(f"  • {finding}")
+            print(f"Workspace: {res.get('workdir')}\n")
+        return 0 if res.get("solved") else 2
 
     res = run_pipeline(args.target)
 

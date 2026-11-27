@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "krypt-ctf"
+version = "4.0.0"
+description = "KRYPT — God-mode autonomous CTF campaign solver: multi-provider reasoning brain, full-board automation, fair-play (no-hints) guarantee"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+solvers = [
+    "angr",
+    "pwntools",
+    "pycryptodome",
+    "z3-solver",
+]
+tui = [
+    "rich>=13.0",
+    "prompt_toolkit>=3.0",
+]
+mcp = [
+    "mcp>=1.0.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+krypt = "ctfsolver.__main__:main"
+krypt-mcp = "ctfsolver.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ctfsolver*", "gui*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"

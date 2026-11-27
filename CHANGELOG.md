@@ -1,5 +1,60 @@
 # Changelog
 
+## v4.0 — GOD MODE: Autonomous Campaign Solver, Unified Reasoning Brain, Fair-Play Guarantee
+- **Hardcoded fair-play / no-hints policy (`ctfsolver/policy.py`)** — the headline rule:
+  - `NO_HINTS = True` is a non-overridable module constant (no env var, flag, or config disables it).
+  - Every scoreboard request is funneled through `assert_fairplay(url, method, body)`, which raises `HintPolicyViolation` the instant a request would unlock, buy, or read a hint (`/api/v1/unlocks`, `/api/v1/hints/<id>`, `type: hints` bodies, …) — so KRYPT can never spend points on a hint, even through a bug.
+  - `scrub_challenge_detail()` strips hint content from every challenge detail before it reaches a solver or the brain; writeups certify the flag was earned without hints.
+- **Unified reasoning brain (`ctfsolver/brain.py`)** — one capability-routed interface over every model the box can reach, local-first:
+  - AGX OpenAI-compatible endpoint (`http://127.0.0.1:8765/v1`), local Ollama GPU models (WhiteRabbitNeo-V3 / CyberSecurity-Qwen for exploit, deepseek-r1 / qwen3:32b for reasoning, qwen3-vl / llama3.2-vision for image challenges, qwen2.5-coder for fast code), the Anthropic Messages API, and agy/opencode/claude CLI hand-off for deep tool use.
+  - `want=` buckets (reason | exploit | code | fast | vision) map onto each provider's best installed model; health checks + automatic fallback; `see()` for vision challenges; `status()` snapshot. Zero new dependencies (raw urllib).
+- **Knowledge retrieval / RAG priors (`ctfsolver/knowledge.py`)** — indexes the local CTF skill libraries (ljagiello/ctf-skills + the anthropic-cybersec library) and injects the most relevant category technique sheet into the brain's prompt, so local models reason with expert priors.
+- **Autonomous campaign engine (`ctfsolver/campaign.py`, `krypt campaign <url>`)** — point it at a scoreboard and it clears the board:
+  - Authenticates (API token **or** username/password session login), enumerates every challenge, orders unsolved ones (easy-first by default), downloads attachments, builds a hint-free briefing, runs the GodSolver concurrently, verifies, submits, and files a writeup — resumable, rate-limit aware, and incapable of touching a hint endpoint.
+- **Scoreboard upgrades (`ctfsolver/scoreboard.py`)** — real CTFd session login (CSRF nonce → form POST → API-token mint) and rCTF team-token login via a shared cookie opener; every call routed through the fair-play gate; rCTF challenge-detail completed.
+- **GodSolver reasoning tier (`ctfsolver/god.py`)** — inserted a local-first brain tier (Tier 2.5) before the swarm: reads the briefing/strings/image + retrieved technique notes and tries to crack the challenge with local models before heavier escalation.
+- **Writeups (`ctfsolver/vault.py`)** — every writeup now carries a 🏴 **FAIR PLAY — earned without hints** certificate and records which provider/model reasoned the solve.
+- **God-mode campaign GUI (`gui/`)** — live campaign dashboard: scoreboard target form, a "FAIR PLAY · NO HINTS" badge, a live board of every challenge with status/points/flag, a brain-provider status strip, and a writeups browser.
+- **Tests (`tests/test_godmode.py`)** — 25 new tests locking the no-hints policy (endpoint + body + HTTP-layer enforcement), brain routing, knowledge retrieval, and campaign ordering/target-selection.
+
+## v3.1 — Intelligent Planner, Full MCP Hub & Server, Automation Triggers & Security Hardening
+- **Intelligent Task Planning, Error Recovery & Verification (`ctfsolver/planner.py`, `ctfsolver/god.py`)**:
+  - Added `profile_challenge`, `build_plan`, `execute_with_recovery` (retry/backoff + fallback routing), and `verify_flag_candidate` (format validation, placeholder filtering, confidence calibration, and local crackme ELF re-execution verification).
+  - Integrated planner and deterministic `run_pipeline()` fallback cleanly into `GodSolver` before Swarm escalation, and exposed `./ctf plan <target>`, TUI `/plan`, and GUI `POST /api/plan`.
+- **MCP Ecosystem Hub & KRYPT FastMCP Server (`ctfsolver/mcp_hub.py`, `ctfsolver/mcp_server.py`, `ctfsolver/agents.py`)**:
+  - Built `MCPHub` using the official `mcp` Python SDK (`ClientSession`, `stdio_client`) with a curated 10-server security/automation catalog (`hexstrike-ai`, `ghidra`, `radare2`, `semgrep`, `playwright`, `fetch`, `filesystem`, `sequential-thinking`, `memory`, `github`), `~/.config/krypt/mcp.json` overrides, `${ENV_VAR}` expansion, and `read_only` / `analysis` / `active` permission enforcement.
+  - Built `ctfsolver/mcp_server.py` (`FastMCP("krypt")`) exposing 11 KRYPT tools over stdio (`./ctf mcp-server`, `krypt-mcp`).
+  - Tightened `agents.py` `SAFE_MCP_TOOLS` to exclude destructive HexStrike tools unless `allow_active=True` is explicitly granted.
+- **Resilient Automation & Worker Hardening (`ctfsolver/automation.py`, `ctfsolver/worker.py`, `ctfsolver/watch.py`)**:
+  - Added `AutomationEngine` with declarative rules (`on_file_drop`, `on_flag_captured`, `on_task_failure`, `on_schedule`), cooldowns, duplicate suppression, confidence-gated submission, and `workspace/automation.log` audit trail.
+  - Upgraded `CTFWorker` with persistent completed-task history (`worker_completed.json`), crash recovery of interrupted tasks back to `pending`, transient retry/backoff scheduling, bounded concurrency (`--concurrency 1..4`), `--dry-run`, periodic scoreboard sync (`--sync-interval`), per-task `execution.log`, and Zip-Slip path traversal protection.
+  - Bounded `FlagWatcher._seen` cache to prevent unbounded memory growth.
+- **Security, Thread-Safety & Bug Fixes**:
+  - Replaced `eval()` in `z3_solve.py` with a strict AST expression evaluator.
+  - Replaced shell string interpolation in `sidechannel_solve.py` GDB runner with temp stdin file, added ELF/arch guards in `registry.py` and `bin_patch.py`.
+  - Fixed `jwt_web.py` SSTI probe false positives using baseline diffing + distinctive `1337*7331` canary and added self-signed HTTPS support to `jwt_web.py` and `web_arsenal.py`.
+  - Eliminated racy `os.environ["CTF_FLAG_FORMAT"]` mutation in `specialists.py`, deduplicated `swarm.py` AI races, and added `pyproject.toml` so plain `pytest` resolves imports cleanly.
+
+## v3.0 — Familiar Interactive TUI, Upgraded Web UI Drawers, Web Fingerprinting & Core Fixes
+- **AGX/Claude-Style Interactive Terminal UI (`ctfsolver/tui.py`, `./krypt`, `./ctf tui`)**:
+  - Added full interactive terminal experience with animated ANSI-Shadow `KRYPT` wordmark, two-column `Welcome` environment readiness card, rounded multi-line `prompt_toolkit` input box (`Alt+Enter` newline, `Shift+Tab` cycle engine, slash-command & file-path autocompletion, persistent history), and live morphing shimmer status synced with `GodSolver.on_progress`.
+  - Supports direct target/briefing hunting plus full slash-command control (`/god`, `/swarm`, `/triage`, `/engine`, `/cat`, `/fmt`, `/event`, `/worker`, `/watch`, `/scoreboard`, `/submit`, `/vault`, `/solvers`, `/doctor`, `/gui`, `/copy`, `/clear`, `/help`, `/quit`).
+  - `./ctf` with no arguments in an interactive TTY automatically launches the KRYPT TUI.
+- **Upgraded Monochrome Web GUI (`gui/index.html`, `gui/server.py`)**:
+  - Preserved the familiar monochrome CRT/corner-bracket Target Acquisition aesthetic while adding **Queue & Scoreboard** (`⚡ QUEUE`) and **Arsenal & Doctor** (`⚙ ARSENAL`) drawers, Vault search filtering, and 1-click scoreboard flag submission buttons on captured flags.
+  - Added async job execution & live phase log streaming (`/api/jobs/start`, `/api/jobs/status`, `/api/upload?stage_only=1`), `/api/arsenal`, `/api/worker/config`, `/api/worker/task`, and `/api/scoreboard/disconnect`.
+  - Fixed `START WORKER` `ReferenceError: getEngine is not defined` bug, fixed `APEX · MULTI-TIER` (`god`) and `SWARM · AGENTS` (`swarm`) routing for both text and uploaded files, fixed scoped `#cats .cat` selector clashes, and normalized `god`/`swarm`/`specialist` results to the GUI schema.
+- **Web Detection & Fingerprinting Engine (`ctfsolver/solvers/web_fingerprint.py`, `ctfsolver/triage/web.py`)**:
+  - Passive HTTP technology stack, backend framework (Flask/Werkzeug, Django, FastAPI, Express, PHP, ASP.NET, Spring, Rails), WAF/CDN (Cloudflare, CloudFront, Fastly, ModSecurity), frontend/API (Next.js, Nuxt, React, GraphQL, OpenAPI), and security header fingerprinting.
+  - Automatic `itsdangerous` Flask session cookie decoding (`decode_flask_session`) and flag sweeping across cookies, HTML comments, `__NEXT_DATA__`, JS endpoints, and source maps.
+  - Concurrent `COMMON_PATHS` probing in `triage/web.py` with automatic 200-OK body flag sweeps.
+- **Core Reliability & Accuracy Fixes**:
+  - Fixed silent `vault.add_solve(..., triage_result=...)` keyword mismatch in `god.py` and `worker.py` (now passes real `res=` with full solve steps and target metadata).
+  - Anchored `god.py` workspace generation to repo root, normalized float confidences (`0.9` -> `90`), and handled Phase 2 timeouts cleanly.
+  - Added `stdin` mode fallback to `symbolic.py` and normalized flag confidences to integer `0–100`.
+  - Fixed `registry.py` so `@register_solver` package plugins survive `clear_registry()` + `auto_discover()` cycles.
+  - Hardened `decoders.py` `xor_bruteforce` and `xor_repeating_crib` against control-byte/short-crib false positives (`key{|}`).
+
 ## v2.8 — Instant In-Memory String Triage, Format Auto-Inference & Early-Exit Optimization
 - **Instant In-Memory String Triage (`ctfsolver/god.py`)**:
   - Accelerated solving for non-file text, ciphertexts, base64 strings, hex runs, and equation tokens directly in Phase 1.

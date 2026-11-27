@@ -70,6 +70,8 @@ class FlagWatcher:
         self.max_finds = max_finds
 
         self._seen: set[str] = set()            # content hashes already scanned
+        self._seen_order: list[str] = []
+        self._max_seen = 5000
         self._flagged: set[str] = set()         # "sha1\tflag" already reported
         self._pending: dict[str, tuple] = {}     # path -> (size, mtime) last poll
         self._stop = threading.Event()
@@ -138,6 +140,22 @@ class FlagWatcher:
             del self.finds[:-self.max_finds]
         self._log(rec)
         self._save_event(rec, path, deep_steps)
+        try:
+            from .automation import get_automation_engine
+            top = fresh[0]
+            get_automation_engine().dispatch(
+                "on_flag_captured",
+                {
+                    "name": os.path.basename(path),
+                    "category": "watch",
+                    "flag": top["flag"],
+                    "confidence": top.get("confidence", 90),
+                    "solved_by": f"watch:{top.get('kind', 'scan')}",
+                },
+                dedup_key=f"watch:{sig}:{top['flag']}",
+            )
+        except Exception:
+            pass
         if self.on_find:
             try:
                 self.on_find(rec)
@@ -192,6 +210,10 @@ class FlagWatcher:
             if not sig or sig in self._seen:
                 continue
             self._seen.add(sig)
+            self._seen_order.append(sig)
+            if len(self._seen_order) > self._max_seen:
+                evict = self._seen_order.pop(0)
+                self._seen.discard(evict)
             self.scanned += 1
             self._scan_one(path, sig)
         self._pending = current

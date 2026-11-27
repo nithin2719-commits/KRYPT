@@ -64,6 +64,7 @@ class RegisteredSolver:
 
 
 _REGISTRY: dict[str, RegisteredSolver] = {}
+_PACKAGE_SOLVERS: dict[str, RegisteredSolver] = {}
 _DISCOVERED: bool = False
 
 
@@ -131,6 +132,8 @@ def register_solver(
             description=description or (fn.__doc__ or "").strip(),
         )
         register(spec)
+        if getattr(fn, "__module__", "").startswith("ctfsolver.solvers."):
+            _PACKAGE_SOLVERS[spec.name] = spec
         return fn
 
     return decorator
@@ -343,7 +346,15 @@ def register_builtin_solvers() -> None:
 
     if "sidechannel" not in _REGISTRY:
         def match_side(ctx: SolverContext) -> bool:
-            return bool(ctx.target and os.path.isfile(ctx.target) and os.access(ctx.target, os.X_OK))
+            if not (ctx.target and os.path.isfile(ctx.target) and os.access(ctx.target, os.X_OK)):
+                return False
+            try:
+                if os.path.getsize(ctx.target) > 2 * 1024 * 1024:
+                    return False
+                with open(ctx.target, "rb") as fh:
+                    return fh.read(4) == b"\x7fELF"
+            except OSError:
+                return False
 
         def run_side(ctx: SolverContext) -> dict[str, Any]:
             from . import sidechannel_solve
@@ -367,6 +378,10 @@ def auto_discover() -> None:
 
     # First register built-ins so they are available
     register_builtin_solvers()
+
+    # Re-register already-imported package solvers (survives clear_registry())
+    for name, spec in _PACKAGE_SOLVERS.items():
+        _REGISTRY[name] = spec
 
     # Discover and import all modules under ctfsolver.solvers
     pkg_dir = os.path.dirname(__file__)

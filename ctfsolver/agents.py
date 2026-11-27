@@ -67,17 +67,22 @@ def _build_prompt(target: str, briefing: str, evidence: str, category: str) -> s
     brief = f"Briefing: {briefing.strip()}\n" if briefing.strip() else ""
     try:
         from .categories import toolset
+        from .mcp_hub import get_mcp_hub
         t = toolset(category)
+        hub = get_mcp_hub()
+        live_srvs = [s["name"] for s in hub.servers_for_category(category, check_health=False)]
+        live_line = f"Configured MCP servers for {category.upper()}: {', '.join(live_srvs) or 'none'}.\n"
         tools = (
-            "You have LIVE MCP tools connected and pre-approved:\n"
+            "Available MCP Servers (only call tools from servers confirmed live in your session):\n"
+            f"• {live_line}"
             "• Ghidra MCP: import_binary, decompile_function, disassemble, list_functions, list_xrefs, search_strings\n"
-            "• HexStrike AI MCP: 150+ tools across Web (sqlmap_scan, jwt_analyzer, ffuf_scan, feroxbuster_scan, "
-            "katana_crawl, arjun_parameter_discovery), PWN & Rev (pwntools_exploit, gdb_analyze, ropgadget_search, "
-            "radare2_analyze, angr_symbolic_execution, libc_database_lookup), Forensics & Stego (volatility3_analyze, "
-            "steghide_analysis, foremost_carving, binwalk_analyze, exiftool_extract), Crypto (john_crack, hashcat_crack), "
-            "and Intelligence (intelligent_smart_scan, select_optimal_tools_ai, ai_reconnaissance_workflow).\n"
+            "• HexStrike AI MCP: Web (sqlmap_scan, jwt_analyzer, ffuf_scan, feroxbuster_scan, katana_crawl, arjun_parameter_discovery), "
+            "PWN & Rev (pwntools_exploit, gdb_analyze, ropgadget_search, radare2_analyze, angr_symbolic_execution, libc_database_lookup), "
+            "Forensics & Stego (volatility3_analyze, steghide_analysis, foremost_carving, binwalk_analyze, exiftool_extract), "
+            "Crypto (john_crack, hashcat_crack).\n"
+            "• Ecosystem MCPs (when enabled): radare2, semgrep, playwright, fetch, sequential-thinking, memory.\n"
             f"Recommended for {category.upper()}: {' | '.join(t['mcp'])}. Skills: {', '.join(t['skills'])}.\n"
-            "Call the fitting MCP tools immediately to analyze, penetrate, or decompile the target and capture the flag.\n"
+            "Call the fitting MCP tools to analyze, decompile, or verify the target and capture the flag.\n"
         )
     except Exception:
         tools = ""
@@ -86,25 +91,61 @@ def _build_prompt(target: str, briefing: str, evidence: str, category: str) -> s
             + f"\n\nAutomated triage evidence:\n{evidence[:8000]}")
 
 
-# Full MCP allowlist for autonomous runs: allows all tools from Ghidra and
-# HexStrike AI without prompting, plus file viewing/grepping.
+# Scoped read-only / passive-analysis MCP allowlist for unattended Claude runs.
+# Excludes destructive/arbitrary-exec HexStrike tools (execute_command, metasploit_run,
+# delete_file, create_file, modify_file, pacu_exploitation, hydra_attack).
 SAFE_MCP_TOOLS = [
     "mcp__ghidra__*",
-    "mcp__hexstrike-ai__*",
+    "mcp__radare2__*",
+    "mcp__semgrep__*",
+    "mcp__fetch__*",
+    "mcp__sequential-thinking__*",
+    "mcp__hexstrike-ai__checksec_analyze",
+    "mcp__hexstrike-ai__binwalk_analyze",
+    "mcp__hexstrike-ai__exiftool_extract",
+    "mcp__hexstrike-ai__strings_extract",
+    "mcp__hexstrike-ai__objdump_analyze",
+    "mcp__hexstrike-ai__radare2_analyze",
+    "mcp__hexstrike-ai__ropgadget_search",
+    "mcp__hexstrike-ai__ropper_gadget_search",
+    "mcp__hexstrike-ai__one_gadget_search",
+    "mcp__hexstrike-ai__libc_database_lookup",
+    "mcp__hexstrike-ai__angr_symbolic_execution",
+    "mcp__hexstrike-ai__volatility3_analyze",
+    "mcp__hexstrike-ai__volatility_analyze",
+    "mcp__hexstrike-ai__foremost_carving",
+    "mcp__hexstrike-ai__steghide_analysis",
+    "mcp__hexstrike-ai__jwt_analyzer",
+    "mcp__hexstrike-ai__httpx_probe",
+    "mcp__hexstrike-ai__katana_crawl",
+    "mcp__hexstrike-ai__arjun_parameter_discovery",
+    "mcp__hexstrike-ai__graphql_scanner",
+    "mcp__hexstrike-ai__wafw00f_scan",
+    "mcp__hexstrike-ai__detect_technologies_ai",
+    "mcp__hexstrike-ai__select_optimal_tools_ai",
+    "mcp__hexstrike-ai__john_crack",
+    "mcp__hexstrike-ai__hashcat_crack",
+    "mcp__hexstrike-ai__server_health",
     "View",
-    "Edit",
     "Grep",
     "Glob",
 ]
 
+ACTIVE_MCP_TOOLS = [
+    *SAFE_MCP_TOOLS,
+    "mcp__hexstrike-ai__*",
+    "mcp__playwright__*",
+    "Edit",
+]
 
 
-def _mcp_args(provider: str) -> list:
+def _mcp_args(provider: str, allow_active: bool = False) -> list:
     """Scoped MCP permission flags. Only the claude CLI supports a non-interactive
     allowlist (--allowedTools); agy only offers blanket --dangerously-skip-
-    permissions, which we never add, so it gets no auto-approved MCP access."""
+    permissions, which we never add by default."""
     if provider == "claude":
-        return ["--allowedTools", *SAFE_MCP_TOOLS]
+        tools = ACTIVE_MCP_TOOLS if allow_active else SAFE_MCP_TOOLS
+        return ["--allowedTools", *tools]
     return []
 
 

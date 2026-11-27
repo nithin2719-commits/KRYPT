@@ -138,6 +138,15 @@ Type a target, or drop or paste a file anywhere on the window to attach it. Add 
 bind = ALT, T, exec, ~/ctf-solver/gui/launch.sh
 ```
 
+**Interactive TUI (AGX / Claude style)**
+
+```bash
+./krypt                          # launches interactive KRYPT Terminal UI
+./ctf tui                        # same — or just ./ctf in an interactive terminal
+```
+
+Type or drop any file path, URL, `host:port`, ciphertext, or multi-line briefing directly into the bordered prompt (`Alt+Enter` for newline, `Shift+Tab` to cycle engines, `/` for slash commands: `/god`, `/swarm`, `/worker`, `/watch`, `/vault`, `/solvers`, `/doctor`, `/gui`, `/scoreboard`, `/submit`).
+
 **CLI**
 
 ```bash
@@ -145,14 +154,19 @@ bind = ALT, T, exec, ~/ctf-solver/gui/launch.sh
 ./ctf ./stego.png                # image
 ./ctf ./capture.pcap             # network
 ./ctf ./cipher.txt               # crypto / encodings
-./ctf https://target/chal        # web
+./ctf https://target/chal        # web (headers, stack/WAF fingerprint, cookies, SSTI/SQLi/LFI)
 ./ctf god ./hard_challenge       # APEX MULTI-TIER: parallel Z3, SageMath, deep forensics & swarm
 ./ctf ./chal --agent swarm       # multi-agent swarm orchestrator with shared blackboard
 ./ctf ./chal --agent pwn         # domain specialist (pwn, rev, crypto, web, forensics, osint)
 ./ctf ./chal --agent agy         # escalate to autonomous AI + 150 MCP security tools
 ./ctf ./chal --agent all         # parallel race across free triage, GPU, and MCP engines
+./ctf plan ./chal                # profile target and generate intelligent execution plan
+./ctf mcp list                   # inspect MCP ecosystem servers, health & permission tiers
+./ctf mcp-server                 # run KRYPT itself as a FastMCP stdio server
+./ctf triggers                   # inspect automation rules, policy, and audit log
 ./ctf --briefing "ciphertext"   # fileless instant crypto / text / url solve
 ./ctf worker                     # ACTIVE CTF WORKER: autonomous multi-tier solver loop
+./ctf worker --concurrency 2 --max-retries 2 --dry-run  # resilient parallel worker with retry/dry-run
 ./ctf worker --ctfd <url> --token <tok> # sync challenges, solve, and auto-submit flags
 ./ctf queue list                 # view queued challenges and solving status
 ./ctf submit "flag{...}" --challenge-id 42 # direct scoreboard flag submission
@@ -221,7 +235,8 @@ Paste the challenge prompt and hints into the briefing box, and the flag wrapper
 | Engine | What it does |
 |---|---|
 | **ALL · AUTO** *(default)* | Free engines gate the paid ones, then the paid ones **race in parallel**. Deterministic triage (instant) and the local GPU model (offline) run first and short-circuit on a flag — easy challenges are solved for free and never touch an API. If both miss, Claude MCP, Claude API and (under `KRYPT_AGY_YOLO`) agy are launched **concurrently** and the first real flag wins. |
-| **SWARM · MULTI-AGENT** | Orchestrates specialized domain agents (Pwn, Rev, Crypto, Web, Forensics, Osint) with a shared blackboard (`SwarmBlackboard`) managing cross-domain artifact, clue, and hypothesis handoffs. |
+| **APEX · MULTI-TIER** | Runs `god.py` across Tier 1 (in-memory/file magic BFS + format auto-inference), Tier 2 (concurrent plugin registry solvers: `symbolic_crackme`, `rsa_attacks`, `xor_solver`, `z3`, `sage`, `png_forensics`, `zip_forensics`, `web_fingerprint`, `qr`, `audio`, `pcap`, `doc`, `volatility`, `esoteric`, `sidechannel`), and Tier 3 Swarm escalation. |
+| **SWARM · AGENTS** | Orchestrates specialized domain agents (Pwn, Rev, Crypto, Web, Forensics, Osint) with a shared blackboard (`SwarmBlackboard`) managing cross-domain artifact, clue, and hypothesis handoffs. |
 | **TRIAGE** | Deterministic pipeline only. Instant, offline, never refuses. |
 | **LOCAL · &lt;model&gt;** | Adds a local Ollama hypothesis on your GPU (`ai.py`). Picks an installed security model automatically, falls back to `qwen2.5-coder:7b`; override with `CTF_OLLAMA_MODEL`. |
 | **CLAUDE · MCP** | Runs `claude -p` against the challenge with a scoped, read-only MCP allowlist (ghidra, hexstrike-ai). No skip-permissions. |
@@ -239,31 +254,38 @@ under `vault/`.
 ## Layout
 
 ```
-ctf                    CLI launcher
+ctf · krypt            CLI & interactive TUI launchers
+pyproject.toml         package metadata, entrypoints (`krypt`, `krypt-mcp`), pytest config
 ctfsolver/
-  __main__.py          CLI, orchestration, recursive hunt, --watch, --doctor, --worker
+  __main__.py          CLI, orchestration, recursive hunt, plan, mcp, worker, watch, doctor, tui
+  tui.py               AGX/Claude-style interactive Terminal UI (logo, welcome card, input box, shimmer)
+  god.py               Apex multi-tier autonomous solver
+  planner.py           Challenge profiler, capability-aware task planner, retry/fallback recovery & flag verification
+  mcp_hub.py           MCP ecosystem manager, permission tiers (`read_only`/`analysis`/`active`), SDK client calls
+  mcp_server.py        KRYPT FastMCP stdio server exposing triage, decoders, solvers, planner & vault
+  automation.py        Declarative trigger rules, permission policy, dedup & JSONL audit logging
   detect.py            input classification
   categories.py        domain → tool/skill arsenals
   flags.py             flag sweep — plaintext + base64/hex + recursive magic decode (strict)
   scoreboard.py        CTFd / rCTF scoreboard client & automatic submission
-  worker.py            Active CTF Worker daemon, task queue & terminal HUD
+  worker.py            Active CTF Worker daemon, crash recovery, retries, concurrency & task logs
   research.py          Dynamic tools discovery engine & catalog (repos, venv, binaries)
   specialists.py       Domain specialist agents (pwn, rev, crypto, web, forensics, osint)
   swarm.py             Multi-agent swarm coordinator & shared blackboard
   watch.py             real-time folder watcher / auto-hunt engine
-  doctor.py            CTF-environment readiness report
-  decoders.py          magic BFS decoder + XOR brute force
+  doctor.py            CTF-environment & MCP ecosystem readiness report
+  decoders.py          magic BFS decoder + XOR/Caesar/Affine/Vigenère brute force
   crack.py             rockyou auto-crack (zip / steghide / hash)
-  solvers/             angr, pwn scaffold, RSA, brainfuck, text-stego, USB HID
+  solvers/             plugin registry, symbolic/angr, z3 (AST-hardened), sage, rsa_attacks, xor_solver, png/zip forensics, web_fingerprint, jwt_web, pwn_scaffold, …
   triage/              per-category modules (binary, image, audio, archive, pcap, pdf, web, osint, …)
-  agents.py            claude / agy deep-hunt runners & CTF copilot prompt
+  agents.py            claude / agy deep-hunt runners with scoped read-only MCP allowlists
   ai.py · ai_api.py    local Ollama assist · Anthropic API engine (vision)
   vault.py · export.py events, writeups, Markdown/PDF export
 gui/
-  server.py            stdlib backend on 127.0.0.1:8777
-  index.html           the KRYPT interface with Active Worker HUD & Swarm
+  server.py            stdlib backend on 127.0.0.1:8777 (live jobs, plan, mcp, triggers, worker, vault)
+  index.html           KRYPT monochrome CRT Web UI with Queue/Scoreboard, Arsenal & Vault drawers
   launch.sh            starts the backend and opens a fullscreen app window
-tests/                 decoder, crack, flag, vault, category, scoreboard, worker, and swarm tests
+tests/                 unit tests for decoders, solvers, registry, planner, MCP hub/server, automation, worker, GUI API, and TUI
 ```
 
 ## Tests

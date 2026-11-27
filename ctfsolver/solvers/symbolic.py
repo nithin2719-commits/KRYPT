@@ -316,7 +316,11 @@ def symbolic_solver(ctx) -> dict:
         log.debug("symbolic_solver skipping %s: %s", target_path, pre["reason"])
         return {"solver": "symbolic_crackme", "success": False, "flags": [], "reason": pre["reason"]}
 
-    result = recover_input(target_path)
+    result = recover_input(target_path, input_mode="argv", timeout_s=35.0)
+    if not result.success:
+        stdin_res = recover_input(target_path, input_mode="stdin", timeout_s=25.0)
+        if stdin_res.success:
+            result = stdin_res
     if not result.success:
         return {"solver": "symbolic_crackme", "success": False, "flags": [], "elapsed_s": result.elapsed_s}
 
@@ -330,7 +334,7 @@ def symbolic_solver(ctx) -> dict:
     except Exception:
         pass
     if not flags and rec_str:
-        flags.append({"flag": rec_str, "confidence": 0.9, "source": "symbolic_crackme"})
+        flags.append({"flag": rec_str, "kind": "symbolic", "confidence": 92, "source": "symbolic_crackme"})
 
     return {
         "solver": "symbolic_crackme",

@@ -125,14 +125,19 @@ def run() -> int:
     except Exception as e:
         lines.append(f"  {MISS} engine probe failed: {e}")
 
-    # MCP tool servers
-    hex_ok = _http_ok("http://127.0.0.1:8889/health") or _http_ok("http://127.0.0.1:8888/health")
-    ghidra = shutil.which("pyghidra-mcp") or os.path.exists(
-        os.path.expanduser("~/tools/ghidra-mcp-env/bin/pyghidra-mcp"))
-    lines.append(f"  {OK if hex_ok else WARN} hexstrike-ai (MCP)   "
-                 f"{_C['d']}{'operational (150+ security tools live)' if hex_ok else 'server not reachable — start start-hexstrike.sh'}{_C['x']}")
-    lines.append(f"  {OK if ghidra else WARN} ghidra (MCP)         "
-                 f"{_C['d']}{'pyghidra-mcp present (rev decompile)' if ghidra else 'pyghidra-mcp not found'}{_C['x']}")
+    # MCP tool servers (via mcp_hub)
+    try:
+        from ctfsolver.mcp_hub import get_mcp_hub
+        hub = get_mcp_hub()
+        sdk_ok = hub.sdk_available()
+        lines.append(f"  {OK if sdk_ok else WARN} mcp Python SDK       "
+                     f"{_C['d']}{'installed (KRYPT MCP client + server ready)' if sdk_ok else 'not installed (pip install mcp)'}{_C['x']}")
+        for srv in hub.list_servers(check_health=True):
+            mark = OK if srv["ready"] else WARN
+            pad = " " * max(2, 22 - len(srv["name"]))
+            lines.append(f"  {mark} {srv['name']}{pad}{_C['d']}[{srv['permission_tier']}] {srv['reason']}{_C['x']}")
+    except Exception as e:
+        lines.append(f"  {WARN} mcp hub probe failed: {e}")
     lines.append("")
 
     # active worker & scoreboard

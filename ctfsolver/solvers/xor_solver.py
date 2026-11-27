@@ -463,15 +463,27 @@ def solve(target: str, workdir: str = "") -> dict[str, Any]:
     def add_flags(found_list: list[dict[str, Any]], method: str) -> None:
         for f in found_list:
             flag_str = f.get("flag", "")
-            if flag_str and flag_str not in seen_flag_strings:
+            if not flag_str or any(ord(c) < 32 or ord(c) == 127 for c in flag_str):
+                continue
+            if flag_str not in seen_flag_strings:
                 seen_flag_strings.add(flag_str)
                 f["method"] = method
                 flags.append(f)
 
+    def _scan_clean(text: str) -> list[dict[str, Any]]:
+        fl = scan_text(text, strict=True)
+        if fl:
+            return fl
+        if text:
+            printable = sum(1 for c in text if 32 <= ord(c) <= 126 or c in "\r\n\t")
+            if printable / len(text) >= 0.9:
+                return scan_text(text)
+        return []
+
     # 4. Single-byte XOR
     single_res = single_byte_xor(raw_data)
     for cand in single_res:
-        fl = scan_text(cand["plaintext"], strict=True) or scan_text(cand["plaintext"])
+        fl = _scan_clean(cand["plaintext"])
         if fl:
             add_flags(fl, f"single-byte-xor(0x{cand['key']:02x})")
             notes.append(f"Flag found via single-byte XOR key 0x{cand['key']:02x}: {cand['plaintext'][:60]}")
@@ -480,7 +492,7 @@ def solve(target: str, workdir: str = "") -> dict[str, Any]:
     if len(raw_data) >= 4:
         rep_res = repeating_key_xor(raw_data, max_keylen=40)
         for cand in rep_res:
-            fl = scan_text(cand["plaintext"], strict=True) or scan_text(cand["plaintext"])
+            fl = _scan_clean(cand["plaintext"])
             if fl:
                 key_repr = cand["key"].decode("latin-1", "replace") if cand["key"] else ""
                 add_flags(fl, f"repeating-key-xor({cand['key'].hex()})")
@@ -492,8 +504,10 @@ def solve(target: str, workdir: str = "") -> dict[str, Any]:
             cand_key = known_plaintext_xor(raw_data, prefix)
             if cand_key:
                 dec = xor_with_key(raw_data, cand_key)
+                if not all(32 <= b <= 126 or b in (9, 10, 13) for b in dec):
+                    continue
                 dec_text = dec.decode("latin-1", "replace")
-                fl = scan_text(dec_text, strict=True) or scan_text(dec_text)
+                fl = scan_text(dec_text, strict=True)
                 if fl:
                     add_flags(fl, f"known-plaintext({prefix.decode()})")
                     notes.append(f"Flag found via known-plaintext {prefix.decode()} -> key {cand_key.hex()}: {dec_text[:60]}")

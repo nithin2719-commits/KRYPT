@@ -194,34 +194,22 @@ class SpecialistAgent:
         """Execute the specialist agent against the challenge."""
         from gui import server as gui_server
 
-        # Update environment flag format if given
-        old_fmt = os.environ.get("CTF_FLAG_FORMAT")
-        try:
-            if flag_format:
-                os.environ["CTF_FLAG_FORMAT"] = flag_format
-
-            # If provider is 'all', race specialists
-            if provider == "all":
-                return gui_server.escalate(
-                    target=target,
-                    description=briefing,
-                    category=self.category,
-                    flag_format=flag_format,
-                )
-
-            return gui_server.deep(
+        # If provider is 'all', race available AI engines once
+        if provider == "all":
+            return gui_server.escalate(
                 target=target,
                 description=briefing,
-                provider=provider,
                 category=self.category,
                 flag_format=flag_format,
             )
-        finally:
-            if flag_format:
-                if old_fmt is not None:
-                    os.environ["CTF_FLAG_FORMAT"] = old_fmt
-                else:
-                    os.environ.pop("CTF_FLAG_FORMAT", None)
+
+        return gui_server.deep(
+            target=target,
+            description=briefing,
+            provider=provider,
+            category=self.category,
+            flag_format=flag_format,
+        )
 
 
 def get_specialist(category: str) -> SpecialistAgent:

@@ -7,6 +7,7 @@ staple (small e, close primes, factorable n, common modulus, Wiener, etc.).
 
     python3 rsa_solve.py <file-or-text-file>
 """
+import os
 import re
 import shutil
 import subprocess

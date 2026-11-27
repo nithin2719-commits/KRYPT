@@ -68,16 +68,39 @@ def parse_and_solve(equations: list[str] | str, flag_format: str = "", length_hi
         s.add(z3.UGE(v, 32))
         s.add(z3.ULE(v, 126))
 
-    # Construct safe namespace for eval
-    safe_globals = {
-        "__builtins__": None,
-        "BitVec": z3.BitVec,
-        "BitVecVal": z3.BitVecVal,
+    import ast
+    import operator
+
+    _BIN_OPS = {
+        ast.Add: operator.add,
+        ast.Sub: operator.sub,
+        ast.Mult: operator.mul,
+        ast.Mod: operator.mod,
+        ast.BitXor: operator.xor,
+        ast.BitAnd: operator.and_,
+        ast.BitOr: operator.or_,
+        ast.LShift: operator.lshift,
+        ast.RShift: operator.rshift,
+    }
+    _UNARY_OPS = {
+        ast.USub: operator.neg,
+        ast.UAdd: operator.pos,
+        ast.Invert: operator.invert,
+    }
+    _CMP_OPS = {
+        ast.Eq: operator.eq,
+        ast.NotEq: operator.ne,
+        ast.Lt: lambda a, b: z3.ULT(a, b) if z3.is_bv(a) or z3.is_bv(b) else a < b,
+        ast.LtE: lambda a, b: z3.ULE(a, b) if z3.is_bv(a) or z3.is_bv(b) else a <= b,
+        ast.Gt: lambda a, b: z3.UGT(a, b) if z3.is_bv(a) or z3.is_bv(b) else a > b,
+        ast.GtE: lambda a, b: z3.UGE(a, b) if z3.is_bv(a) or z3.is_bv(b) else a >= b,
     }
 
     # Custom wrapper class for indexing e.g. flag[i]
     class VarListAccessor:
         def __getitem__(self, idx: int) -> z3.BitVecRef:
+            if idx < 0 or idx > 4096:
+                raise ValueError(f"Index out of bounds: {idx}")
             if idx < len(var_list):
                 return var_list[idx]
             # Auto-expand if needed
@@ -89,29 +112,70 @@ def parse_and_solve(equations: list[str] | str, flag_format: str = "", length_hi
             return var_list[idx]
 
     accessor = VarListAccessor()
-    safe_locals: dict[str, Any] = {
-        "flag": accessor,
-        "input": accessor,
-        "buf": accessor,
-        "str": accessor,
-        "c": accessor,
-        "arr": accessor,
-        "v": accessor,
-        "x": accessor,
-        "data": accessor,
-    }
-    safe_locals.update(vars_dict)
+    array_names = {"flag", "input", "buf", "str", "c", "arr", "v", "x", "data"}
+
+    def _eval_node(node: ast.AST) -> Any:
+        if isinstance(node, ast.Expression):
+            return _eval_node(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, int) and not isinstance(node.value, bool):
+            return node.value
+        if isinstance(node, ast.Name):
+            if node.id in vars_dict:
+                return vars_dict[node.id]
+            if node.id in array_names:
+                return accessor
+            raise ValueError(f"Disallowed symbol: {node.id}")
+        if isinstance(node, ast.Subscript):
+            arr = _eval_node(node.value)
+            if arr is not accessor:
+                raise ValueError("Subscript only supported on flag variable arrays")
+            sl = node.slice
+            idx = _eval_node(sl)
+            if not isinstance(idx, int):
+                raise ValueError("Array index must be a constant integer")
+            return arr[idx]
+        if isinstance(node, ast.UnaryOp):
+            fn = _UNARY_OPS.get(type(node.op))
+            if not fn:
+                raise ValueError(f"Unsupported unary op: {type(node.op).__name__}")
+            return fn(_eval_node(node.operand))
+        if isinstance(node, ast.BinOp):
+            fn = _BIN_OPS.get(type(node.op))
+            if not fn:
+                raise ValueError(f"Unsupported binary op: {type(node.op).__name__}")
+            return fn(_eval_node(node.left), _eval_node(node.right))
+        if isinstance(node, ast.Compare):
+            left = _eval_node(node.left)
+            clauses = []
+            for op, comp in zip(node.ops, node.comparators):
+                fn = _CMP_OPS.get(type(op))
+                if not fn:
+                    raise ValueError(f"Unsupported comparison: {type(op).__name__}")
+                right = _eval_node(comp)
+                clauses.append(fn(left, right))
+                left = right
+            return clauses[0] if len(clauses) == 1 else z3.And(*clauses)
+        if isinstance(node, ast.BoolOp):
+            vals = [_eval_node(v) for v in node.values]
+            if isinstance(node.op, ast.And):
+                return z3.And(*vals)
+            if isinstance(node.op, ast.Or):
+                return z3.Or(*vals)
+            raise ValueError("Unsupported boolean op")
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "BitVecVal":
+            if len(node.args) != 2:
+                raise ValueError("BitVecVal expects 2 arguments")
+            return z3.BitVecVal(_eval_node(node.args[0]), _eval_node(node.args[1]))
+        raise ValueError(f"Disallowed AST node: {type(node).__name__}")
 
     added_constraints = 0
     parse_errors = []
 
     for eq in norm_eqs:
-        # Convert hex literals in equation: e.g. 0x42
-        # Translate single == into python comparison
         try:
-            # Substitute bare c0, x0 into c[0], x[0] if needed
             trans_eq = re.sub(r"\b([cvx])(\d+)\b", r"\1[\2]", eq)
-            expr = eval(trans_eq, safe_globals, safe_locals)
+            tree = ast.parse(trans_eq, mode="eval")
+            expr = _eval_node(tree)
             s.add(expr)
             added_constraints += 1
         except Exception as e:
@@ -144,15 +208,20 @@ def parse_and_solve(equations: list[str] | str, flag_format: str = "", length_hi
             recovered_chars.append("?")
 
     candidate = "".join(recovered_chars)
-    flags = scan_text(candidate)
+    flags = scan_text(candidate, format_hint=flag_format)
 
-    # If not already flag-wrapped and flag_format is provided
+    # If not already flag-wrapped, wrap using flag_format prefix or default flag{...}
     formatted_flag = candidate
     if flags:
         formatted_flag = flags[0]["flag"]
     elif "{" not in candidate and "}" not in candidate:
-        formatted_flag = f"flag{{{candidate}}}"
-        flags = scan_text(formatted_flag)
+        prefix = "flag"
+        if flag_format:
+            pm = re.match(r"([A-Za-z0-9_]{1,24})\\?\{", flag_format.strip())
+            if pm:
+                prefix = pm.group(1)
+        formatted_flag = f"{prefix}{{{candidate}}}"
+        flags = scan_text(formatted_flag, format_hint=flag_format)
 
     return {
         "solved": True,

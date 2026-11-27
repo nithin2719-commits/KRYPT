@@ -170,6 +170,16 @@ def attack_jwt(token: str) -> dict[str, Any]:
     }
 
 
+def _http_get(url: str, timeout: int = 5) -> str:
+    import ssl
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    req = urllib.request.Request(url, headers={"User-Agent": "KRYPT/3.1"})
+    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+        return resp.read(256 * 1024).decode("utf-8", "replace")
+
+
 def probe_ssti_sqli(url: str, timeout: int = 5) -> dict[str, Any]:
     """Non-destructive fast probe for SSTI and SQLi vulnerabilities in URL parameters."""
     flags: list[dict[str, Any]] = []
@@ -180,23 +190,31 @@ def probe_ssti_sqli(url: str, timeout: int = 5) -> dict[str, Any]:
         return {"step": "web-vuln-probe", "summary": "No query parameters to test", "output": "", "flags": []}
 
     qs = urllib.parse.parse_qs(parsed.query)
+    try:
+        baseline_body = _http_get(url, timeout=timeout)
+    except Exception:
+        baseline_body = ""
 
-    # 1. SSTI Test: 7*7 -> 49, 1337*2 -> 2674
-    ssti_payloads = ["{{7*7}}", "${7*7}", "<%= 7*7 %>", "#{7*7}"]
+    # 1. SSTI Test: distinctive canary first (1337*7331 -> 9801547), fallback 7*7 if not in baseline
+    ssti_probes = [
+        ("{{1337*7331}}", "9801547"),
+        ("${1337*7331}", "9801547"),
+        ("<%= 1337*7331 %>", "9801547"),
+        ("#{1337*7331}", "9801547"),
+        ("{{7*7}}", "49"),
+        ("${7*7}", "49"),
+    ]
     for param in qs:
-        orig_val = qs[param][0]
-        for payload in ssti_payloads:
+        for payload, expected in ssti_probes:
             test_qs = dict(qs)
             test_qs[param] = [payload]
             test_url = urllib.parse.urlunparse(parsed._replace(query=urllib.parse.urlencode(test_qs, doseq=True)))
             try:
-                req = urllib.request.Request(test_url, headers={"User-Agent": "KRYPT/2.1"})
-                with urllib.request.urlopen(req, timeout=timeout) as resp:
-                    body = resp.read().decode("utf-8", "replace")
-                    if "49" in body and payload not in body:
-                        findings.append(f"[SSTI] Parameter '{param}' evaluated payload '{payload}' to '49'!")
-                        flags.extend(scan_text(body))
-                        break
+                body = _http_get(test_url, timeout=timeout)
+                if expected in body and payload not in body and expected not in baseline_body:
+                    findings.append(f"[SSTI] Parameter '{param}' evaluated payload '{payload}' to '{expected}'!")
+                    flags.extend(scan_text(body))
+                    break
             except Exception:
                 pass
 
@@ -208,14 +226,12 @@ def probe_ssti_sqli(url: str, timeout: int = 5) -> dict[str, Any]:
             test_qs[param] = [payload]
             test_url = urllib.parse.urlunparse(parsed._replace(query=urllib.parse.urlencode(test_qs, doseq=True)))
             try:
-                req = urllib.request.Request(test_url, headers={"User-Agent": "KRYPT/2.1"})
-                with urllib.request.urlopen(req, timeout=timeout) as resp:
-                    body = resp.read().decode("utf-8", "replace")
-                    body_flags = scan_text(body)
-                    if body_flags:
-                        findings.append(f"[SQLi] Flag revealed with SQL payload '{payload}' on parameter '{param}'!")
-                        flags.extend(body_flags)
-                        break
+                body = _http_get(test_url, timeout=timeout)
+                body_flags = scan_text(body)
+                if body_flags:
+                    findings.append(f"[SQLi] Flag revealed with SQL payload '{payload}' on parameter '{param}'!")
+                    flags.extend(body_flags)
+                    break
             except Exception:
                 pass
 

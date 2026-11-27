@@ -178,11 +178,16 @@ def crt(remainders: list[int], moduli: list[int]) -> tuple[int, int]:
         return 0, 0
     total_n = 1
     for m in moduli:
+        if m <= 1:
+            return 0, 0
         total_n *= m
     result = 0
     for r, m in zip(remainders, moduli):
         ni = total_n // m
-        inv = invert(ni, m)
+        try:
+            inv = invert(ni, m)
+        except (ValueError, ZeroDivisionError):
+            return 0, 0
         result = (result + r * ni * inv) % total_n
     return result, total_n
 
@@ -231,10 +236,11 @@ class AttackResult(dict):
 def _scan_and_package(step: str, m: int, output_note: str = "") -> AttackResult:
     """Helper to decode recovered integer, scan flags, and package AttackResult."""
     pt_bytes = int_to_bytes(m)
-    flags = scan_bytes(pt_bytes)
+    raw_flags = scan_bytes(pt_bytes)
     pt_text = pt_bytes.decode("latin-1", "replace")
-    if not flags:
-        flags = scan_text(pt_text)
+    if not raw_flags:
+        raw_flags = scan_text(pt_text)
+    flags = [f for f in raw_flags if not any(ord(c) < 32 or ord(c) == 127 for c in f.get("flag", ""))]
 
     note = output_note or f"Recovered plaintext ({len(pt_bytes)} bytes): {pt_bytes[:60]!r}"
     return AttackResult(
@@ -262,12 +268,13 @@ def small_exponent_attack(c: int, e: int, n: int | None = None, max_k: int = 500
         return _scan_and_package("small-e", r, f"Exact {e}-th root recovered without modulus wrap")
 
     if n is not None and n > 0:
-        # 2. Check small k shifts: m^e = c + k * n
-        for k in range(1, max_k + 1):
-            val = c + k * n
-            r, exact = integer_nth_root(val, e)
-            if exact:
-                return _scan_and_package("small-e", r, f"Recovered via small-k root search (k={k})")
+        # 2. Check small k shifts: m^e = c + k * n (only meaningful for small exponents)
+        if e <= 17:
+            for k in range(1, max_k + 1):
+                val = c + k * n
+                r, exact = integer_nth_root(val, e)
+                if exact:
+                    return _scan_and_package("small-e", r, f"Recovered via small-k root search (k={k})")
 
         # 3. Factorable / smooth modulus (e.g. n = 10^100 or smooth powers)
         temp_n = n
@@ -509,17 +516,21 @@ def common_factor_attack(
 
 def common_modulus_attack(n: int, e1: int, e2: int, c1: int, c2: int) -> AttackResult:
     """Decrypt message encrypted under same modulus N with two coprime exponents e1 and e2."""
+    if n <= 1 or e1 <= 0 or e2 <= 0:
+        return AttackResult("common-modulus", output="Invalid modulus or exponents", success=False)
     g, s1, s2 = egcd(e1, e2)
     if g != 1:
         return AttackResult("common-modulus", output=f"Exponents not coprime: gcd={g}", success=False)
 
-    # m = (c1^s1 * c2^s2) mod n
-    if s1 < 0:
-        s1 = -s1
-        c1 = invert(c1, n)
-    if s2 < 0:
-        s2 = -s2
-        c2 = invert(c2, n)
+    try:
+        if s1 < 0:
+            s1 = -s1
+            c1 = invert(c1, n)
+        if s2 < 0:
+            s2 = -s2
+            c2 = invert(c2, n)
+    except (ValueError, ZeroDivisionError):
+        return AttackResult("common-modulus", output="Ciphertext not coprime to modulus N", success=False)
 
     m = (pow(c1, s1, n) * pow(c2, s2, n)) % n
     return _scan_and_package("common-modulus", m, "Common modulus attack recovered plaintext")
@@ -531,13 +542,15 @@ def common_modulus_attack(n: int, e1: int, e2: int, c1: int, c2: int) -> AttackR
 
 def hastad_broadcast_attack(pairs: list[tuple[int, int]], e: int = 3) -> AttackResult:
     """Solve RSA broadcast when identical plaintext is encrypted under e different moduli."""
-    if len(pairs) < e:
+    if e <= 0 or len(pairs) < e:
         return AttackResult("hastad", output=f"Need at least {e} (c, n) pairs, got {len(pairs)}", success=False)
 
     c_list = [p[0] for p in pairs[:e]]
     n_list = [p[1] for p in pairs[:e]]
 
     c_crt, n_prod = crt(c_list, n_list)
+    if n_prod <= 0:
+        return AttackResult("hastad", output="Hastad moduli are not pairwise coprime", success=False)
     r, exact = integer_nth_root(c_crt, e)
     if exact:
         return _scan_and_package("hastad", r, f"Hastad broadcast attack succeeded using CRT with e={e}")
@@ -985,22 +998,24 @@ def solve(target: str, workdir: str = "") -> dict[str, Any]:
         m = pow(c, d, n)
         _record(_scan_and_package("direct-private-key", m, "Decrypted using parsed private exponent d"))
 
-    elif c is not None and p is not None and q is not None:
+    if not flags and c is not None and p is not None and q is not None and dp is not None and dq is not None:
+        try:
+            m1 = pow(c, dp, p)
+            m2 = pow(c, dq, q)
+            qinv = invert(q, p)
+            h = (qinv * (m1 - m2)) % p
+            m = m2 + h * q
+            _record(_scan_and_package("direct-crt-dp-dq", m, "Decrypted using parsed CRT components dp, dq"))
+        except (ValueError, ZeroDivisionError):
+            pass
+
+    if not flags and c is not None and p is not None and q is not None:
         mod = p * q
         phi = (p - 1) * (q - 1)
         if gcd(e, phi) == 1:
             d_calc = invert(e, phi)
             m = pow(c, d_calc, mod)
             _record(_scan_and_package("direct-p-q", m, f"Decrypted using parsed primes p and q (d={d_calc})"))
-
-    elif c is not None and p is not None and q is not None and dp is not None and dq is not None:
-        # CRT decryption
-        m1 = pow(c, dp, p)
-        m2 = pow(c, dq, q)
-        qinv = invert(q, p)
-        h = (qinv * (m1 - m2)) % p
-        m = m2 + h * q
-        _record(_scan_and_package("direct-crt-dp-dq", m, "Decrypted using parsed CRT components dp, dq"))
 
     # 2. Multi-moduli attacks
     moduli = params.get("moduli", [])
@@ -1014,7 +1029,8 @@ def solve(target: str, workdir: str = "") -> dict[str, Any]:
 
     if len(moduli) >= 3 and len(ciphers) >= 3:
         pairs = list(zip(ciphers, moduli))
-        res_hastad = hastad_broadcast_attack(pairs, e=3)
+        hastad_e = e if 2 <= e <= len(pairs) else 3
+        res_hastad = hastad_broadcast_attack(pairs, e=hastad_e)
         if res_hastad["success"]:
             _record(res_hastad)
 
