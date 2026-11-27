@@ -21,17 +21,21 @@ _DEFAULT_ROOTS = [
     os.environ.get("KRYPT_SKILLS_PATH", ""),
     os.path.expanduser("~/.claude/skills-src/ctf-skills"),
     os.path.expanduser("~/.claude/skills-src/claude-ctf-skills/skills"),
+    os.path.expanduser("~/.claude/skills-src/claude-bughunter/skills"),
     os.path.expanduser("~/.claude/skills-src/anthropic-cybersec"),
 ]
 
 # KRYPT category -> candidate skill directory basenames.
 _CAT_DIRS = {
     "pwn": ["ctf-pwn"], "rev": ["ctf-reverse"], "reverse": ["ctf-reverse"],
-    "web": ["ctf-web"], "crypto": ["ctf-crypto"],
+    "web": ["ctf-web", "web2-recon", "web3-audit", "security-arsenal"],
+    "crypto": ["ctf-crypto"],
     "forensics": ["ctf-forensics"], "stego": ["ctf-forensics"],
-    "osint": ["ctf-osint"], "malware": ["ctf-malware"],
+    "osint": ["ctf-osint", "osint-methodology", "offensive-osint"],
+    "malware": ["ctf-malware"],
     "misc": ["ctf-misc"], "ai": ["ctf-ai-ml"], "ml": ["ctf-ai-ml"],
     "pcap": ["ctf-forensics"], "network": ["ctf-forensics"],
+    "cloud": ["okta-attack", "m365-entra-attack", "security-arsenal"],
 }
 
 
