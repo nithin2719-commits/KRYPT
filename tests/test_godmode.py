@@ -174,3 +174,31 @@ class TestCRCSolver:
         import importlib
         importlib.import_module("ctfsolver.solvers.crc_solve")
         assert "crc32_solver" in {s.name for s in registry._REGISTRY.values()}
+
+
+# --------------------------------------------------------------------------
+# False-flag guard: KRYPT must never submit random decoded junk as a flag.
+# --------------------------------------------------------------------------
+class TestFalseFlagGuard:
+    def _g(self):
+        from ctfsolver.god import GodSolver
+        return GodSolver()
+
+    def _clean(self, cands, fmt=""):
+        g = self._g()
+        return [r["flag"] for r in g._clean_flag_candidates([{"flag": c} for c in cands], fmt)]
+
+    def test_accepts_known_wrappers(self):
+        got = self._clean(["flag{real_one}", "CTF{abc}", "picoCTF{x_y}", "HTB{z}", "key{k}"])
+        assert set(got) == {"flag{real_one}", "CTF{abc}", "picoCTF{x_y}", "HTB{z}", "key{k}"}
+
+    def test_rejects_random_decoded_junk(self):
+        # the exact class of false positives the operator reported
+        junk = ["the{quick}", "struct{x_0}", "dict{key_1}", "div{margin_0}",
+                "Xy{noise}", "MAX{BUF_SIZE}", "a{bc}", "func{return_0}"]
+        assert self._clean(junk) == []
+
+    def test_custom_format_requires_declaration(self):
+        # a lowercase custom wrapper is accepted ONLY when its format is declared
+        assert self._clean(["sun{flagflag}"]) == []
+        assert self._clean(["sun{flagflag}", "the{quick}"], fmt=r"sun\{[^}]+\}") == ["sun{flagflag}"]

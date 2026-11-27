@@ -44,7 +44,7 @@ class GodSolver:
     def _log(self, stage: str, message: str) -> None:
         elapsed = time.time() - self.start_time if self.start_time else 0.0
         timestamp = f"[{elapsed:6.2f}s]"
-        msg = f"⚡ [GOD-SOLVER] {timestamp} [{stage.upper()}] {message}"
+        msg = f"⚡ [KRYPT] {timestamp} [{stage.upper()}] {message}"
         print(msg, file=sys.stderr)
         if self.on_progress:
             try:
@@ -498,25 +498,34 @@ class GodSolver:
         return res
 
     def _clean_flag_candidates(self, flags: List[dict[str, Any]], fmt: str = "") -> List[dict[str, Any]]:
-        """Accept flag-shaped candidates the strict verifier rejected for lack of a
-        format hint. A clean `name{...}` is almost certainly the flag — throwing it
-        away to burn time on the brain/swarm would be dumb. Placeholders excluded."""
-        pat = re.compile(fmt) if fmt else re.compile(r"[A-Za-z][A-Za-z0-9_]{1,31}\{[^}\n]{1,256}\}")
-        bad = ("example", "placeholder", "your_flag", "fake_", "_fake", "test_flag",
-               "redacted", "flag_here", "xxxx", "sample_flag", "changeme")
+        """Accept a candidate ONLY if the strict flag scanner recognizes it — a
+        known wrapper (flag{}, CTF{}, HTB{}, xCTF{}, key{}) or an exact match to a
+        declared format. Every candidate is re-validated through ctfsolver.flags,
+        so a random decoded `word{...}` (struct{x}, the{quick}, image noise) is
+        never mistaken for a flag. This is the false-flag guard: it keeps KRYPT
+        from ever submitting garbage. Without a format, nothing below the named
+        tier (confidence 90) is accepted."""
+        from .flags import scan_text
+        threshold = 100 if fmt else 90
         out: list[dict[str, Any]] = []
         seen: set[str] = set()
         for f in flags:
             c = (f.get("flag") or "").strip()
-            if not c or c in seen or not pat.search(c):
+            if not c:
                 continue
-            low = c.lower()
-            if any(b in low for b in bad):
+            # Re-run the candidate through the strict scanner and take only a
+            # high-confidence, properly-wrapped flag out of it.
+            strong = next((h for h in scan_text(c, format_hint=fmt)
+                           if h.get("confidence", 0) >= threshold), None)
+            if not strong:
                 continue
-            seen.add(c)
+            flag_val = strong["flag"]
+            if flag_val in seen:
+                continue
+            seen.add(flag_val)
             g = dict(f)
-            g["flag"] = c
-            g.setdefault("confidence", 88)
+            g["flag"] = flag_val
+            g["confidence"] = strong["confidence"]
             g.setdefault("kind", "flag")
             g.setdefault("source", f.get("source", "clean-match"))
             out.append(g)

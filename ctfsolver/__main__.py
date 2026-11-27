@@ -232,7 +232,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--sync-interval", type=float, default=0.0,
                     help="periodic scoreboard sync interval in seconds in worker mode")
     ap.add_argument("--god", action="store_true",
-                    help="(default) run the autonomous multi-engine god-mode solver across all tiers")
+                    help="(default) run the autonomous multi-engine KRYPT-mode solver across all tiers")
     ap.add_argument("--basic", "--triage", action="store_true", dest="basic",
                     help="opt OUT of god mode: run only the lightweight first-pass triage")
     ap.add_argument("--tui", action="store_true",
@@ -638,7 +638,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.json:
             print(json.dumps(res, indent=2, default=str))
         else:
-            print("\n=== KRYPT GOD MODE · Autonomous Multi-Engine Solver ===")
+            print("\n=== KRYPT MODE · Autonomous Multi-Engine Solver ===")
             print(f"Status: {'SOLVED' if res.get('solved') else 'EXHAUSTED'} | Duration: {res.get('duration')}s")
             if res.get('flag'):
                 print(f"\033[92mFLAG CAPTURED:\033[0m {res['flag']}")
