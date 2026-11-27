@@ -394,3 +394,6 @@ def run():
             elif cmd == "mcp":
                 hub = _get_hub(ctx)
                 if hub.active:
+                    for srv, tools in hub.tool_index().items():
+                        console.print(f"[{OK}]● {srv}[/] [{DIM}]{len(tools)} tools[/]  "
+                                      f"[{DIM}]{', '.join(tools[:10])}…[/]")
