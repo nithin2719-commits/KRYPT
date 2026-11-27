@@ -388,3 +388,6 @@ def run():
                     ctx["hub"].shutdown()
                 console.print(f"[{DIM}]bye[/]"); return
             elif cmd in ("help", "h", "?"):
+                console.print(HELP)
+            elif cmd == "solve":
+                _do_solve(router, arg, ctx)
