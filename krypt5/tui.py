@@ -418,3 +418,6 @@ def run():
             elif cmd == "reset":
                 conv.reset(); console.print(f"[{DIM}]chat cleared[/]")
             else:
+                console.print(f"[{ERR}]unknown /{cmd}[/] [{DIM}]— /help[/]")
+            continue
+
