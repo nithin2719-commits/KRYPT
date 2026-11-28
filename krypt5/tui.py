@@ -436,3 +436,6 @@ def run():
         try:
             text, _ = router.chat(conv.to_messages(), on_token=on_token, notify=notify, max_tokens=4096)
             if not state.get("started") and text:
+                console.print(f"[bold {A}]{MARK} krypt[/] [{DIM}]· {state.get('label','')}[/]")
+                console.print(text)
+            else:
