@@ -1,3 +1,6 @@
 #!/usr/bin/env bash
 # KRYPT v5 — multi-brain CTF solver. No args = TUI; -p='q' one-shot; --brains roster.
 set -euo pipefail
+HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+cd "$HERE"
+exec "${CTF_PYTHON:-python3}" -m krypt5 "$@"
