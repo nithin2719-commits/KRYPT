@@ -439,3 +439,6 @@ def run():
                 console.print(f"[bold {A}]{MARK} krypt[/] [{DIM}]· {state.get('label','')}[/]")
                 console.print(text)
             else:
+                console.print()
+            conv.assistant(text)
+        except Exception as e:
