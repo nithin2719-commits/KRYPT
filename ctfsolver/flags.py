@@ -24,8 +24,11 @@ _NAMED = [
     r"CTF\{[^}\n]{1,200}\}",
     r"[A-Za-z0-9_]{1,20}CTF\{[^}\n]{1,200}\}",   # picoCTF{}, redpwnCTF{}, ...
     r"HTB\{[^}\n]{1,200}\}",
-    r"[Kk][Ee][Yy]\{[^}\n]{1,200}\}",
 ]
+# key{} is a WEAK wrapper: cipher brute-force hits it on random data by chance
+# (e.g. key{pgaf }). It is therefore NOT a trusted named wrapper for strict/brute
+# sources — it is only matched in plain, un-brute-forced text (see scan_text).
+_KEY = re.compile(r"[Kk][Ee][Yy]\{[^}\n]{1,200}\}")
 # fallback 1: the wrapper token contains 'flag' or 'ctf'
 _SEMI = re.compile(r"(?i)[a-z0-9_]{0,18}(?:flag|ctf)[a-z0-9_]{0,18}\{[^}{\n]{1,200}\}")
 # fallback 2: a WRAPPER{content} candidate; _fallback_flag() then decides if it
@@ -94,6 +97,23 @@ def _valid(val: str) -> bool:
     return bool(s) and not _PLACEHOLDER.match(s)
 
 
+_FLAG_BODY = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+                 "_-+.!@#$%^&*=/:,;()[]<>|~")
+
+
+def _clean_content(val: str) -> bool:
+    """True if WRAPPER{content} has clean, flag-shaped content: no whitespace and
+    mostly flag charset. Rejects decoder/brute-force noise like `key{pgaf }` or
+    `weird{a b c}`. A declared CTF_FLAG_FORMAT is trusted and bypasses this."""
+    inner = _inner(val)
+    if inner is None or len(inner) < 2:
+        return False
+    if any(c.isspace() for c in inner):
+        return False
+    good = sum(c in _FLAG_BODY for c in inner)
+    return good / len(inner) >= 0.7
+
+
 def scan_text(text: str, strict: bool = False, format_hint: str = "") -> list[dict]:
     """De-duplicated flag candidates ranked by confidence.
 
@@ -104,6 +124,10 @@ def scan_text(text: str, strict: bool = False, format_hint: str = "") -> list[di
 
     def add(val: str, kind: str, conf: int):
         if val in seen or not _valid(val):
+            return
+        # Auto-detected tiers (no declared format) must have clean, space-free,
+        # flag-shaped content so decoder/brute noise like key{pgaf } is rejected.
+        if kind != "custom" and not _clean_content(val):
             return
         seen[val] = {"flag": val, "kind": kind, "confidence": conf}
 
@@ -123,6 +147,8 @@ def scan_text(text: str, strict: bool = False, format_hint: str = "") -> list[di
             for m in re.finditer(p, text):
                 add(m.group(0), "named", 90)
         if not strict and len(text) <= _HEURISTIC_MAX:
+            for m in _KEY.finditer(text):
+                add(m.group(0), "named", 78)
             for m in _SEMI.finditer(text):
                 add(m.group(0), "semi", 55)
             for m in _FALLBACK.finditer(text):

@@ -189,13 +189,14 @@ class TestFalseFlagGuard:
         return [r["flag"] for r in g._clean_flag_candidates([{"flag": c} for c in cands], fmt)]
 
     def test_accepts_known_wrappers(self):
-        got = self._clean(["flag{real_one}", "CTF{abc}", "picoCTF{x_y}", "HTB{z}", "key{k}"])
-        assert set(got) == {"flag{real_one}", "CTF{abc}", "picoCTF{x_y}", "HTB{z}", "key{k}"}
+        got = self._clean(["flag{real_one}", "CTF{abc}", "picoCTF{x_y}", "HTB{z3ro}", "key{k3y_1}"])
+        assert set(got) == {"flag{real_one}", "CTF{abc}", "picoCTF{x_y}", "HTB{z3ro}", "key{k3y_1}"}
 
     def test_rejects_random_decoded_junk(self):
         # the exact class of false positives the operator reported
         junk = ["the{quick}", "struct{x_0}", "dict{key_1}", "div{margin_0}",
-                "Xy{noise}", "MAX{BUF_SIZE}", "a{bc}", "func{return_0}"]
+                "Xy{noise}", "MAX{BUF_SIZE}", "a{bc}", "func{return_0}",
+                "key{pgaf }", "weird{a b c}"]  # brute/decoder noise
         assert self._clean(junk) == []
 
     def test_custom_format_requires_declaration(self):

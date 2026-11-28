@@ -509,17 +509,21 @@ class GodSolver:
         from ever submitting garbage. Without a format, nothing below the named
         tier (confidence 90) is accepted."""
         from .flags import scan_text
-        threshold = 100 if fmt else 90
         out: list[dict[str, Any]] = []
         seen: set[str] = set()
         for f in flags:
             c = (f.get("flag") or "").strip()
             if not c:
                 continue
-            # Re-run the candidate through the strict scanner and take only a
-            # high-confidence, properly-wrapped flag out of it.
-            strong = next((h for h in scan_text(c, format_hint=fmt)
-                           if h.get("confidence", 0) >= threshold), None)
+            # Re-run through the scanner and accept only a real wrapper: a declared
+            # format (custom) when one is set, else any known named wrapper
+            # (flag/CTF/HTB/picoCTF/key). The scanner's content gate has already
+            # dropped brute/decoder noise, so semi/guess tiers are never trusted here.
+            hits = scan_text(c, format_hint=fmt)
+            if fmt:
+                strong = next((h for h in hits if h.get("kind") == "custom"), None)
+            else:
+                strong = next((h for h in hits if h.get("kind") in ("custom", "named")), None)
             if not strong:
                 continue
             flag_val = strong["flag"]
