@@ -11,16 +11,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* ---- warm-black surface stack (phosphor terminal, not cold blue-black) ---- */
-    --bg:#000000; --s1:#0c0a07; --s2:#120f0a; --s3:#19140d; --raise:#201a10;
-    /* ---- bone ink on warm black ---- */
-    --ink:#ece7db; --ink2:#b8b1a1; --dim:#817a6a; --muted:#565042; --faint:#2a2619;
-    /* ---- warm hairlines ---- */
-    --line:rgba(236,231,219,.08); --line2:rgba(236,231,219,.16); --line3:rgba(236,231,219,.32);
-    /* ---- the ONE accent: phosphor amber, earned only on LIVE / CAPTURED ---- */
-    --signal:#ffb000; --signal-ink:#ffc23d;
-    --signal-dim:rgba(255,176,0,.12); --signal-line:rgba(255,176,0,.42);
-    --signal-glow:rgba(255,176,0,.32);
+    /* ---- cool violet-black surface stack ---- */
+    --bg:#000000; --s1:#08070d; --s2:#0d0b15; --s3:#12101d; --raise:#191627;
+    /* ---- cool ink ---- */
+    --ink:#ece9f3; --ink2:#b5b0c4; --dim:#7d7891; --muted:#524e63; --faint:#272433;
+    /* ---- cool hairlines ---- */
+    --line:rgba(236,233,243,.08); --line2:rgba(236,233,243,.16); --line3:rgba(236,233,243,.32);
+    /* ---- the ONE accent: electric violet, earned only on LIVE / CAPTURED ---- */
+    --signal:#a06bff; --signal-ink:#c3a0ff;
+    --signal-dim:rgba(160,107,255,.13); --signal-line:rgba(160,107,255,.45);
+    --signal-glow:rgba(160,107,255,.38);
     --display:"Orbitron",ui-sans-serif,system-ui,sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;
     --r:12px; --gut:26px;
@@ -44,7 +44,7 @@
   .substrate::after{content:"";position:absolute;inset:0;opacity:.5;
     background:repeating-linear-gradient(0deg,rgba(0,0,0,.34) 0 1px,transparent 1px 3px)}
   .glowtop{position:fixed;top:-40%;left:50%;transform:translateX(-50%);width:120%;height:70%;z-index:0;
-    pointer-events:none;background:radial-gradient(60% 55% at 50% 40%,rgba(255,176,0,.06),transparent 72%)}
+    pointer-events:none;background:radial-gradient(60% 55% at 50% 40%,rgba(160,107,255,.07),transparent 72%)}
 
   a{color:inherit}
   ::selection{background:rgba(255,255,255,.26);color:#fff}
@@ -191,8 +191,8 @@
 
   /* primary action button (Orbitron) */
   .launch{font-family:var(--display);font-weight:800;letter-spacing:.12em;font-size:14px;
-    background:var(--signal);color:#17120a;border:none;padding:16px 28px;border-radius:11px;cursor:pointer;
-    transition:.16s;box-shadow:0 6px 22px rgba(0,0,0,.5),0 0 0 1px rgba(255,176,0,.3);display:inline-flex;align-items:center;gap:11px;justify-content:center}
+    background:var(--signal);color:#0d0a16;border:none;padding:16px 28px;border-radius:11px;cursor:pointer;
+    transition:.16s;box-shadow:0 6px 22px rgba(0,0,0,.5),0 0 0 1px rgba(160,107,255,.35);display:inline-flex;align-items:center;gap:11px;justify-content:center}
   .launch:hover:not(:disabled){box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 26px var(--signal-glow);transform:translateY(-1px)}
   .launch:active:not(:disabled){transform:translateY(1px)}
   .launch:disabled{background:var(--s3);color:var(--dim);box-shadow:none;cursor:not-allowed;border:1px solid var(--line2)}
