@@ -445,3 +445,6 @@ def run():
             console.print(f"[{ERR}]{e}[/]")
             if conv.messages and conv.messages[-1]["role"] == "user":
                 conv.messages.pop()
+        console.print()
+
+
