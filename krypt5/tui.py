@@ -433,3 +433,6 @@ def run():
         conv.user(line)
         state: dict = {}
         notify, on_token = _make_handlers(state)
+        try:
+            text, _ = router.chat(conv.to_messages(), on_token=on_token, notify=notify, max_tokens=4096)
+            if not state.get("started") and text:
