@@ -406,10 +406,13 @@ class GodSolver:
                     )
                     budget = max(20, int(timeout - (time.time() - self.start_time)))
                     per_call = min(45, budget)  # hard bound so a slow model never hangs god
+                    # include_paid=True lets Claude (Anthropic) race alongside AGX +
+                    # the local GPU when a key is present and under budget — every
+                    # brain the box can reach hunts the flag in parallel, first wins.
                     if is_image:
-                        results = brain.ensemble_see(prompt, target, timeout=per_call, max_tokens=1100)
+                        results = brain.ensemble_see(prompt, target, timeout=per_call, max_tokens=1100, include_paid=True)
                     else:
-                        results = brain.ensemble(prompt, want=want, timeout=per_call, max_tokens=1400)
+                        results = brain.ensemble(prompt, want=want, timeout=per_call, max_tokens=1400, include_paid=True)
                     for r in results:
                         txt = r.get("text") or ""
                         if not txt:
