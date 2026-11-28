@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# KRYPT v5 launcher — multi-brain TUI. No args = TUI; -p "q" = one-shot; --brains = roster.
+set -euo pipefail
