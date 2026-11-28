@@ -442,3 +442,6 @@ def run():
                 console.print()
             conv.assistant(text)
         except Exception as e:
+            console.print(f"[{ERR}]{e}[/]")
+            if conv.messages and conv.messages[-1]["role"] == "user":
+                conv.messages.pop()
