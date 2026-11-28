@@ -8,22 +8,22 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23000'/><rect x='1.5' y='1.5' width='29' height='29' rx='5' fill='none' stroke='%23fff' stroke-width='1.5'/><text x='16' y='23' font-family='monospace' font-size='19' font-weight='bold' text-anchor='middle' fill='%23fff'>K</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* ---- jet-black surface stack ---- */
-    --bg:#000000; --s1:#060607; --s2:#0a0a0c; --s3:#101013; --raise:#17171b;
-    /* ---- monochrome ink (white is the primary ink) ---- */
-    --ink:#f6f6f7; --ink2:#c9c9ce; --dim:#82828b; --muted:#54545c; --faint:#2b2b31;
-    /* ---- hairlines ---- */
-    --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.15); --line3:rgba(255,255,255,.3);
-    /* ---- pure monochrome: state is shown by weight/opacity, no colour accent ---- */
-    --signal:#ffffff; --signal-ink:#ffffff;
-    --signal-dim:rgba(255,255,255,.10); --signal-line:rgba(255,255,255,.34);
-    --signal-glow:rgba(255,255,255,.20);
+    /* ---- warm-black surface stack (phosphor terminal, not cold blue-black) ---- */
+    --bg:#000000; --s1:#0c0a07; --s2:#120f0a; --s3:#19140d; --raise:#201a10;
+    /* ---- bone ink on warm black ---- */
+    --ink:#ece7db; --ink2:#b8b1a1; --dim:#817a6a; --muted:#565042; --faint:#2a2619;
+    /* ---- warm hairlines ---- */
+    --line:rgba(236,231,219,.08); --line2:rgba(236,231,219,.16); --line3:rgba(236,231,219,.32);
+    /* ---- the ONE accent: phosphor amber, earned only on LIVE / CAPTURED ---- */
+    --signal:#ffb000; --signal-ink:#ffc23d;
+    --signal-dim:rgba(255,176,0,.12); --signal-line:rgba(255,176,0,.42);
+    --signal-glow:rgba(255,176,0,.32);
     --display:"Orbitron",ui-sans-serif,system-ui,sans-serif;
-    --mono:"JetBrains Mono","JetBrainsMono Nerd Font",ui-monospace,"Fira Code",Menlo,monospace;
-    --r:14px; --gut:26px;
+    --mono:"IBM Plex Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;
+    --r:12px; --gut:26px;
   }
   *{box-sizing:border-box}
   html,body{margin:0;min-height:100%}
@@ -44,7 +44,7 @@
   .substrate::after{content:"";position:absolute;inset:0;opacity:.5;
     background:repeating-linear-gradient(0deg,rgba(0,0,0,.34) 0 1px,transparent 1px 3px)}
   .glowtop{position:fixed;top:-40%;left:50%;transform:translateX(-50%);width:120%;height:70%;z-index:0;
-    pointer-events:none;background:radial-gradient(60% 60% at 50% 50%,rgba(255,255,255,.05),transparent 70%)}
+    pointer-events:none;background:radial-gradient(60% 55% at 50% 40%,rgba(255,176,0,.06),transparent 72%)}
 
   a{color:inherit}
   ::selection{background:rgba(255,255,255,.26);color:#fff}
@@ -156,14 +156,15 @@
   .chead{display:flex;align-items:center;gap:14px;margin:0 0 6px}
   .ctitle{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.2em;color:#fff;margin:0}
   .csub{font-size:11px;color:var(--dim);letter-spacing:.03em;margin:4px 0 24px;max-width:62ch}
-  .clabel{font-family:var(--display);font-weight:700;font-size:10.5px;letter-spacing:.3em;color:var(--dim);
-    margin:26px 0 13px;display:flex;align-items:center;gap:12px}
+  .clabel{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.01em;color:var(--dim);text-transform:lowercase;
+    margin:26px 0 13px;display:flex;align-items:center;gap:11px}
+  .clabel::before{content:"";width:6px;height:6px;background:var(--signal);box-shadow:0 0 7px var(--signal-glow);flex:none}
   .clabel:first-of-type{margin-top:4px}
   .clabel::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
 
   /* fields */
   label.f{display:block}
-  .flab{font-size:9.5px;letter-spacing:.18em;color:var(--muted);margin:0 0 7px 1px;text-transform:uppercase}
+  .flab{font-size:11px;letter-spacing:.01em;color:var(--dim);margin:0 0 7px 1px;text-transform:lowercase}
   .field{width:100%;background:#040405;border:1px solid var(--line);color:var(--ink);font-family:var(--mono);
     font-size:14px;padding:14px 15px;border-radius:10px;outline:none;transition:.16s;min-width:0}
   .field:hover{border-color:var(--line2)}
@@ -190,9 +191,9 @@
 
   /* primary action button (Orbitron) */
   .launch{font-family:var(--display);font-weight:800;letter-spacing:.12em;font-size:14px;
-    background:#fff;color:#000;border:none;padding:16px 28px;border-radius:11px;cursor:pointer;
-    transition:.16s;box-shadow:0 6px 22px rgba(0,0,0,.55);display:inline-flex;align-items:center;gap:11px;justify-content:center}
-  .launch:hover:not(:disabled){box-shadow:0 8px 26px rgba(0,0,0,.6),0 0 18px rgba(255,255,255,.14);transform:translateY(-1px)}
+    background:var(--signal);color:#17120a;border:none;padding:16px 28px;border-radius:11px;cursor:pointer;
+    transition:.16s;box-shadow:0 6px 22px rgba(0,0,0,.5),0 0 0 1px rgba(255,176,0,.3);display:inline-flex;align-items:center;gap:11px;justify-content:center}
+  .launch:hover:not(:disabled){box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 26px var(--signal-glow);transform:translateY(-1px)}
   .launch:active:not(:disabled){transform:translateY(1px)}
   .launch:disabled{background:var(--s3);color:var(--dim);box-shadow:none;cursor:not-allowed;border:1px solid var(--line2)}
   .launch.wide{width:100%}
@@ -222,7 +223,7 @@
   @media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .stat{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
   .stat .n{font-family:var(--mono);font-weight:700;font-size:28px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-  .stat .l{font-size:9px;letter-spacing:.2em;color:var(--muted);margin-top:9px}
+  .stat .l{font-size:10.5px;letter-spacing:.01em;color:var(--dim);margin-top:10px;text-transform:lowercase}
   .stat.hit{border-color:var(--signal-line);background:linear-gradient(180deg,var(--signal-dim),transparent)}
   .stat.hit .n{color:var(--signal-ink);text-shadow:0 0 18px var(--signal-glow)}
 
@@ -316,8 +317,9 @@
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
   .mchip{font-size:10.5px;color:var(--dim);background:var(--s2);border:1px solid var(--line);border-radius:7px;padding:7px 11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mchip .k{color:var(--muted);letter-spacing:.12em;margin-right:7px;font-size:9px}.mchip b{color:var(--ink2);font-weight:600}
-  .seclabel{font-family:var(--display);font-weight:700;font-size:10px;letter-spacing:.28em;color:var(--dim);margin:22px 1px 11px;display:flex;align-items:center;gap:10px}
-  .seclabel::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .seclabel{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.01em;color:var(--dim);text-transform:lowercase;margin:24px 1px 12px;display:flex;align-items:center;gap:11px}
+  .seclabel::before{content:"";width:7px;height:7px;background:var(--signal);flex:none;box-shadow:0 0 8px var(--signal-glow)}
+  .seclabel::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
   .step{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--s2);overflow:hidden;transition:.13s}
   .step[open]{border-color:var(--line2)}
   .step summary{cursor:pointer;list-style:none;padding:12px 14px;display:flex;gap:11px;align-items:center}
@@ -605,7 +607,7 @@
     <div id="out"></div>
   </section>
 
-  <footer>authorized CTF use only · triage front-loads the cheap wins · deep work → hexstrike-ai · ghidra MCP · <code>/cybersec-ctf</code></footer>
+  <footer>Authorized targets only. KRYPT earns every flag on its own — no hints, ever.</footer>
 </div>
 
 <!-- ============================ OPS DRAWER (worker + watch) ============================ -->
