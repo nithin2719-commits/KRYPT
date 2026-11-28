@@ -17,10 +17,10 @@
     --ink:#f6f6f7; --ink2:#c9c9ce; --dim:#82828b; --muted:#54545c; --faint:#2b2b31;
     /* ---- hairlines ---- */
     --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.15); --line3:rgba(255,255,255,.3);
-    /* ---- the ONE restrained accent: reserved for LIVE / SOLVING / SOLVED / FLAG ---- */
-    --signal:#79efa4; --signal-ink:#9ff4bd;
-    --signal-dim:rgba(121,239,164,.12); --signal-line:rgba(121,239,164,.42);
-    --signal-glow:rgba(121,239,164,.28);
+    /* ---- pure monochrome: state is shown by weight/opacity, no colour accent ---- */
+    --signal:#ffffff; --signal-ink:#ffffff;
+    --signal-dim:rgba(255,255,255,.10); --signal-line:rgba(255,255,255,.34);
+    --signal-glow:rgba(255,255,255,.20);
     --display:"Orbitron",ui-sans-serif,system-ui,sans-serif;
     --mono:"JetBrains Mono","JetBrainsMono Nerd Font",ui-monospace,"Fira Code",Menlo,monospace;
     --r:14px; --gut:26px;
@@ -47,7 +47,7 @@
     pointer-events:none;background:radial-gradient(60% 60% at 50% 50%,rgba(255,255,255,.05),transparent 70%)}
 
   a{color:inherit}
-  ::selection{background:rgba(121,239,164,.26);color:#fff}
+  ::selection{background:rgba(255,255,255,.26);color:#fff}
   :focus-visible{outline:2px solid var(--line3);outline-offset:2px;border-radius:6px}
   button{font-family:var(--mono)}
   button:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -167,7 +167,7 @@
   .field{width:100%;background:#040405;border:1px solid var(--line);color:var(--ink);font-family:var(--mono);
     font-size:14px;padding:14px 15px;border-radius:10px;outline:none;transition:.16s;min-width:0}
   .field:hover{border-color:var(--line2)}
-  .field:focus{border-color:var(--signal-line);box-shadow:0 0 0 1px var(--signal-line),0 0 22px rgba(121,239,164,.1)}
+  .field:focus{border-color:var(--signal-line);box-shadow:0 0 0 1px var(--signal-line),0 0 22px rgba(255,255,255,.1)}
   .field::placeholder{color:var(--muted)}
   select.field{appearance:none;-webkit-appearance:none;cursor:pointer;
     background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);
@@ -204,19 +204,6 @@
   .ghost:disabled{opacity:.4;cursor:not-allowed}
   .ghost.on{background:#fff;color:#000;border-color:#fff}
 
-  /* ---- FAIR PLAY stamp ---- */
-  .fairplay{position:relative;margin-top:22px;border:1px solid var(--signal-line);border-radius:12px;
-    background:linear-gradient(180deg,var(--signal-dim),rgba(121,239,164,.02));padding:15px 20px;
-    display:flex;align-items:center;gap:16px}
-  .fairplay::before,.fairplay::after{content:"";position:absolute;width:12px;height:12px;pointer-events:none}
-  .fairplay::before{top:6px;left:6px;border-top:1.5px solid var(--signal);border-left:1.5px solid var(--signal)}
-  .fairplay::after{bottom:6px;right:6px;border-bottom:1.5px solid var(--signal);border-right:1.5px solid var(--signal)}
-  .fairplay .seal{font-family:var(--display);font-weight:900;font-size:15px;color:var(--signal-ink);letter-spacing:.06em;
-    text-shadow:0 0 16px var(--signal-glow);white-space:nowrap;display:flex;align-items:center;gap:9px}
-  .fairplay .seal .tick{width:9px;height:9px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal-glow)}
-  .fairplay .note{font-size:11px;color:var(--dim);letter-spacing:.02em;line-height:1.5}
-  .fairplay .note b{color:var(--ink2);font-weight:600}
-  @media (max-width:560px){.fairplay{flex-direction:column;align-items:flex-start;gap:9px}}
 
   /* ============================ CAMPAIGN LIVE BOARD ============================ */
   .boardhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:30px 0 14px}
@@ -309,16 +296,16 @@
   .act{font-size:10.5px;color:var(--ink2);border:1px solid var(--line);background:var(--s2);padding:7px 12px;border-radius:7px;cursor:pointer;letter-spacing:.05em;transition:.12s;font-family:var(--mono);text-decoration:none;display:inline-block}
   .act:hover{border-color:var(--line2);color:#fff}
   .capture{border:1px solid var(--signal-line);border-radius:14px;overflow:hidden;
-    background:linear-gradient(180deg,var(--signal-dim),rgba(121,239,164,.015));box-shadow:0 0 36px rgba(121,239,164,.08);margin-bottom:16px}
+    background:linear-gradient(180deg,var(--signal-dim),rgba(255,255,255,.015));box-shadow:0 0 36px rgba(255,255,255,.08);margin-bottom:16px}
   .cap-head{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.22em;color:var(--signal-ink);
-    padding:14px 18px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--signal-line);background:rgba(121,239,164,.04)}
+    padding:14px 18px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--signal-line);background:rgba(255,255,255,.04)}
   .cap-head .xh{width:9px;height:9px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal-glow)}
   .cap-head .cnt{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.08em}
   .flist{padding:12px 14px}
   .flag{background:#040405;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:9px 0;cursor:pointer;transition:.13s;animation:fade .3s ease both}
-  .flag:hover{border-color:var(--signal-line);box-shadow:0 0 18px rgba(121,239,164,.1)}
+  .flag:hover{border-color:var(--signal-line);box-shadow:0 0 18px rgba(255,255,255,.1)}
   .flag .top{display:flex;align-items:center;gap:12px}
-  .flag .val{font-family:var(--mono);font-weight:600;font-size:16px;color:var(--signal-ink);flex:1;word-break:break-all;text-shadow:0 0 14px rgba(121,239,164,.18)}
+  .flag .val{font-family:var(--mono);font-weight:600;font-size:16px;color:var(--signal-ink);flex:1;word-break:break-all;text-shadow:0 0 14px rgba(255,255,255,.18)}
   .flag .cp{font-size:9px;color:var(--ink2);border:1px solid var(--line2);padding:5px 10px;border-radius:6px;letter-spacing:.1em;white-space:nowrap;font-family:var(--display);font-weight:600}
   .flag .fmeta{font-size:10.5px;color:var(--muted);margin-top:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
   .bar{flex:1;height:4px;background:#151517;border-radius:3px;overflow:hidden;max-width:180px}
@@ -538,10 +525,6 @@
         <button class="launch" id="camp_launch"><span class="lk">◆</span>LAUNCH CAMPAIGN</button>
       </div>
 
-      <div class="fairplay">
-        <span class="seal"><span class="tick"></span>FAIR PLAY · NO HINTS</span>
-        <span class="note"><b>Certified clean.</b> KRYPT solves every challenge from first principles and <b>never spends points on hints</b> — the no-hints rule is enforced by the engine, not just the UI.</span>
-      </div>
     </div>
 
     <!-- LIVE BOARD -->
@@ -699,8 +682,8 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 /* ============================ BOOT (glitch + decrypt scramble) ============================ */
 (function(){
   const boot=$("#boot"), log=$("#bootlog"), g=$("#glitch"), fill=$("#bootfill");
-  const lines=["> krypt v3.0 — autonomous flag hunter","> decrypting core ............ <ok>online</ok>",
-    "> decoders · stego · crack · recurse <ok>loaded</ok>","> campaign engine · fair-play policy <ok>armed</ok>",
+  const lines=["> krypt v4.0 — autonomous flag hunter","> decrypting core ............ <ok>online</ok>",
+    "> decoders · stego · crack · recurse <ok>loaded</ok>","> campaign engine · multi-tier solver <ok>armed</ok>",
     "> brain: agx · gpu · anthropic ...... <ok>routed</ok>","> mcp agents · claude · agy ......... <ok>linked</ok>",
     "> ACCESS <grant>GRANTED</grant>"];
   const paint=s=>s.replace(/<ok>(.*?)<\/ok>/g,'<span class="ok">$1</span>').replace(/<grant>(.*?)<\/grant>/g,'<span class="grant">$1</span>');

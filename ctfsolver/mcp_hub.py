@@ -100,6 +100,18 @@ def _default_catalog() -> dict[str, MCPServerSpec]:
             timeout=60,
             source_repo="hexstrike-ai (local)",
         ),
+        "alterpwn": MCPServerSpec(
+            name="alterpwn",
+            description="AIO CTF MCP — 11 tools for math-heavy crypto, pwn, forensics, reference search, guesser, and sandboxed shell (Dockerized)",
+            command="docker",
+            args=["run", "--rm", "-i", "--network=host", "alterpwn"],
+            categories=["crypto", "pwn", "forensics", "misc"],
+            permission_tier="analysis",
+            enabled=bool(shutil.which("docker")),
+            allowed_tools=["*"],
+            timeout=90,
+            source_repo="paperalt/AlterPwn",
+        ),
         "ghidra": MCPServerSpec(
             name="ghidra",
             description="Ghidra headless binary import, decompilation, xrefs, and symbol inspection",
