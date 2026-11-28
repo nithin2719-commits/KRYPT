@@ -430,3 +430,6 @@ def run():
             _solve_text(router, ctx, line)
             continue
 
+        conv.user(line)
+        state: dict = {}
+        notify, on_token = _make_handlers(state)
