@@ -1,3 +1,6 @@
 #!/usr/bin/env bash
 # KRYPT unattended L3m0nCTF runner. Fair play: never unlocks hints (policy.NO_HINTS).
 set -uo pipefail
+CONF="$HOME/.config/krypt/l3m0n.env"
+LOG_DIR="$HOME/ctf-solver/workspace/l3m0n"; mkdir -p "$LOG_DIR"
+LOG="$LOG_DIR/run-$(date +%Y%m%d-%H%M%S).log"
