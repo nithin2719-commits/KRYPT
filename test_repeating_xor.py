@@ -4,3 +4,6 @@ sys.path.insert(0, os.path.expanduser("~/ctf-solver"))
 from krypt5 import recipes
 
 def rep_xor(pt: bytes, key: bytes) -> bytes:
+    return bytes(b ^ key[i % len(key)] for i, b in enumerate(pt))
+
+FR = recipes.DEFAULT_FLAG_RE
