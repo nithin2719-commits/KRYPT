@@ -10,3 +10,6 @@ echo "[l3m0n] start $(date -Is)"
 [ -f "$CONF" ] || { echo "[l3m0n] NO $CONF — fill it from l3m0n.env.template first. Aborting."; exit 1; }
 set -a; source "$CONF"; set +a
 SITE="${SITE:-https://play.l3m0nctf.xyz}"
+HDR=(); [ -n "${COOKIE:-}" ] && HDR=(-H "Cookie: ${COOKIE}")
+echo "[l3m0n] probing live API shape ->"
+for p in /api/challenges /api/v1/challenges /challenges /api/chals /api/v1/challs /api/me /api/user /graphql; do
