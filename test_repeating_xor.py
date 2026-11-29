@@ -10,3 +10,6 @@ FR = recipes.DEFAULT_FLAG_RE
 ok = 0; total = 0
 def check(name, got, want):
     global ok, total
+    total += 1
+    p = got and got[0] == want
+    print(f"  [{'PASS' if p else 'FAIL'}] {name}: {got!r}")
