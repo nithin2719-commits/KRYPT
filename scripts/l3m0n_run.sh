@@ -16,3 +16,6 @@ for p in /api/challenges /api/v1/challenges /challenges /api/chals /api/v1/chall
   echo "=== GET ${SITE}${p} ==="; "$CURL" -sS -m 20 "${HDR[@]}" "${SITE}${p}" | head -c 1500; echo
 done
 echo "[l3m0n] attempting KRYPT campaign (god mode, no hints) ->"
+cd "$HOME/ctf-solver"
+python3 -m ctfsolver campaign "$SITE" --platform "${PLATFORM:-generic}" \
+  ${TOKEN:+--token "${TOKEN}"} ${LOGIN:+--login "${LOGIN}"} \
