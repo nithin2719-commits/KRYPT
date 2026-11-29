@@ -7,3 +7,6 @@ def rep_xor(pt: bytes, key: bytes) -> bytes:
     return bytes(b ^ key[i % len(key)] for i, b in enumerate(pt))
 
 FR = recipes.DEFAULT_FLAG_RE
+ok = 0; total = 0
+def check(name, got, want):
+    global ok, total
