@@ -13,3 +13,6 @@ SITE="${SITE:-https://play.l3m0nctf.xyz}"
 HDR=(); [ -n "${COOKIE:-}" ] && HDR=(-H "Cookie: ${COOKIE}")
 echo "[l3m0n] probing live API shape ->"
 for p in /api/challenges /api/v1/challenges /challenges /api/chals /api/v1/challs /api/me /api/user /graphql; do
+  echo "=== GET ${SITE}${p} ==="; "$CURL" -sS -m 20 "${HDR[@]}" "${SITE}${p}" | head -c 1500; echo
+done
+echo "[l3m0n] attempting KRYPT campaign (god mode, no hints) ->"
