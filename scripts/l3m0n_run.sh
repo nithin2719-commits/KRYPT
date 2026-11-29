@@ -7,3 +7,6 @@ LOG="$LOG_DIR/run-$(date +%Y%m%d-%H%M%S).log"
 exec > >(tee -a "$LOG") 2>&1
 CURL=/usr/bin/curl   # real curl, not the port-faking wrapper
 echo "[l3m0n] start $(date -Is)"
+[ -f "$CONF" ] || { echo "[l3m0n] NO $CONF — fill it from l3m0n.env.template first. Aborting."; exit 1; }
+set -a; source "$CONF"; set +a
+SITE="${SITE:-https://play.l3m0nctf.xyz}"
