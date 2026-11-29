@@ -19,3 +19,5 @@ echo "[l3m0n] attempting KRYPT campaign (god mode, no hints) ->"
 cd "$HOME/ctf-solver"
 python3 -m ctfsolver campaign "$SITE" --platform "${PLATFORM:-generic}" \
   ${TOKEN:+--token "${TOKEN}"} ${LOGIN:+--login "${LOGIN}"} \
+  --strategy easy-first --concurrency 3 --json || echo "[l3m0n] campaign returned nonzero (likely custom-API adapter needed; API shape captured above)"
+echo "[l3m0n] done $(date -Is) — full log: $LOG"
