@@ -4,3 +4,6 @@ set -uo pipefail
 CONF="$HOME/.config/krypt/l3m0n.env"
 LOG_DIR="$HOME/ctf-solver/workspace/l3m0n"; mkdir -p "$LOG_DIR"
 LOG="$LOG_DIR/run-$(date +%Y%m%d-%H%M%S).log"
+exec > >(tee -a "$LOG") 2>&1
+CURL=/usr/bin/curl   # real curl, not the port-faking wrapper
+echo "[l3m0n] start $(date -Is)"
