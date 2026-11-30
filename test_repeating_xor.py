@@ -13,3 +13,6 @@ def check(name, got, want):
     total += 1
     p = got and got[0] == want
     print(f"  [{'PASS' if p else 'FAIL'}] {name}: {got!r}")
+    if p: ok += 1
+
+# 1. pure flag XOR multi-byte key, offset 0, prefix known
