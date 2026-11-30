@@ -28,3 +28,6 @@ check("short key=KEY (prefix=flag)", recipes.magic(ct2, FR, prefix="flag"), flag
 # 3. flag embedded in SHORT non-English binary -> must abstain-or-solve, never wrong
 flag3 = "flag{crib_dragging_the_known_prefix_works}"
 blob = b"NOTE: transmission follows >>> " + flag3.encode() + b" <<< end"
+ct3 = rep_xor(blob, b"MOONBEAM")
+total += 1
+r3 = recipes.magic(ct3, FR, prefix="flag")
