@@ -37,3 +37,6 @@ else:
     print(f"  [FAIL] short embedded emitted WRONG flag: {r3!r}")
 
 # 4. base64 OF a repeating-xor'd flag -> ladder must compose
+flag4 = "flag{layered_b64_then_repeating_xor}"
+inner = rep_xor(flag4.encode(), b"NEBULA")
+ct4 = base64.b64encode(inner)
