@@ -16,3 +16,6 @@ def check(name, got, want):
     if p: ok += 1
 
 # 1. pure flag XOR multi-byte key, offset 0, prefix known
+flag = "L3m0nCTF{agent_loop_and_tools_really_run}"
+ct = rep_xor(flag.encode(), b"STARLIGHT")
+check("multibyte key=STARLIGHT (prefix=L3m0nCTF)", recipes.magic(ct, FR, prefix="L3m0nCTF"), flag)
