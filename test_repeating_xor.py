@@ -25,3 +25,6 @@ flag2 = "flag{repeating_xor_is_classic_crypto}"
 ct2 = rep_xor(flag2.encode(), b"KEY")
 check("short key=KEY (prefix=flag)", recipes.magic(ct2, FR, prefix="flag"), flag2)
 
+# 3. flag embedded in SHORT non-English binary -> must abstain-or-solve, never wrong
+flag3 = "flag{crib_dragging_the_known_prefix_works}"
+blob = b"NOTE: transmission follows >>> " + flag3.encode() + b" <<< end"
