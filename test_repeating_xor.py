@@ -34,3 +34,6 @@ r3 = recipes.magic(ct3, FR, prefix="flag")
 if r3 is None or r3[0] == flag3:
     print(f"  [PASS] short embedded abstains-or-solves (never wrong): {r3!r}"); ok += 1
 else:
+    print(f"  [FAIL] short embedded emitted WRONG flag: {r3!r}")
+
+# 4. base64 OF a repeating-xor'd flag -> ladder must compose
