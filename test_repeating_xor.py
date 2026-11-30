@@ -22,3 +22,6 @@ check("multibyte key=STARLIGHT (prefix=L3m0nCTF)", recipes.magic(ct, FR, prefix=
 
 # 2. short key, pure flag, prefix known (realistic campaign case)
 flag2 = "flag{repeating_xor_is_classic_crypto}"
+ct2 = rep_xor(flag2.encode(), b"KEY")
+check("short key=KEY (prefix=flag)", recipes.magic(ct2, FR, prefix="flag"), flag2)
+
