@@ -55,3 +55,6 @@ else:
 # 6. pathological: 12-byte key, bare 44-byte flag (3 bytes/column) is genuinely
 #    ambiguous -> the solver must ABSTAIN (None), never emit a wrong flag.
 flag6 = "picoCTF{deterministic_beats_the_llm_here_42}"
+ct6 = rep_xor(flag6.encode(), b"CORRELATION!")
+total += 1
+r6 = recipes.magic(ct6, FR, prefix="picoCTF")
