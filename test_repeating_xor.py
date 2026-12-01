@@ -76,3 +76,6 @@ check("flag in English paragraph, 10-byte key (prefix=flag)",
 # 8. abstain on short random ciphertext even WITH a prefix (no real flag present).
 random.seed(99)
 noise2 = bytes(random.randrange(256) for _ in range(120))
+total += 1
+r8 = recipes.magic(noise2, FR, prefix="flag")
+if r8 is None:
