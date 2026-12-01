@@ -79,3 +79,6 @@ noise2 = bytes(random.randrange(256) for _ in range(120))
 total += 1
 r8 = recipes.magic(noise2, FR, prefix="flag")
 if r8 is None:
+    print(f"  [PASS] short noise + prefix abstains: None"); ok += 1
+else:
+    print(f"  [FAIL] short noise + prefix false flag: {r8!r}")
