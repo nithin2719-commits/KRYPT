@@ -52,3 +52,6 @@ if r is None:
 else:
     print(f"  [FAIL] random noise no-FP: {r!r}")
 
+# 6. pathological: 12-byte key, bare 44-byte flag (3 bytes/column) is genuinely
+#    ambiguous -> the solver must ABSTAIN (None), never emit a wrong flag.
+flag6 = "picoCTF{deterministic_beats_the_llm_here_42}"
