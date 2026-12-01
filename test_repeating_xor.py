@@ -64,3 +64,6 @@ else:
     print(f"  [FAIL] pathological emitted WRONG flag: {r6!r}")
 
 # 7. realistic: flag embedded in a paragraph, 10-byte key — enough text per column for
+#    frequency to break it (the cryptopals case).
+flag7 = "flag{english_frequency_breaks_repeating_key_xor}"
+para = ("The quick brown fox jumps over the lazy dog near the river bank while the "
