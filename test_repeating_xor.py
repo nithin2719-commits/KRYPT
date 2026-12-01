@@ -40,3 +40,6 @@ else:
 flag4 = "flag{layered_b64_then_repeating_xor}"
 inner = rep_xor(flag4.encode(), b"NEBULA")
 ct4 = base64.b64encode(inner)
+check("base64(repeat-xor) composition (prefix=flag)", recipes.magic(ct4, FR, prefix="flag"), flag4)
+
+# 5. FALSE POSITIVE guard: random binary, no prefix -> must be None
