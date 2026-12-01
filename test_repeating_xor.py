@@ -43,3 +43,6 @@ ct4 = base64.b64encode(inner)
 check("base64(repeat-xor) composition (prefix=flag)", recipes.magic(ct4, FR, prefix="flag"), flag4)
 
 # 5. FALSE POSITIVE guard: random binary, no prefix -> must be None
+random.seed(7)
+noise = bytes(random.randrange(256) for _ in range(400))
+total += 1
