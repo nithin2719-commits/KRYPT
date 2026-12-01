@@ -82,3 +82,6 @@ if r8 is None:
     print(f"  [PASS] short noise + prefix abstains: None"); ok += 1
 else:
     print(f"  [FAIL] short noise + prefix false flag: {r8!r}")
+
+print(f"\n  {ok}/{total} passed")
+sys.exit(0 if ok == total else 1)
