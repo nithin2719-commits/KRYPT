@@ -70,3 +70,6 @@ para = ("The quick brown fox jumps over the lazy dog near the river bank while t
         "evening settles over the valley and the message reads " + flag7 + " written "
         "plainly in the open before the channel closes quietly over the ridge below.")
 ct7 = rep_xor(para.encode(), b"NIGHTOWL01")
+check("flag in English paragraph, 10-byte key (prefix=flag)",
+      recipes.magic(ct7, FR, prefix="flag"), flag7)
+
