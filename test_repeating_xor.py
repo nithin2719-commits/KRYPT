@@ -58,3 +58,6 @@ flag6 = "picoCTF{deterministic_beats_the_llm_here_42}"
 ct6 = rep_xor(flag6.encode(), b"CORRELATION!")
 total += 1
 r6 = recipes.magic(ct6, FR, prefix="picoCTF")
+if r6 is None or r6[0] == flag6:
+    print(f"  [PASS] pathological 12-byte key abstains-or-solves: {r6!r}"); ok += 1
+else:
