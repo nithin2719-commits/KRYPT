@@ -46,3 +46,6 @@ check("base64(repeat-xor) composition (prefix=flag)", recipes.magic(ct4, FR, pre
 random.seed(7)
 noise = bytes(random.randrange(256) for _ in range(400))
 total += 1
+r = recipes.magic(noise, FR)
+if r is None:
+    print(f"  [PASS] random noise no-FP: None"); ok += 1
