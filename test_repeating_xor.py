@@ -49,3 +49,6 @@ total += 1
 r = recipes.magic(noise, FR)
 if r is None:
     print(f"  [PASS] random noise no-FP: None"); ok += 1
+else:
+    print(f"  [FAIL] random noise no-FP: {r!r}")
+
