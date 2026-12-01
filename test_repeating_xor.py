@@ -73,3 +73,6 @@ ct7 = rep_xor(para.encode(), b"NIGHTOWL01")
 check("flag in English paragraph, 10-byte key (prefix=flag)",
       recipes.magic(ct7, FR, prefix="flag"), flag7)
 
+# 8. abstain on short random ciphertext even WITH a prefix (no real flag present).
+random.seed(99)
+noise2 = bytes(random.randrange(256) for _ in range(120))
