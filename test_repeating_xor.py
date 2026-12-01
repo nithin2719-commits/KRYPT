@@ -67,3 +67,6 @@ else:
 #    frequency to break it (the cryptopals case).
 flag7 = "flag{english_frequency_breaks_repeating_key_xor}"
 para = ("The quick brown fox jumps over the lazy dog near the river bank while the "
+        "evening settles over the valley and the message reads " + flag7 + " written "
+        "plainly in the open before the channel closes quietly over the ridge below.")
+ct7 = rep_xor(para.encode(), b"NIGHTOWL01")
