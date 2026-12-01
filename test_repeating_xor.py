@@ -61,3 +61,6 @@ r6 = recipes.magic(ct6, FR, prefix="picoCTF")
 if r6 is None or r6[0] == flag6:
     print(f"  [PASS] pathological 12-byte key abstains-or-solves: {r6!r}"); ok += 1
 else:
+    print(f"  [FAIL] pathological emitted WRONG flag: {r6!r}")
+
+# 7. realistic: flag embedded in a paragraph, 10-byte key — enough text per column for
